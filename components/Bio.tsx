@@ -1,5 +1,5 @@
 const bioText =
-  "I'm a Computer Science student at Northeastern University who enjoys solving problems that challenge me and creating a community while doing it!";
+  "I'm a Computer Science student at Northeastern University, energized by hard problems and good people.";
 
 export default function Bio() {
   return (

@@ -4,8 +4,8 @@ import Bio from "./Bio";
 
 export default function About() {
   return (
-    <section id="about" className="pt-56 pb-16 px-8">
-      <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-16">
+    <section id="about" className="min-h-screen flex items-center pt-20 px-8">
+      <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-16 w-full">
         <PhotoStack
           imagePaths={["/images/MOSHARAF_NICKY.jpeg", "/images/me_about.jpg"]}
           objectPositions={{ "/images/MOSHARAF_NICKY.jpeg": "center top" }}
