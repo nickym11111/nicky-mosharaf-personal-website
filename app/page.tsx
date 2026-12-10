@@ -1,13 +1,9 @@
-import Navigation from "@/components/Navigation";
-import About from "@/components/About";
+import Desktop from "@/components/desktop/Desktop";
 
 export default function Home() {
   return (
-    <>
-      <Navigation />
-      <main>
-<About />
-      </main>
-    </>
+    <main>
+      <Desktop />
+    </main>
   );
 }

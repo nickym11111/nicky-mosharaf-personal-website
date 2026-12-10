@@ -1,58 +1,5 @@
 import PhotoStack from "./PhotoStack";
-
-const hobbies: {
-  title: string;
-  imagePaths: (string | null)[];
-  captions?: (string | null)[];
-}[] = [
-  {
-    title: "Sunsets",
-    imagePaths: [
-      "/images/sunsets/IMG_1632.jpg",
-      "/images/sunsets/IMG_2432.jpg",
-      "/images/sunsets/IMG_2630.jpg",
-      "/images/sunsets/IMG_5287.jpg",
-      "/images/sunsets/IMG_5772.jpg",
-      "/images/sunsets/IMG_7946.jpg",
-    ],
-  },
-  {
-    title: "Travel",
-    imagePaths: [
-      "/images/travel_barcelona.jpg",
-      "/images/travel_albania.jpg",
-      "/images/london_me.jpg",
-      "/images/travel_brazil.jpg",
-      "/images/travel_costa_rica.jpg",
-      "/images/travel_montreal.jpg",
-      "/images/travel_dublin.jpg",
-      "/images/travel_italy.jpg",
-      "/images/travel_morocco.jpg",
-    ],
-    captions: [
-      "Spain",
-      "Albania",
-      "England",
-      "Brazil",
-      "Costa Rica",
-      "Canada",
-      "Ireland",
-      "Italy",
-      "Morocco",
-    ],
-  },
-  {
-    title: "Food",
-    imagePaths: [
-      "/images/food_IMG_2726.jpg",
-      "/images/food_IMG_1652.jpg",
-      "/images/food_IMG_1396.jpg",
-      "/images/food_IMG_0877.jpg",
-      "/images/food_IMG_0945.jpg",
-      "/images/food_IMG_1921.jpg",
-    ],
-  },
-];
+import { hobbies } from "@/lib/content";
 
 export default function Hobbies() {
   return (

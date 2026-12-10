@@ -5,6 +5,16 @@
   --color-green-hover: #163328;
   --color-green-muted: #e8f0eb;
   --color-stone-50: #fafaf8;
+
+  /* Desktop redesign: plain ink on warm paper */
+  --color-paper: #efeae0;
+  --color-win: #fffdf8;
+  --color-bar: #f3eee5;
+  --color-line: #d9d2c4;
+  --color-folder: #d9d2c4;
+  --color-folder-edge: #c4bbaa;
+  --color-ink: #1a1a1a;
+  --color-muted: #5e5a52;
   --font-sans: var(--font-dm-sans);
   --font-serif: var(--font-playfair);
 }
