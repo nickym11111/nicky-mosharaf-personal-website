@@ -67,6 +67,9 @@ export default function PhotoStack({
                   src={photos[photoIdx]}
                   alt="Photo"
                   fill
+                  // Stacks are at most w-80 (320px) wide; without this, Next assumes 100vw
+                  // and serves viewport-sized images for a small card.
+                  sizes="320px"
                   className="object-cover"
                   style={{ objectPosition: objectPositions[photos[photoIdx]] ?? "center" }}
                 />
