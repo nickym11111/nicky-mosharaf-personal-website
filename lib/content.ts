@@ -1,4 +1,5 @@
-// Shared site content: used by the desktop (/) and the plain version (/plain).
+// Shared site content, used by the home page (/) and the plain version (/plain).
+// Job details follow Nicky's December 2026 résumé (v2).
 
 export type Role = {
   title: string;
@@ -29,10 +30,11 @@ export const experiences: Experience[] = [
     location: "Somerville, MA",
     period: "August – December 2026",
     highlights: [
-      "Rebuilding the operator UI end to end for a breakthrough metal 3D printer",
-      "Building a computer vision system to detect and stop faulty prints early",
+      "Proposed and built a computer vision quality check that lays a test material pattern, measures coverage against expected thresholds, and alerts the team through a Slack bot when a run drifts out of spec, replacing manual operator inspection across 100+ R&D print runs",
+      "Redesigned and rebuilt 5 pages of the printer's touchscreen UI across the stack in Rust, Python and JavaScript, shipping new features and fixing bugs to improve reliability",
+      "Owned the product's public launch: rebuilt the company website (10K+ visitors), built and launched the Kickstarter campaign ($213K+ pledged in its first week), and secured $10K in non-dilutive funding through the Google × Kickstarter Next Wave fund",
     ],
-    tags: ["Full-Stack", "Computer Vision", "Hardware", "Rust"],
+    tags: ["Computer Vision", "Rust", "Python", "JavaScript", "Hardware"],
     imagePaths: ["/images/studio3e8_icecream.jpg"],
   },
   {
@@ -42,9 +44,9 @@ export const experiences: Experience[] = [
     location: "Richmond, VA",
     period: "June – August 2026",
     highlights: [
-      "Built a Go/Angular autofill feature spanning 22 partner loyalty programs",
-      "Proposed and shipped an end-to-end regex validation system",
-      "Caught and fixed 2 pre-existing bugs in Capital One's web app",
+      "Built a member ID autofill feature spanning 22 partner loyalty programs in Miles Transfer using Go and Angular, eliminating manual entry of airline and hotel loyalty IDs during rewards transfers",
+      "Independently conceived and shipped a regex-based validation system that surfaces partner-specific format hints across all 22 programs, reducing input errors and improving form completion",
+      "Caught and fixed 2 pre-existing bugs in Capital One's web app while building the autofill UI, beyond the assigned scope",
     ],
     tags: ["Go", "Angular", "PostgreSQL"],
     imagePaths: ["/images/me_at_capital_one.jpg", "/images/CapitalOneTeam.JPEG"],
@@ -56,11 +58,11 @@ export const experiences: Experience[] = [
     location: "Cambridge, MA",
     period: "September – December 2025",
     highlights: [
-      "Trained an Embedder model with checkpoint recovery and Tensorboard tracking",
-      "Built a GraphBatchSampler achieving 6x representation of targeted molecules in test sets",
-      "Delivered a BigQuery embedding pipeline enabling fast 3D similarity search",
+      "Refined an Embedder model in PyTorch Lightning to recover from checkpoints and log multiple runs to an interactive TensorBoard dashboard of loss, R² and parameter results",
+      "Developed a GraphBatchSampler targeting low-2D, high-3D similarity molecule clusters, reaching 6x representation of targeted molecules in the test set",
+      "Created a vector database workflow that uploads large embedding datasets to BigQuery, so chemists can run fast cross-library 3D similarity searches",
     ],
-    tags: ["Python", "PyTorch Lightning", "BigQuery", "Tensorboard"],
+    tags: ["Python", "PyTorch Lightning", "BigQuery", "TensorBoard"],
     imagePaths: ["/images/gsk_co_ops.jpg"],
   },
   {
@@ -73,15 +75,15 @@ export const experiences: Experience[] = [
         title: "Software Director",
         period: "July 2026 – Present",
         highlights: [
-          "Mentor 4 project leads, guiding 35+ students across every project",
-          "Set documentation, git workflow, and deployment standards org-wide",
+          "Hire and onboard project leads (12 to date), directing a cumulative 60+ student developers across Forge software projects",
+          "Run design and code reviews and set engineering standards across teams: documentation, git workflow and deployment",
         ],
       },
       {
         title: "Software Project Lead",
         period: "September – December 2025",
         highlights: [
-          "Led 8 developers building a shared-kitchen app in one semester",
+          "Led 8 developers building KitchenCloud, a mobile tool for tracking, cost-splitting and receipt-parsed inventory in shared kitchens",
           "Owned the roadmap and led code and design reviews",
         ],
         project: "KitchenCloud",
@@ -112,11 +114,11 @@ export const experiences: Experience[] = [
     location: "Somerville, MA",
     period: "June – August 2025",
     highlights: [
-      "Reduced process run time by 45% through Python caching",
-      "Delivered 4 full-stack pages on internal grid analysis tooling",
+      "Created optimization software that significantly increases the transfer capacity of the electricity transmission grid without new hardware, by re-routing flow around congested bottlenecks",
+      "Built caches that cut process run time by 45% in Python, and developed 4 full-stack pages in TypeScript and Vue.js to make grid analysis easier to use",
     ],
-    tags: ["Python", "TypeScript", "Vue.js"],
-    imagePaths: ["/images/climate_tech_stock_photo.jpeg", "/images/Women_of_GTL.jpg"],
+    tags: ["Python", "TypeScript", "Vue.js", "Optimization"],
+    imagePaths: ["/images/Women_of_GTL.jpg"],
   },
   {
     role: "ServiceNow Practicum",
@@ -189,7 +191,7 @@ export const hobbies: {
 ];
 
 
-// From Nicky's September 2026 résumé.
+// From Nicky's résumé (education details unchanged between the September and December 2026 versions).
 export const education = {
   school: "Northeastern University",
   college: "Khoury College of Computer Sciences",
@@ -221,4 +223,9 @@ export const education = {
     // TODO(Nicky): add a sentence or two about the RA role; the section shows the title only until then.
     description: "",
   },
+};
+
+export const skills = {
+  languages: ["Python", "Java", "Racket", "TypeScript", "JavaScript", "Go", "Rust", "SQL"],
+  tools: ["Git", "React", "Angular", "Node.js", "Vue.js", "TailwindCSS", "PostgreSQL", "JUnit", "Jest", "NumPy", "Scikit-learn"],
 };

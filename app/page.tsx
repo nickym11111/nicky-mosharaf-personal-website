@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Sky from "@/components/sunset/Sky";
 import ContactForm from "@/components/sunset/ContactForm";
-import { education, experiences, hobbies } from "@/lib/content";
+import { education, experiences, hobbies, skills } from "@/lib/content";
 
 const work = experiences.filter((e) => e.kind === "work");
 const forge = experiences.find((e) => e.company === "Forge at Northeastern");
@@ -190,6 +190,17 @@ export default function Home() {
               );
             })}
           </ul>
+          <div className="flex flex-col gap-3 rounded-2xl bg-[#fff8ec] p-6">
+            <h3 className="font-display text-xl">Tools I use</h3>
+            <div className="flex flex-col gap-2 sm:flex-row sm:gap-4">
+              <p className="w-28 shrink-0 text-sm text-[#5a4e44]">Languages</p>
+              <Tags tags={skills.languages} />
+            </div>
+            <div className="flex flex-col gap-2 sm:flex-row sm:gap-4">
+              <p className="w-28 shrink-0 text-sm text-[#5a4e44]">Tools &amp; libraries</p>
+              <Tags tags={skills.tools} />
+            </div>
+          </div>
         </Hour>
 
         {/* 4:40 PM: Forge */}
@@ -197,8 +208,8 @@ export default function Home() {
           <Hour id="forge" sky="#f3c894" time="4:40 PM">
             <Heading>After class: Forge</Heading>
             <p className="max-w-2xl text-lg leading-relaxed text-[#3a2e26]">
-              Forge at Northeastern, where students build real products together. I started as a developer and
-              now direct the software branch.
+              Forge at Northeastern is a student-run software studio. I started as a developer, led a project
+              team, and now direct the software branch.
             </p>
             <ol className="grid gap-4 md:grid-cols-3">
               {forge.roles.map((r) => (

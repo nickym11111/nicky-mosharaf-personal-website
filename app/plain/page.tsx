@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { education, experiences, hobbies } from "@/lib/content";
+import { education, experiences, hobbies, skills } from "@/lib/content";
 import { EMAIL, GITHUB, LINKEDIN } from "@/lib/sendMessage";
 
 export const metadata: Metadata = {
@@ -54,6 +54,14 @@ export default function PlainPage() {
           </li>
         ))}
       </ul>
+
+      <H2>Skills</H2>
+      <p className="leading-relaxed">
+        <span className="font-semibold">Languages:</span> {skills.languages.join(", ")}
+      </p>
+      <p className="mt-1 leading-relaxed">
+        <span className="font-semibold">Tools and libraries:</span> {skills.tools.join(", ")}
+      </p>
 
       <H2>Education</H2>
       <h3 className="font-semibold">
