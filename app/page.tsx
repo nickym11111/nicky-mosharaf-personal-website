@@ -186,9 +186,9 @@ export default function Home() {
                         {e.role} · {e.location} · {e.period}
                       </p>
                     </div>
-                    {e.highlights && (
+                    {(e.summary ?? e.highlights) && (
                       <ul className="list-disc pl-5 text-[15px] leading-relaxed text-[#4a4038]">
-                        {e.highlights.map((h) => (
+                        {(e.summary ?? e.highlights)!.map((h) => (
                           <li key={h}>{h}</li>
                         ))}
                       </ul>

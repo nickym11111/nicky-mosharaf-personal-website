@@ -17,7 +17,10 @@ export type Experience = {
   company: string;
   location: string;
   period: string;
+  /** Full bullets, as on the résumé (used on /plain). */
   highlights?: string[];
+  /** One-line versions for the home page; falls back to `highlights`. */
+  summary?: string[];
   tags: string[];
   imagePaths: (string | null)[];
 };
@@ -34,6 +37,11 @@ export const experiences: Experience[] = [
       "Redesigned and rebuilt 5 pages of the printer's touchscreen UI across the stack in Rust, Python and JavaScript, shipping new features and fixing bugs to improve reliability",
       "Owned the product's public launch: rebuilt the company website (10K+ visitors), built and launched the Kickstarter campaign ($213K+ pledged in its first week), and secured $10K in non-dilutive funding through the Google × Kickstarter Next Wave fund",
     ],
+    summary: [
+      "Built a computer vision check that flags bad print runs over Slack, replacing manual inspection across 100+ runs",
+      "Rebuilt 5 pages of the printer's touchscreen UI in Rust, Python and JavaScript",
+      "Drove the product launch: a new website (10K+ visitors), a Kickstarter ($213K+ in week one), and $10K from Google × Kickstarter",
+    ],
     tags: ["Computer Vision", "Rust", "Python", "JavaScript", "Hardware"],
     imagePaths: ["/images/studio3e8_icecream.jpg"],
   },
@@ -48,6 +56,11 @@ export const experiences: Experience[] = [
       "Independently conceived and shipped a regex-based validation system that surfaces partner-specific format hints across all 22 programs, reducing input errors and improving form completion",
       "Caught and fixed 2 pre-existing bugs in Capital One's web app while building the autofill UI, beyond the assigned scope",
     ],
+    summary: [
+      "Built member ID autofill across 22 partner loyalty programs in Go and Angular",
+      "Shipped validation that shows each partner's ID format, cutting input errors",
+      "Found and fixed 2 existing bugs in the web app",
+    ],
     tags: ["Go", "Angular", "PostgreSQL"],
     imagePaths: ["/images/me_at_capital_one.jpg", "/images/CapitalOneTeam.JPEG"],
   },
@@ -61,6 +74,11 @@ export const experiences: Experience[] = [
       "Refined an Embedder model in PyTorch Lightning to recover from checkpoints and log multiple runs to an interactive TensorBoard dashboard of loss, R² and parameter results",
       "Developed a GraphBatchSampler targeting low-2D, high-3D similarity molecule clusters, reaching 6x representation of targeted molecules in the test set",
       "Created a vector database workflow that uploads large embedding datasets to BigQuery, so chemists can run fast cross-library 3D similarity searches",
+    ],
+    summary: [
+      "Made model training recoverable from checkpoints, with live TensorBoard tracking",
+      "Built a sampler that gave 6x more coverage of target molecules in testing",
+      "Built a BigQuery pipeline so chemists can run fast 3D similarity searches",
     ],
     tags: ["Python", "PyTorch Lightning", "BigQuery", "TensorBoard"],
     imagePaths: ["/images/gsk_co_ops.jpg"],
@@ -116,6 +134,10 @@ export const experiences: Experience[] = [
     highlights: [
       "Created optimization software that significantly increases the transfer capacity of the electricity transmission grid without new hardware, by re-routing flow around congested bottlenecks",
       "Built caches that cut process run time by 45% in Python, and developed 4 full-stack pages in TypeScript and Vue.js to make grid analysis easier to use",
+    ],
+    summary: [
+      "Built optimization software that raises the grid's transfer capacity without new hardware",
+      "Cut run time 45% with caching, and built 4 full-stack pages in TypeScript and Vue.js",
     ],
     tags: ["Python", "TypeScript", "Vue.js", "Optimization"],
     imagePaths: ["/images/Women_of_GTL.jpg"],
