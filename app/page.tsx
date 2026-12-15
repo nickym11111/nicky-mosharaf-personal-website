@@ -3,8 +3,9 @@ import Sky from "@/components/sunset/Sky";
 import ContactForm from "@/components/sunset/ContactForm";
 import CloudCard, { CloudCardStyles } from "@/components/sunset/CloudCard";
 import TimeCard from "@/components/sunset/TimeCard";
+import TravelGlobe from "@/components/sunset/TravelGlobe";
 import ForgeTimeline, { type ForgePhoto } from "@/components/sunset/ForgeTimeline";
-import { education, experiences, hobbies } from "@/lib/content";
+import { education, experiences, hobbies, places } from "@/lib/content";
 
 const work = experiences.filter((e) => e.kind === "work");
 const forge = experiences.find((e) => e.company === "Forge at Northeastern");
@@ -19,7 +20,7 @@ const FORGE_PHOTOS: ForgePhoto[] = [
 const TILTS = [-1.2, 0.8, -0.6, 1.1];
 const gpa = education.stats.find((s) => s.label === "GPA");
 const honors = education.stats.filter((s) => s.label !== "GPA");
-const [sunsets, travel] = hobbies;
+const [sunsets] = hobbies;
 
 const NAV = [
   { href: "#school", label: "Education" },
@@ -202,28 +203,8 @@ export default function Home() {
         {/* 6:05 PM: life */}
         <Hour id="life" sky="#f1b97a" time="6:05 PM">
           <Heading>Off the clock</Heading>
-          <p className="max-w-xl text-lg leading-relaxed text-[#3a2e26]">
-            Usually somewhere new, or looking for something good to eat.
-          </p>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {travel.imagePaths.map((src, i) =>
-              src ? (
-                <li key={src}>
-                  <figure className="flex flex-col gap-2">
-                    <Image
-                      src={src}
-                      alt={travel.captions?.[i] ?? "Travel photo"}
-                      width={220}
-                      height={290}
-                      sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 210px"
-                      className="sun-shadow aspect-[3/4] w-full rounded-xl object-cover"
-                    />
-                    <figcaption className="text-sm font-medium">{travel.captions?.[i]}</figcaption>
-                  </figure>
-                </li>
-              ) : null,
-            )}
-          </ul>
+          <p className="max-w-xl text-lg leading-relaxed text-[#3a2e26]">Usually somewhere new.</p>
+          <TravelGlobe places={places} />
         </Hour>
 
         {/* 7:12 PM: golden hour */}

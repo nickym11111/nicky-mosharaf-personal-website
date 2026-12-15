@@ -212,31 +212,6 @@ export const hobbies: {
       "/images/sunsets/IMG_7946.jpg",
     ],
   },
-  {
-    title: "Travel",
-    imagePaths: [
-      "/images/travel_barcelona.jpg",
-      "/images/travel_albania.jpg",
-      "/images/london_me.jpg",
-      "/images/travel_brazil.jpg",
-      "/images/travel_costa_rica.jpg",
-      "/images/travel_montreal.jpg",
-      "/images/travel_dublin.jpg",
-      "/images/travel_italy.jpg",
-      "/images/travel_morocco.jpg",
-    ],
-    captions: [
-      "Spain",
-      "Albania",
-      "England",
-      "Brazil",
-      "Costa Rica",
-      "Canada",
-      "Ireland",
-      "Italy",
-      "Morocco",
-    ],
-  },
 ];
 
 
@@ -288,3 +263,35 @@ export const skills = {
   languages: ["Python", "Java", "Racket", "TypeScript", "JavaScript", "Go", "Rust", "SQL"],
   tools: ["Git", "React", "Angular", "Node.js", "Vue.js", "TailwindCSS", "PostgreSQL", "JUnit", "Jest", "NumPy", "Scikit-learn"],
 };
+
+export type Place = {
+  name: string;
+  region: "Americas" | "Europe" | "Middle East & Africa" | "Oceania";
+  /** Where the pin goes: [latitude, longitude], usually the main city. */
+  location: [number, number];
+  /** Photo in public/images; places without one show a "photo coming soon" card. */
+  photo?: string;
+};
+
+// Places for the globe in "Off the clock". New places have no photo yet.
+export const places: Place[] = [
+  { name: "Canada", region: "Americas", location: [45.5, -73.57], photo: "/images/travel_montreal.jpg" },
+  { name: "New York City", region: "Americas", location: [40.71, -74.01] },
+  { name: "Los Angeles", region: "Americas", location: [34.05, -118.24] },
+  { name: "Mexico", region: "Americas", location: [19.43, -99.13] },
+  { name: "Puerto Rico", region: "Americas", location: [18.47, -66.11] },
+  { name: "Costa Rica", region: "Americas", location: [9.93, -84.08], photo: "/images/travel_costa_rica.jpg" },
+  { name: "Brazil", region: "Americas", location: [-22.91, -43.17], photo: "/images/travel_brazil.jpg" },
+  { name: "Ireland", region: "Europe", location: [53.35, -6.26], photo: "/images/travel_dublin.jpg" },
+  { name: "England", region: "Europe", location: [51.51, -0.13], photo: "/images/london_me.jpg" },
+  { name: "Spain", region: "Europe", location: [41.39, 2.17], photo: "/images/travel_barcelona.jpg" },
+  { name: "Italy", region: "Europe", location: [41.9, 12.5], photo: "/images/travel_italy.jpg" },
+  { name: "Austria", region: "Europe", location: [48.21, 16.37] },
+  { name: "Czech Republic", region: "Europe", location: [50.08, 14.44] },
+  { name: "Albania", region: "Europe", location: [41.33, 19.82], photo: "/images/travel_albania.jpg" },
+  { name: "Greece", region: "Europe", location: [37.98, 23.73] },
+  { name: "Istanbul", region: "Middle East & Africa", location: [41.01, 28.98] },
+  { name: "Iran", region: "Middle East & Africa", location: [35.69, 51.39] },
+  { name: "Morocco", region: "Middle East & Africa", location: [31.63, -7.99], photo: "/images/travel_morocco.jpg" },
+  { name: "Australia", region: "Oceania", location: [-33.87, 151.21] },
+];

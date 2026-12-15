@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { education, experiences, hobbies, skills } from "@/lib/content";
+import { education, experiences, hobbies, places, skills } from "@/lib/content";
 import { EMAIL, GITHUB, LINKEDIN } from "@/lib/sendMessage";
 
 export const metadata: Metadata = {
@@ -119,8 +119,8 @@ export default function PlainPage() {
 
       <H2>Outside work</H2>
       <p className="leading-relaxed">
-        {hobbies.map((h) => h.title).join(", ")}. Places I&apos;ve been:{" "}
-        {hobbies.find((h) => h.title === "Travel")?.captions?.filter(Boolean).join(", ")}.
+        {hobbies.map((h) => h.title).join(", ")} and travel. Places I&apos;ve been:{" "}
+        {places.map((p) => p.name).join(", ")}.
       </p>
     </main>
   );
