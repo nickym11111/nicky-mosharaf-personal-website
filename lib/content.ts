@@ -138,6 +138,7 @@ export const experiences: Experience[] = [
     ],
     tags: ["React Native", "TypeScript", "Python", "FastAPI", "Supabase", "MongoDB", "Jira"],
     imagePaths: [
+      "/images/forge_team.jpg",
       "/images/AboutUsTeamPhoto-CG5U9Uto.jpg",
       "/images/forge_showcase.jpeg",
       "/images/me_speaking_@_forge.jpeg",

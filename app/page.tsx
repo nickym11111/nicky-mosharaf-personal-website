@@ -180,11 +180,33 @@ export default function Home() {
         {/* 4:40 PM: Forge */}
         {forge?.roles && (
           <Hour id="forge" sky="#f3c894" time="4:40 PM">
-            <Heading>After class: Forge</Heading>
-            <p className="max-w-2xl text-lg leading-relaxed text-[#3a2e26]">
-              Forge at Northeastern is a student-run software studio. I started as a developer, led a project
-              team, and now direct the software branch.
-            </p>
+            {/* intro on the left, the team photo pinned as a polaroid on the right */}
+            <div className="flex flex-col items-start gap-10 md:flex-row md:items-center md:justify-between">
+              <div className="flex max-w-xl flex-col gap-7">
+                <Heading>After class: Forge</Heading>
+                <p className="text-lg leading-relaxed text-[#3a2e26]">
+                  Forge at Northeastern is a student-run software studio. I started as a developer, led a project
+                  team, and now direct the software branch.
+                </p>
+              </div>
+              <figure className="relative mx-auto shrink-0 rotate-2 bg-white p-2.5 pb-9 shadow-[0_10px_22px_rgba(0,0,0,0.18)] md:mx-0 md:mr-6">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-2 left-1/2 -ml-2 h-4 w-4 rounded-full bg-[#3e5c76] shadow-[0_2px_3px_rgba(0,0,0,0.3),inset_-3px_-3px_0_rgba(0,0,0,0.18)]"
+                />
+                <Image
+                  src="/images/forge_team.jpg"
+                  alt="The Forge at Northeastern team"
+                  width={360}
+                  height={262}
+                  sizes="(max-width: 768px) 80vw, 360px"
+                  className="h-auto w-full max-w-[360px] object-cover"
+                />
+                <figcaption className="absolute inset-x-0 bottom-2 text-center text-sm text-[#5a4234]">
+                  The Forge team
+                </figcaption>
+              </figure>
+            </div>
             <ol className="grid gap-4 md:grid-cols-3">
               {forge.roles.map((r) => (
                 <li key={r.title} className="flex flex-col gap-2 rounded-2xl bg-[#fbe6c8] p-6">
