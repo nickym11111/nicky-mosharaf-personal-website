@@ -108,57 +108,55 @@ export default function Home() {
         <Hour id="school" sky="#f7f1e3" time="10:30 AM">
           <Heading>Class is in session</Heading>
 
-          {/* Three cloud-shaped cards: the degree on the left, capstone and RA staggered on the right */}
-          <div className="grid gap-x-12 md:grid-cols-2">
-            <div className="flex flex-col">
-              <CloudCard shape={0} bob={8} className="mt-16">
-                <p className="font-display text-2xl sm:text-3xl">{education.school}</p>
-                <p className="mt-1.5 text-[#4a4038]">
-                  {education.degree}, {education.concentration}
-                </p>
-                <p className="mt-0.5 text-sm text-[#5a4e44]">
-                  {education.college} · {education.expected}
-                </p>
-                <div className="mt-5 flex flex-wrap items-center gap-5">
-                  <p className="font-display text-5xl leading-none sm:text-6xl">
-                    {gpa?.value.split(" ")[0]} <span className="font-sans text-sm text-[#5a4e44]">GPA</span>
-                  </p>
-                  <ul className="flex flex-col items-start gap-1.5" aria-label="Honors">
-                    {honors.map((h) => (
-                      <li key={h.label} className="rounded-full bg-[#f7f1e3] px-3 py-1.5 text-[13px]">
-                        {h.value}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </CloudCard>
-              <p className="mt-10 px-2 text-[15px] leading-relaxed text-[#4a4038]">
-                <span className="mb-1 block text-xs uppercase tracking-widest text-[#5a4e44]">Coursework</span>
-                {education.coursework.join(" · ")}
+          {/* Three cloud cards, wide enough for a proper cloud shape, stacked in a gentle zigzag */}
+          <div className="flex flex-col gap-6 pt-6">
+            <CloudCard shape={0} bob={8} className="w-full md:w-[78%]">
+              <p className="font-display text-2xl sm:text-3xl">{education.school}</p>
+              <p className="mt-1.5 text-[#4a4038]">
+                {education.degree}, {education.concentration}
               </p>
-            </div>
-
-            <div className="flex flex-col md:pl-8">
-              <CloudCard shape={1} bob={6.5} className="mt-16">
-                <p className="text-xs uppercase tracking-widest text-[#5a4e44]">
-                  Capstone · {education.capstone.period}
+              <p className="mt-0.5 text-sm text-[#5a4e44]">
+                {education.college} · {education.expected}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <p className="font-display text-5xl leading-none">
+                  {gpa?.value.split(" ")[0]} <span className="font-sans text-sm text-[#5a4e44]">GPA</span>
                 </p>
-                <h3 className="mt-1 font-display text-2xl">{education.capstone.name}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
-              </CloudCard>
-              <CloudCard shape={2} bob={7.5} className="mt-20 md:ml-10">
-                <p className="text-xs uppercase tracking-widest text-[#5a4e44]">On campus</p>
-                <h3 className="mt-1 font-display text-2xl">{education.residentAssistant.title}</h3>
-                <p className="text-sm text-[#5a4e44]">
-                  {education.residentAssistant.org} · {education.residentAssistant.period}
-                </p>
-                <ul className="mt-2 list-disc pl-5 text-[15px] leading-relaxed text-[#4a4038]">
-                  {education.residentAssistant.highlights.map((h) => (
-                    <li key={h}>{h}</li>
+                <ul className="flex flex-wrap gap-1.5" aria-label="Honors">
+                  {honors.map((h) => (
+                    <li key={h.label} className="rounded-full bg-[#f7f1e3] px-3 py-1.5 text-[13px]">
+                      {h.value}
+                    </li>
                   ))}
                 </ul>
-              </CloudCard>
-            </div>
+              </div>
+            </CloudCard>
+
+            <CloudCard shape={1} bob={6.5} className="w-full md:ml-auto md:w-[72%]">
+              <p className="text-xs uppercase tracking-widest text-[#5a4e44]">
+                Capstone · {education.capstone.period}
+              </p>
+              <h3 className="mt-1 font-display text-2xl">{education.capstone.name}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
+            </CloudCard>
+
+            <CloudCard shape={2} bob={7.5} className="w-full md:ml-[8%] md:w-[74%]">
+              <p className="text-xs uppercase tracking-widest text-[#5a4e44]">On campus</p>
+              <h3 className="mt-1 font-display text-2xl">{education.residentAssistant.title}</h3>
+              <p className="text-sm text-[#5a4e44]">
+                {education.residentAssistant.org} · {education.residentAssistant.period}
+              </p>
+              <ul className="mt-2 list-disc pl-5 text-[15px] leading-relaxed text-[#4a4038]">
+                {education.residentAssistant.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </CloudCard>
+
+            <p className="max-w-3xl pt-4 text-[15px] leading-relaxed text-[#4a4038]">
+              <span className="mb-1 block text-xs uppercase tracking-widest text-[#5a4e44]">Coursework</span>
+              {education.coursework.join(" · ")}
+            </p>
           </div>
         </Hour>
 
