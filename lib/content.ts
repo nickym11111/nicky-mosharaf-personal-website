@@ -212,6 +212,11 @@ export const education = {
     "Foundations of Data Science",
     "Machine Learning and Data Mining 1",
   ],
+  classProject: {
+    name: "Connect-4 AI agent",
+    course: "Artificial Intelligence",
+    url: "https://github.com/ZainabImadulla/Connect-4-Agent",
+  },
   capstone: {
     name: "ServiceNow Practicum",
     period: "Spring 2026",

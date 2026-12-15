@@ -86,6 +86,12 @@ export default function PlainPage() {
       </ul>
       <h4 className="mt-5 font-semibold">Coursework</h4>
       <p className="mt-1 leading-relaxed">{education.coursework.join(" · ")}</p>
+      <p className="mt-1 leading-relaxed">
+        Built in {education.classProject.course}:{" "}
+        <a href={education.classProject.url} className="underline underline-offset-4">
+          {education.classProject.name}
+        </a>
+      </p>
 
       {forge?.roles && (
         <>

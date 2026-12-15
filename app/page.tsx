@@ -130,6 +130,14 @@ export default function Home() {
                     ))}
                   </ul>
                 </div>
+                <a
+                  href={education.classProject.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-[13px] text-[#4a4038] underline underline-offset-4 hover:text-[#2a2320]"
+                >
+                  Built in class: {education.classProject.name} ↗
+                </a>
               </CloudCard>
 
               <CloudCard shape={1} bob={7.5} className="md:mt-12">
@@ -150,11 +158,6 @@ export default function Home() {
               <h3 className="mt-0.5 font-display text-xl">{education.capstone.name}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
             </CloudCard>
-
-            <p className="max-w-3xl pt-4 text-[15px] leading-relaxed text-[#4a4038]">
-              <span className="mb-1 block text-xs uppercase tracking-widest text-[#5a4e44]">Coursework</span>
-              {education.coursework.join(" · ")}
-            </p>
           </div>
         </Hour>
 
