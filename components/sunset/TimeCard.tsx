@@ -12,7 +12,7 @@ export default function TimeCard({ job, tilt }: { job: Experience; tilt: number 
 
   return (
     <article
-      className="relative rounded-[4px] border border-[#e7dcc6] bg-[#fffdf6] shadow-[0_8px_18px_rgba(90,60,30,0.18)]"
+      className="sun-shadow relative rounded-[4px] border border-[#e7dcc6] bg-[#fffdf6]"
       style={{ transform: `rotate(${tilt}deg)` }}
     >
       <div className="flex justify-between border-t-2 border-b border-[#2a2320] px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[2px]">
@@ -49,7 +49,7 @@ export default function TimeCard({ job, tilt }: { job: Experience; tilt: number 
       {photo && (
         // polaroid pinned to the bottom edge, tilted against the card
         <div
-          className="absolute -bottom-[62px] left-1/2 z-10 -ml-[58px] bg-white px-1.5 pb-[18px] pt-1.5 shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+          className="sun-shadow absolute -bottom-[62px] left-1/2 z-10 -ml-[58px] bg-white px-1.5 pb-[18px] pt-1.5"
           style={{ transform: `rotate(${-tilt * 3}deg)` }}
         >
           <span

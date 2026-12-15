@@ -25,7 +25,7 @@ const PEAKS = [
 ];
 
 const SHADOW = "#eadfc9"; // a flat shadow along the bottom edge, a shade deeper than the cream sky
-const SHADOW_DROP = 7; // px
+const SHADOW_DROP = 7; // px of room left below the cloud for its shadow
 
 const TEXT_WIDTH = 0.66; // text block width as a share of the card's width
 const BOTTOM_PAD = 26; // space between the text and the flat bottom, px
@@ -134,7 +134,16 @@ export default function CloudCard({
             { fill: SHADOW, dy: SHADOW_DROP },
             { fill: "#ffffff", dy: 0 },
           ].map(({ fill, dy }) => (
-            <g key={fill} fill={fill} transform={`translate(0 ${dy})`}>
+            <g
+              key={fill}
+              fill={fill}
+              // the shadow copy slides with the sun (see Sky); the white cloud stays put
+              style={
+                dy
+                  ? { transform: "translate(calc(var(--sun-x, 0px) * 0.6), calc(var(--sun-y, 7px) * 0.6 + 3px))" }
+                  : undefined
+              }
+            >
               {cloud.circles.map((c) => (
                 <circle key={c.x} cx={c.x} cy={cloud.height - c.r} r={c.r} />
               ))}

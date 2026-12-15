@@ -93,7 +93,7 @@ export default function Home() {
               height={425}
               sizes="(max-width: 640px) 90vw, 340px"
               preload
-              className="aspect-[4/5] w-full max-w-[340px] flex-[1_1_280px] rounded-3xl object-cover object-top"
+              className="sun-shadow aspect-[4/5] w-full max-w-[340px] flex-[1_1_280px] rounded-3xl object-cover object-top"
             />
           </div>
         </Hour>
@@ -189,7 +189,7 @@ export default function Home() {
                   team, and now direct the software branch.
                 </p>
               </div>
-              <figure className="relative mx-auto shrink-0 rotate-2 bg-white p-2.5 pb-9 shadow-[0_10px_22px_rgba(0,0,0,0.18)] md:mx-0 md:mr-6">
+              <figure className="relative mx-auto shrink-0 sun-shadow rotate-2 bg-white p-2.5 pb-9 md:mx-0 md:mr-6">
                 <span
                   aria-hidden="true"
                   className="absolute -top-2 left-1/2 -ml-2 h-4 w-4 rounded-full bg-[#3e5c76] shadow-[0_2px_3px_rgba(0,0,0,0.3),inset_-3px_-3px_0_rgba(0,0,0,0.18)]"
@@ -250,7 +250,7 @@ export default function Home() {
                       width={220}
                       height={290}
                       sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 210px"
-                      className="aspect-[3/4] w-full rounded-xl object-cover"
+                      className="sun-shadow aspect-[3/4] w-full rounded-xl object-cover"
                     />
                     <figcaption className="text-sm font-medium">{travel.captions?.[i]}</figcaption>
                   </figure>
@@ -268,7 +268,7 @@ export default function Home() {
                     width={180}
                     height={180}
                     sizes="(max-width: 640px) 30vw, 180px"
-                    className="aspect-square w-full rounded-xl object-cover"
+                    className="sun-shadow aspect-square w-full rounded-xl object-cover"
                   />
                 </li>
               ) : null,
@@ -292,7 +292,7 @@ export default function Home() {
                     width={360}
                     height={260}
                     sizes="(max-width: 768px) 45vw, 360px"
-                    className="aspect-[4/3] w-full rounded-xl object-cover"
+                    className="sun-shadow aspect-[4/3] w-full rounded-xl object-cover"
                   />
                 </li>
               ) : null,
