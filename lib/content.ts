@@ -48,8 +48,8 @@ export const experiences: Experience[] = [
       "Drove the product launch: a new website (10K+ visitors), a Kickstarter ($213K+ in week one), and $10K from Google × Kickstarter",
     ],
     tags: ["Computer Vision", "Rust", "Python", "JavaScript", "Hardware"],
-    photoFocus: "center 38%",
-    imagePaths: ["/images/studio3e8_icecream.jpg"],
+    photoFocus: "center 30%",
+    imagePaths: ["/images/studio3e8_team.jpg", "/images/studio3e8_icecream.jpg"],
   },
   {
     role: "Software Engineer Intern",
