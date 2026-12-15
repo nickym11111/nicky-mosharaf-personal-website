@@ -38,7 +38,7 @@ const TOP_WIDTH = 0.62;
 
 type Circle = { x: number; r: number }; // centre x and radius; every circle sits on the bottom line
 
-function buildCloud(width: number, textH: number, peaks: number[]) {
+function buildCloud(width: number, textH: number, peaks: number[], align: "center" | "left") {
   const textW = width * TEXT_WIDTH;
   const tx0 = (width - textW) / 2 - EDGE_ROOM;
   const tx1 = (width + textW) / 2 + EDGE_ROOM;
@@ -66,8 +66,10 @@ function buildCloud(width: number, textH: number, peaks: number[]) {
       const y = ty0 + (ty1 - ty0) * t;
       // full width for most of the block, narrowing towards the top lines
       const narrow = t <= 1 - TOP_SHARE ? 1 : 1 - (1 - TOP_WIDTH) * ((t - (1 - TOP_SHARE)) / TOP_SHARE);
+      // centred text narrows around the middle; left-aligned text keeps its left edge
+      const x0 = align === "left" ? tx0 : mid - half * narrow;
       for (let col = 0; col <= 14 && fits; col++) {
-        fits = inside(mid - half * narrow + ((2 * half * narrow) * col) / 14, y);
+        fits = inside(x0 + ((2 * half * narrow) * col) / 14, y);
       }
     }
     if (fits) {
@@ -81,10 +83,13 @@ function buildCloud(width: number, textH: number, peaks: number[]) {
 export default function CloudCard({
   shape = 0,
   bob = 7,
+  align = "center",
   className = "",
   children,
 }: {
   shape?: 0 | 1 | 2;
+  /** How the text lines up inside the cloud; the cloud's shape is fitted to match. */
+  align?: "center" | "left";
   /** Seconds per bob; give neighbouring cards different values so they don't move together. */
   bob?: number;
   className?: string;
@@ -108,7 +113,7 @@ export default function CloudCard({
     return () => ro.disconnect();
   }, []);
 
-  const cloud = width !== null && textH !== null ? buildCloud(width, textH, PEAKS[shape]) : null;
+  const cloud = width !== null && textH !== null ? buildCloud(width, textH, PEAKS[shape], align) : null;
 
   return (
     <div
@@ -145,7 +150,7 @@ export default function CloudCard({
       )}
       <div
         ref={content}
-        className={`text-center ${cloud ? "absolute" : "relative mx-auto rounded-[32px] bg-white p-8"}`}
+        className={`${align === "left" ? "text-left" : "text-center"} ${cloud ? "absolute" : "relative mx-auto rounded-[32px] bg-white p-8"}`}
         style={{
           width: width !== null ? width * TEXT_WIDTH : undefined,
           ...(cloud && width !== null && textH !== null

@@ -108,9 +108,9 @@ export default function Home() {
         <Hour id="school" sky="#f7f1e3" time="10:30 AM">
           <Heading>Class is in session</Heading>
 
-          {/* Three cloud cards: the degree on top, capstone and RA side by side beneath it */}
+          {/* Three cloud cards: the degree on top at the right, capstone and RA side by side beneath it */}
           <div className="flex flex-col gap-6 pt-4">
-            <CloudCard shape={0} bob={8} className="w-full md:w-[62%]">
+            <CloudCard shape={0} bob={8} className="w-full md:ml-auto md:w-[62%]">
               <p className="font-display text-2xl">{education.school}</p>
               <p className="mt-1 text-[15px] text-[#4a4038]">
                 {education.degree}, {education.concentration}
@@ -132,8 +132,8 @@ export default function Home() {
               </div>
             </CloudCard>
 
-            <div className="grid gap-6 md:grid-cols-2 md:gap-10">
-              <CloudCard shape={1} bob={6.5}>
+            <div className="grid gap-6 md:grid-cols-[1fr_1.15fr] md:gap-10">
+              <CloudCard shape={2} bob={6.5}>
                 <p className="text-[11px] uppercase tracking-widest text-[#5a4e44]">
                   Capstone · {education.capstone.period}
                 </p>
@@ -141,13 +141,13 @@ export default function Home() {
                 <p className="mt-1.5 text-sm leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
               </CloudCard>
 
-              <CloudCard shape={2} bob={7.5} className="md:mt-10">
+              <CloudCard shape={1} bob={7.5} align="left" className="md:mt-10">
                 <p className="text-[11px] uppercase tracking-widest text-[#5a4e44]">On campus</p>
                 <h3 className="mt-0.5 font-display text-xl">{education.residentAssistant.title}</h3>
                 <p className="text-[13px] text-[#5a4e44]">
                   {education.residentAssistant.org} · {education.residentAssistant.period}
                 </p>
-                <ul className="mt-1.5 flex flex-col gap-0.5 text-sm leading-relaxed text-[#4a4038]">
+                <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed text-[#4a4038]">
                   {education.residentAssistant.highlights.map((h) => (
                     <li key={h}>{h}</li>
                   ))}
