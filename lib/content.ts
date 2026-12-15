@@ -27,6 +27,8 @@ export type Experience = {
   imagePaths: (string | null)[];
   /** Company logo (public/images/logos), shown on the time cards. */
   logo?: string;
+  /** "contain" for logos with their own white margin, "cover" (default) to fill the tile. */
+  logoFit?: "cover" | "contain";
   /** Where to centre the cropped photo on the home page (CSS object-position), e.g. on faces. */
   photoFocus?: string;
 };
@@ -96,6 +98,7 @@ export const experiences: Experience[] = [
     tags: ["Python", "PyTorch Lightning", "BigQuery", "TensorBoard"],
     photoFocus: "center 28%",
     logo: "/images/logos/gsk.png",
+    logoFit: "contain",
     imagePaths: ["/images/gsk_co_ops.jpg"],
   },
   {
@@ -158,6 +161,7 @@ export const experiences: Experience[] = [
     tags: ["Python", "TypeScript", "Vue.js", "Optimization"],
     photoFocus: "center 62%",
     logo: "/images/logos/newgrid.png",
+    logoFit: "contain",
     imagePaths: ["/images/Women_of_GTL.jpg"],
   },
   {

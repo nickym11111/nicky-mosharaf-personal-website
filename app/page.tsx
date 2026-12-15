@@ -2,10 +2,13 @@ import Image from "next/image";
 import Sky from "@/components/sunset/Sky";
 import ContactForm from "@/components/sunset/ContactForm";
 import CloudCard, { CloudCardStyles } from "@/components/sunset/CloudCard";
+import TimeCard from "@/components/sunset/TimeCard";
 import { education, experiences, hobbies } from "@/lib/content";
 
 const work = experiences.filter((e) => e.kind === "work");
 const forge = experiences.find((e) => e.company === "Forge at Northeastern");
+// small tilts so the time cards in the rack look hand-placed
+const TILTS = [-1.2, 0.8, -0.6, 1.1];
 const gpa = education.stats.find((s) => s.label === "GPA");
 const honors = education.stats.filter((s) => s.label !== "GPA");
 const [sunsets, travel, food] = hobbies;
@@ -49,15 +52,6 @@ const Heading = ({ children }: { children: React.ReactNode }) => (
   <h2 className="font-display text-4xl leading-tight sm:text-5xl">{children}</h2>
 );
 
-const Tags = ({ tags }: { tags: string[] }) => (
-  <ul className="flex flex-wrap gap-1.5" aria-label="Tools">
-    {tags.map((t) => (
-      <li key={t} className="rounded-full bg-white/60 px-2.5 py-1 text-xs">
-        {t}
-      </li>
-    ))}
-  </ul>
-);
 
 export default function Home() {
   return (
@@ -163,43 +157,24 @@ export default function Home() {
 
         {/* 1:15 PM: work */}
         <Hour id="work" sky="#f6deb6" time="1:15 PM">
-          <Heading>Clocked in</Heading>
-          <ul className="grid gap-4 md:grid-cols-2">
-            {work.map((e) => {
-              const photo = e.imagePaths.find((p): p is string => !!p);
-              return (
-                <li key={e.company} className="overflow-hidden rounded-2xl bg-[#fff8ec]">
-                  {photo && (
-                    <Image
-                      src={photo}
-                      alt={`At ${e.company}`}
-                      width={560}
-                      height={220}
-                      sizes="(max-width: 768px) 90vw, 540px"
-                      className="aspect-[2/1] w-full object-cover"
-                      style={{ objectPosition: e.photoFocus ?? "center" }}
-                    />
-                  )}
-                  <div className="flex flex-col gap-3 p-6">
-                    <div>
-                      <h3 className="font-display text-2xl">{e.company}</h3>
-                      <p className="text-sm text-[#5a4e44]">
-                        {e.role} · {e.term ?? e.period}
-                      </p>
-                    </div>
-                    {(e.summary ?? e.highlights) && (
-                      <ul className="list-disc pl-5 text-[15px] leading-relaxed text-[#4a4038]">
-                        {(e.summary ?? e.highlights)!.map((h) => (
-                          <li key={h}>{h}</li>
-                        ))}
-                      </ul>
-                    )}
-                    <Tags tags={e.tags} />
-                  </div>
+          <div className="flex flex-col gap-1">
+            <Heading>Clocked in</Heading>
+            <p className="text-sm text-[#4a4038]">
+              Newest to oldest<span className="hidden lg:inline">, left to right</span>
+            </p>
+          </div>
+
+          {/* the time clock rack: a wooden board the cards stand in, with a rail along the bottom */}
+          <div className="relative rounded-[10px] bg-[#c99d6e] px-4 pb-24 pt-8 shadow-[inset_0_0_0_6px_#b48658] sm:px-6">
+            <ol className="grid items-start gap-x-8 gap-y-28 sm:grid-cols-2 lg:grid-cols-4">
+              {work.map((job, i) => (
+                <li key={job.company}>
+                  <TimeCard job={job} tilt={TILTS[i % TILTS.length]} />
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ol>
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-10 rounded-b-[10px] bg-[#a97a4d]" />
+          </div>
         </Hour>
 
         {/* 4:40 PM: Forge */}
