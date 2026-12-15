@@ -3,33 +3,92 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * A text card drawn as one of the site's flat cartoon clouds.
+ * A text card shaped like a cartoon cloud: one continuous scalloped outline all the way round.
  *
- * Uses the exact cloud shapes from the original background clouds (same puffs, same sizes and
- * positions, on a 200 x 100 grid). The card measures its content, scales the shape uniformly so
- * the cloud is as wide as the content, and lines the content up with the top of the cloud's
- * body. The only change from the background clouds is that the flat base extends down to fit
- * the text. Until the size is known (first paint) the card shows a plain white rounded box.
- * Cards bob gently and stay still for reduced motion (see CloudCardStyles).
+ * The card measures its content and traces a very rounded rectangle around it. It walks that
+ * outline clockwise, dropping points at varied spacing, and joins each pair of points with an
+ * arc that bulges outward. Bumps are big and round along the top, medium on the sides, and
+ * smaller and flatter along the bottom, the way real cloud bottoms flatten out. Each `shape`
+ * uses a different rhythm of bump sizes so neighbouring cards don't match.
+ *
+ * Until the size is known (first paint) the card shows a plain white rounded box. Cards bob
+ * gently and stay still for reduced motion (see CloudCardStyles).
  */
-type Shape = { circles: [number, number, number][]; base: [number, number, number, number] };
 
-// Copied from the background clouds (commit e5152ca, components/sunset/Clouds.tsx).
-const SHAPES: Shape[] = [
-  { circles: [[52, 66, 26], [92, 50, 38], [138, 60, 30], [166, 74, 18]], base: [30, 66, 150, 30] },
-  { circles: [[60, 62, 30], [108, 56, 36], [146, 70, 22]], base: [36, 66, 128, 30] },
-  { circles: [[44, 72, 18], [78, 58, 28], [118, 46, 36], [156, 66, 24]], base: [28, 70, 150, 26] },
+// Multipliers applied to bump spacing in turn, one rhythm per shape.
+const RHYTHMS = [
+  [1.0, 1.3, 0.85, 1.15, 0.95, 1.25, 0.9],
+  [1.2, 0.9, 1.1, 1.35, 0.85, 1.0, 1.15],
+  [0.9, 1.15, 1.3, 0.95, 1.2, 0.85, 1.05],
 ];
 
-/** How far above the base (in shape units) the text may start; the puffs are solid there. */
-const TEXT_ABOVE_BASE = 20;
+const MARGIN = 70; // room around the card for bumps to bulge into, in px
 
-function extent(shape: Shape) {
-  const [bx, by, bw] = shape.base;
-  const minX = Math.min(bx, ...shape.circles.map(([cx, , r]) => cx - r));
-  const maxX = Math.max(bx + bw, ...shape.circles.map(([cx, , r]) => cx + r));
-  const topY = Math.min(...shape.circles.map(([, cy, r]) => cy - r));
-  return { minX, maxX, topY, textTop: by - TEXT_ABOVE_BASE };
+type Pt = { x: number; y: number; ny: number }; // ny: vertical part of the outward normal
+
+/** A point a distance `s` clockwise along a rounded rectangle, starting at the top-left. */
+function pointAt(s: number, w: number, h: number, r: number): Pt {
+  const top = w - 2 * r;
+  const side = h - 2 * r;
+  const arc = (Math.PI / 2) * r;
+  const corner = (cx: number, cy: number, startAngle: number, d: number): Pt => {
+    const a = startAngle + d / r;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a), ny: Math.sin(a) };
+  };
+  const segs: [number, (d: number) => Pt][] = [
+    [top, (d) => ({ x: r + d, y: 0, ny: -1 })],
+    [arc, (d) => corner(w - r, r, -Math.PI / 2, d)],
+    [side, (d) => ({ x: w, y: r + d, ny: 0 })],
+    [arc, (d) => corner(w - r, h - r, 0, d)],
+    [top, (d) => ({ x: w - r - d, y: h, ny: 1 })],
+    [arc, (d) => corner(r, h - r, Math.PI / 2, d)],
+    [side, (d) => ({ x: 0, y: h - r - d, ny: 0 })],
+    [arc, (d) => corner(r, r, Math.PI, d)],
+  ];
+  for (const [len, at] of segs) {
+    if (s <= len) return at(s);
+    s -= len;
+  }
+  return { x: r, y: 0, ny: -1 };
+}
+
+function cloudPath(w: number, h: number, shape: number) {
+  const r = Math.min(w, h) * 0.42;
+  const perimeter = 2 * (w - 2 * r) + 2 * (h - 2 * r) + 2 * Math.PI * r;
+  const rhythm = RHYTHMS[shape % RHYTHMS.length];
+
+  // walk the outline, choosing the next gap from where we are (top, side or bottom)
+  const gaps: number[] = [];
+  let s = 0;
+  for (let i = 0; s < perimeter; i++) {
+    const { ny } = pointAt(s, w, h, r);
+    const base =
+      ny < -0.5 ? Math.min(Math.max(w * 0.2, 80), 150) : ny > 0.5 ? Math.min(Math.max(w * 0.17, 70), 130) : Math.min(Math.max(h * 0.45, 60), 105);
+    const gap = base * rhythm[i % rhythm.length];
+    gaps.push(gap);
+    s += gap;
+  }
+  // stretch the gaps slightly so the last bump lands exactly back at the start
+  const stretch = perimeter / gaps.reduce((a, b) => a + b, 0);
+  const pts: Pt[] = [];
+  s = 0;
+  for (const g of gaps) {
+    pts.push(pointAt(s, w, h, r));
+    s += g * stretch;
+  }
+
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % pts.length];
+    const chord = Math.hypot(b.x - a.x, b.y - a.y);
+    // round bumps on top and sides; a larger radius on the bottom makes flatter bumps
+    const bottom = (a.ny + b.ny) / 2 > 0.5;
+    const radius = chord * (bottom ? 0.95 : 0.56);
+    // clockwise walk + sweep-flag 1 = each arc bulges outward
+    d += ` A ${radius.toFixed(1)} ${radius.toFixed(1)} 0 0 1 ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  }
+  return `${d} Z`;
 }
 
 export default function CloudCard({
@@ -58,41 +117,23 @@ export default function CloudCard({
     return () => ro.disconnect();
   }, []);
 
-  const s = SHAPES[shape];
-  const e = extent(s);
-  const [bx, by, bw, bh] = s.base;
-
-  let svg = null;
-  if (size) {
-    const scale = size.w / (e.maxX - e.minX);
-    const above = (e.textTop - e.topY) * scale; // puff height above where the text starts
-    // the base runs from its usual top down to the bottom of the text
-    const baseBottom = e.textTop + size.h / scale;
-    svg = (
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 overflow-visible"
-        style={{ top: -above }}
-        width={size.w}
-        height={size.h + above}
-        viewBox={`${e.minX} ${e.topY} ${e.maxX - e.minX} ${baseBottom - e.topY}`}
-      >
-        <g fill="#ffffff">
-          {s.circles.map(([cx, cy, r]) => (
-            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />
-          ))}
-          <rect x={bx} y={by} width={bw} height={baseBottom - by} rx={bh / 2} />
-        </g>
-      </svg>
-    );
-  }
-
   return (
-    <div className={`cloud-bob relative ${className}`} style={{ animationDuration: `${bob}s` }}>
-      {svg}
+    <div className={`cloud-bob relative mx-8 ${className}`} style={{ animationDuration: `${bob}s` }}>
+      {size && (
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute overflow-visible"
+          style={{ left: -MARGIN, top: -MARGIN }}
+          width={size.w + 2 * MARGIN}
+          height={size.h + 2 * MARGIN}
+          viewBox={`${-MARGIN} ${-MARGIN} ${size.w + 2 * MARGIN} ${size.h + 2 * MARGIN}`}
+        >
+          <path d={cloudPath(size.w, size.h, shape)} fill="#ffffff" />
+        </svg>
+      )}
       <div
         ref={body}
-        className={`relative px-10 pb-8 pt-2 sm:px-12 sm:pb-9 ${size ? "" : "rounded-[28px] bg-white"}`}
+        className={`relative px-8 py-8 sm:px-10 sm:py-9 ${size ? "" : "rounded-[40px] bg-white"}`}
       >
         {children}
       </div>

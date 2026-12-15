@@ -111,7 +111,7 @@ export default function Home() {
           {/* Three cloud-shaped cards: the degree on the left, capstone and RA staggered on the right */}
           <div className="grid gap-x-12 md:grid-cols-2">
             <div className="flex flex-col">
-              <CloudCard shape={0} bob={8} className="mt-28 sm:mt-32">
+              <CloudCard shape={0} bob={8} className="mt-16">
                 <p className="font-display text-2xl sm:text-3xl">{education.school}</p>
                 <p className="mt-1.5 text-[#4a4038]">
                   {education.degree}, {education.concentration}
@@ -139,14 +139,14 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col md:pl-8">
-              <CloudCard shape={1} bob={6.5} className="mt-24">
+              <CloudCard shape={1} bob={6.5} className="mt-16">
                 <p className="text-xs uppercase tracking-widest text-[#5a4e44]">
                   Capstone · {education.capstone.period}
                 </p>
                 <h3 className="mt-1 font-display text-2xl">{education.capstone.name}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
               </CloudCard>
-              <CloudCard shape={2} bob={7.5} className="mt-32 md:ml-10">
+              <CloudCard shape={2} bob={7.5} className="mt-20 md:ml-10">
                 <p className="text-xs uppercase tracking-widest text-[#5a4e44]">On campus</p>
                 <h3 className="mt-1 font-display text-2xl">{education.residentAssistant.title}</h3>
                 <p className="text-sm text-[#5a4e44]">
