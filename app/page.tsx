@@ -176,14 +176,15 @@ export default function Home() {
                       width={560}
                       height={220}
                       sizes="(max-width: 768px) 90vw, 540px"
-                      className="h-48 w-full object-cover"
+                      className="aspect-[2/1] w-full object-cover"
+                      style={{ objectPosition: e.photoFocus ?? "center" }}
                     />
                   )}
                   <div className="flex flex-col gap-3 p-6">
                     <div>
                       <h3 className="font-display text-2xl">{e.company}</h3>
                       <p className="text-sm text-[#5a4e44]">
-                        {e.role} · {e.location} · {e.period}
+                        {e.role} · {e.term ?? e.period}
                       </p>
                     </div>
                     {(e.summary ?? e.highlights) && (

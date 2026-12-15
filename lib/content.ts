@@ -17,12 +17,16 @@ export type Experience = {
   company: string;
   location: string;
   period: string;
+  /** Short term for the home page, e.g. "Fall 2026"; `period` keeps the exact months for /plain. */
+  term?: string;
   /** Full bullets, as on the résumé (used on /plain). */
   highlights?: string[];
   /** One-line versions for the home page; falls back to `highlights`. */
   summary?: string[];
   tags: string[];
   imagePaths: (string | null)[];
+  /** Where to centre the cropped photo on the home page (CSS object-position), e.g. on faces. */
+  photoFocus?: string;
 };
 
 export const experiences: Experience[] = [
@@ -32,6 +36,7 @@ export const experiences: Experience[] = [
     kind: "work",
     location: "Somerville, MA",
     period: "August – December 2026",
+    term: "Fall 2026",
     highlights: [
       "Proposed and built a computer vision quality check that lays a test material pattern, measures coverage against expected thresholds, and alerts the team through a Slack bot when a run drifts out of spec, replacing manual operator inspection across 100+ R&D print runs",
       "Redesigned and rebuilt 5 pages of the printer's touchscreen UI across the stack in Rust, Python and JavaScript, shipping new features and fixing bugs to improve reliability",
@@ -43,6 +48,7 @@ export const experiences: Experience[] = [
       "Drove the product launch: a new website (10K+ visitors), a Kickstarter ($213K+ in week one), and $10K from Google × Kickstarter",
     ],
     tags: ["Computer Vision", "Rust", "Python", "JavaScript", "Hardware"],
+    photoFocus: "center 38%",
     imagePaths: ["/images/studio3e8_icecream.jpg"],
   },
   {
@@ -51,6 +57,7 @@ export const experiences: Experience[] = [
     kind: "work",
     location: "Richmond, VA",
     period: "June – August 2026",
+    term: "Summer 2026",
     highlights: [
       "Built a member ID autofill feature spanning 22 partner loyalty programs in Miles Transfer using Go and Angular, eliminating manual entry of airline and hotel loyalty IDs during rewards transfers",
       "Independently conceived and shipped a regex-based validation system that surfaces partner-specific format hints across all 22 programs, reducing input errors and improving form completion",
@@ -62,6 +69,7 @@ export const experiences: Experience[] = [
       "Caught and fixed 2 existing bugs in Capital One's web app while building the autofill UI, beyond my assigned scope",
     ],
     tags: ["Go", "Angular", "PostgreSQL"],
+    photoFocus: "center 12%",
     imagePaths: ["/images/me_at_capital_one.jpg", "/images/CapitalOneTeam.JPEG"],
   },
   {
@@ -70,6 +78,7 @@ export const experiences: Experience[] = [
     kind: "work",
     location: "Cambridge, MA",
     period: "September – December 2025",
+    term: "Fall 2025",
     highlights: [
       "Refined an Embedder model in PyTorch Lightning to recover from checkpoints and log multiple runs to an interactive TensorBoard dashboard of loss, R² and parameter results",
       "Developed a GraphBatchSampler targeting low-2D, high-3D similarity molecule clusters, reaching 6x representation of targeted molecules in the test set",
@@ -81,6 +90,7 @@ export const experiences: Experience[] = [
       "Built a BigQuery vector database workflow for large embedding datasets, so chemists can run fast 3D similarity searches across libraries",
     ],
     tags: ["Python", "PyTorch Lightning", "BigQuery", "TensorBoard"],
+    photoFocus: "center 28%",
     imagePaths: ["/images/gsk_co_ops.jpg"],
   },
   {
@@ -131,6 +141,7 @@ export const experiences: Experience[] = [
     kind: "work",
     location: "Somerville, MA",
     period: "June – August 2025",
+    term: "Summer 2025",
     highlights: [
       "Created optimization software that significantly increases the transfer capacity of the electricity transmission grid without new hardware, by re-routing flow around congested bottlenecks",
       "Built caches that cut process run time by 45% in Python, and developed 4 full-stack pages in TypeScript and Vue.js to make grid analysis easier to use",
@@ -140,6 +151,7 @@ export const experiences: Experience[] = [
       "Cut run time 45% with caching, and built 4 full-stack pages in TypeScript and Vue.js",
     ],
     tags: ["Python", "TypeScript", "Vue.js", "Optimization"],
+    photoFocus: "center 62%",
     imagePaths: ["/images/Women_of_GTL.jpg"],
   },
   {
