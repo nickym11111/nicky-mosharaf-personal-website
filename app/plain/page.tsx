@@ -75,10 +75,15 @@ export default function PlainPage() {
         Capstone: {education.capstone.name} ({education.capstone.period})
       </h4>
       <p className="mt-1 leading-relaxed">{education.capstone.summary}</p>
-      <h4 className="mt-5 font-semibold">{education.residentAssistant.title}</h4>
-      {education.residentAssistant.description && (
-        <p className="mt-1 leading-relaxed">{education.residentAssistant.description}</p>
-      )}
+      <h4 className="mt-5 font-semibold">
+        {education.residentAssistant.title}, {education.residentAssistant.org}
+      </h4>
+      <p className="text-sm text-stone-600">{education.residentAssistant.period}</p>
+      <ul className="mt-1 list-disc pl-5 leading-relaxed">
+        {education.residentAssistant.highlights.map((h) => (
+          <li key={h}>{h}</li>
+        ))}
+      </ul>
       <h4 className="mt-5 font-semibold">Coursework</h4>
       <p className="mt-1 leading-relaxed">{education.coursework.join(" · ")}</p>
 

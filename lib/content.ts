@@ -220,8 +220,13 @@ export const education = {
   },
   residentAssistant: {
     title: "Resident Assistant",
-    // TODO(Nicky): add a sentence or two about the RA role; the section shows the title only until then.
-    description: "",
+    org: "Northeastern Residential Life",
+    period: "September 2024 – Present",
+    highlights: [
+      "Organize and host 20+ student events, including a 48-hour student hackathon",
+      "Oversee 75+ residents",
+      "Created 15+ bulletin boards promoting campus resources",
+    ],
   },
 };
 

@@ -138,11 +138,14 @@ export default function Home() {
               <div>
                 <p className="text-xs uppercase tracking-widest text-[#5a4e44]">On campus</p>
                 <h3 className="mt-1 font-display text-2xl">{education.residentAssistant.title}</h3>
-                {education.residentAssistant.description && (
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#4a4038]">
-                    {education.residentAssistant.description}
-                  </p>
-                )}
+                <p className="text-sm text-[#5a4e44]">
+                  {education.residentAssistant.org} · {education.residentAssistant.period}
+                </p>
+                <ul className="mt-2 list-disc pl-5 text-[15px] leading-relaxed text-[#4a4038]">
+                  {education.residentAssistant.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
               </div>
               <div>
                 <p className="mb-2 text-xs uppercase tracking-widest text-[#5a4e44]">Coursework</p>
