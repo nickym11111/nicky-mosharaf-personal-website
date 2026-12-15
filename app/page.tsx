@@ -111,7 +111,7 @@ export default function Home() {
           {/* Three cloud-shaped cards: the degree on the left, capstone and RA staggered on the right */}
           <div className="grid gap-x-12 md:grid-cols-2">
             <div className="flex flex-col">
-              <CloudCard shape={0} bob={8} className="mt-24 sm:mt-28">
+              <CloudCard shape={0} bob={8} className="mt-28 sm:mt-32">
                 <p className="font-display text-2xl sm:text-3xl">{education.school}</p>
                 <p className="mt-1.5 text-[#4a4038]">
                   {education.degree}, {education.concentration}

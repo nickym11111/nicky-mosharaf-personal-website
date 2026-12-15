@@ -3,44 +3,33 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * A text card shaped like a flat cartoon cloud.
+ * A text card drawn as one of the site's flat cartoon clouds.
  *
- * The card measures itself, then draws one white SVG shape around its content:
- * - a row of overlapping puffs along the top (sized to the card's width, so no gaps between them),
- * - a rounded lobe bulging out a little on each side,
- * - a flat bottom with softly rounded corners.
- * All parts share one fill, so together they read as a single cloud outline. Until the size is
- * known (first paint) the card shows a plain white rounded box. Cards bob gently; they stay still
- * for reduced motion (see CloudCardStyles).
+ * Uses the exact cloud shapes from the original background clouds (same puffs, same sizes and
+ * positions, on a 200 x 100 grid). The card measures its content, scales the shape uniformly so
+ * the cloud is as wide as the content, and lines the content up with the top of the cloud's
+ * body. The only change from the background clouds is that the flat base extends down to fit
+ * the text. Until the size is known (first paint) the card shows a plain white rounded box.
+ * Cards bob gently and stay still for reduced motion (see CloudCardStyles).
  */
+type Shape = { circles: [number, number, number][]; base: [number, number, number, number] };
 
-// Per-shape puff sizes and how far each puff sits down from the top edge, so cards differ.
-const PATTERNS = [
-  { sizes: [1.0, 1.35, 1.1, 0.9, 1.2], drops: [0.15, -0.05, 0.1, 0.2, 0.05] },
-  { sizes: [1.15, 1.0, 1.3, 0.95, 1.1], drops: [0.0, 0.2, -0.05, 0.15, 0.1] },
-  { sizes: [0.9, 1.2, 1.0, 1.35, 1.05], drops: [0.2, 0.05, 0.15, -0.05, 0.1] },
+// Copied from the background clouds (commit e5152ca, components/sunset/Clouds.tsx).
+const SHAPES: Shape[] = [
+  { circles: [[52, 66, 26], [92, 50, 38], [138, 60, 30], [166, 74, 18]], base: [30, 66, 150, 30] },
+  { circles: [[60, 62, 30], [108, 56, 36], [146, 70, 22]], base: [36, 66, 128, 30] },
+  { circles: [[44, 72, 18], [78, 58, 28], [118, 46, 36], [156, 66, 24]], base: [28, 70, 150, 26] },
 ];
 
-const SIDE = 18; // how far the side lobes bulge past the card, in px
+/** How far above the base (in shape units) the text may start; the puffs are solid there. */
+const TEXT_ABOVE_BASE = 20;
 
-type Circle = { cx: number; cy: number; r: number };
-
-function cloudGeometry(w: number, h: number, shape: number) {
-  const { sizes, drops } = PATTERNS[shape % PATTERNS.length];
-  const n = Math.min(5, Math.max(3, Math.round(w / 150)));
-  const slot = w / n;
-  const puffs: Circle[] = Array.from({ length: n }, (_, i) => {
-    const r = (slot * 1.15 * sizes[i]) / 2;
-    // a positive drop moves the puff's centre below the top edge; the puff bulges up by r - cy
-    return { cx: slot * (i + 0.5), cy: r * 0.25 * (1 + drops[i]), r };
-  });
-  const sideR = Math.min(h * 0.32, 70);
-  const sides: Circle[] = [
-    { cx: sideR - SIDE, cy: h * 0.55, r: sideR },
-    { cx: w - sideR + SIDE, cy: h * 0.55, r: sideR },
-  ];
-  const bulge = Math.max(...puffs.map((p) => p.r - p.cy), 0);
-  return { circles: [...puffs, ...sides], bulge };
+function extent(shape: Shape) {
+  const [bx, by, bw] = shape.base;
+  const minX = Math.min(bx, ...shape.circles.map(([cx, , r]) => cx - r));
+  const maxX = Math.max(bx + bw, ...shape.circles.map(([cx, , r]) => cx + r));
+  const topY = Math.min(...shape.circles.map(([, cy, r]) => cy - r));
+  return { minX, maxX, topY, textTop: by - TEXT_ABOVE_BASE };
 }
 
 export default function CloudCard({
@@ -69,30 +58,41 @@ export default function CloudCard({
     return () => ro.disconnect();
   }, []);
 
-  const geo = size ? cloudGeometry(size.w, size.h, shape) : null;
-  const pad = 4;
+  const s = SHAPES[shape];
+  const e = extent(s);
+  const [bx, by, bw, bh] = s.base;
+
+  let svg = null;
+  if (size) {
+    const scale = size.w / (e.maxX - e.minX);
+    const above = (e.textTop - e.topY) * scale; // puff height above where the text starts
+    // the base runs from its usual top down to the bottom of the text
+    const baseBottom = e.textTop + size.h / scale;
+    svg = (
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 overflow-visible"
+        style={{ top: -above }}
+        width={size.w}
+        height={size.h + above}
+        viewBox={`${e.minX} ${e.topY} ${e.maxX - e.minX} ${baseBottom - e.topY}`}
+      >
+        <g fill="#ffffff">
+          {s.circles.map(([cx, cy, r]) => (
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />
+          ))}
+          <rect x={bx} y={by} width={bw} height={baseBottom - by} rx={bh / 2} />
+        </g>
+      </svg>
+    );
+  }
 
   return (
-    <div className={`cloud-bob relative mx-5 ${className}`} style={{ animationDuration: `${bob}s` }}>
-      {size && geo && (
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute overflow-visible"
-          style={{ left: -SIDE - pad, top: -geo.bulge - pad }}
-          width={size.w + 2 * (SIDE + pad)}
-          height={size.h + geo.bulge + 2 * pad}
-        >
-          <g fill="#ffffff" transform={`translate(${SIDE + pad} ${geo.bulge + pad})`}>
-            <rect x={0} y={0} width={size.w} height={size.h} rx={28} />
-            {geo.circles.map((c, i) => (
-              <circle key={i} cx={c.cx} cy={c.cy} r={c.r} />
-            ))}
-          </g>
-        </svg>
-      )}
+    <div className={`cloud-bob relative ${className}`} style={{ animationDuration: `${bob}s` }}>
+      {svg}
       <div
         ref={body}
-        className={`relative px-7 pb-8 pt-4 sm:px-10 sm:pb-9 sm:pt-5 ${size ? "" : "rounded-[28px] bg-white"}`}
+        className={`relative px-10 pb-8 pt-2 sm:px-12 sm:pb-9 ${size ? "" : "rounded-[28px] bg-white"}`}
       >
         {children}
       </div>
@@ -108,5 +108,5 @@ export function CloudCardStyles() {
       .cloud-bob { animation: cloud-bob ease-in-out infinite; }
       @media (prefers-reduced-motion: reduce) { .cloud-bob { animation: none } }
     `}</style>
-  )
+  );
 }
