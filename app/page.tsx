@@ -108,23 +108,23 @@ export default function Home() {
         <Hour id="school" sky="#f7f1e3" time="10:30 AM">
           <Heading>Class is in session</Heading>
 
-          {/* Three cloud cards, wide enough for a proper cloud shape, stacked in a gentle zigzag */}
-          <div className="flex flex-col gap-6 pt-6">
-            <CloudCard shape={0} bob={8} className="w-full md:w-[78%]">
-              <p className="font-display text-2xl sm:text-3xl">{education.school}</p>
-              <p className="mt-1.5 text-[#4a4038]">
+          {/* Three cloud cards: the degree on top, capstone and RA side by side beneath it */}
+          <div className="flex flex-col gap-6 pt-4">
+            <CloudCard shape={0} bob={8} className="w-full md:w-[62%]">
+              <p className="font-display text-2xl">{education.school}</p>
+              <p className="mt-1 text-[15px] text-[#4a4038]">
                 {education.degree}, {education.concentration}
               </p>
-              <p className="mt-0.5 text-sm text-[#5a4e44]">
+              <p className="text-[13px] text-[#5a4e44]">
                 {education.college} · {education.expected}
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <p className="font-display text-5xl leading-none">
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+                <p className="font-display text-4xl leading-none">
                   {gpa?.value.split(" ")[0]} <span className="font-sans text-sm text-[#5a4e44]">GPA</span>
                 </p>
-                <ul className="flex flex-wrap gap-1.5" aria-label="Honors">
+                <ul className="flex flex-wrap justify-center gap-1.5" aria-label="Honors">
                   {honors.map((h) => (
-                    <li key={h.label} className="rounded-full bg-[#f7f1e3] px-3 py-1.5 text-[13px]">
+                    <li key={h.label} className="rounded-full bg-[#f7f1e3] px-3 py-1 text-[13px]">
                       {h.value}
                     </li>
                   ))}
@@ -132,26 +132,28 @@ export default function Home() {
               </div>
             </CloudCard>
 
-            <CloudCard shape={1} bob={6.5} className="w-full md:ml-auto md:w-[72%]">
-              <p className="text-xs uppercase tracking-widest text-[#5a4e44]">
-                Capstone · {education.capstone.period}
-              </p>
-              <h3 className="mt-1 font-display text-2xl">{education.capstone.name}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
-            </CloudCard>
+            <div className="grid gap-6 md:grid-cols-2 md:gap-10">
+              <CloudCard shape={1} bob={6.5}>
+                <p className="text-[11px] uppercase tracking-widest text-[#5a4e44]">
+                  Capstone · {education.capstone.period}
+                </p>
+                <h3 className="mt-0.5 font-display text-xl">{education.capstone.name}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
+              </CloudCard>
 
-            <CloudCard shape={2} bob={7.5} className="w-full md:ml-[8%] md:w-[74%]">
-              <p className="text-xs uppercase tracking-widest text-[#5a4e44]">On campus</p>
-              <h3 className="mt-1 font-display text-2xl">{education.residentAssistant.title}</h3>
-              <p className="text-sm text-[#5a4e44]">
-                {education.residentAssistant.org} · {education.residentAssistant.period}
-              </p>
-              <ul className="mt-2 list-disc pl-5 text-[15px] leading-relaxed text-[#4a4038]">
-                {education.residentAssistant.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </CloudCard>
+              <CloudCard shape={2} bob={7.5} className="md:mt-10">
+                <p className="text-[11px] uppercase tracking-widest text-[#5a4e44]">On campus</p>
+                <h3 className="mt-0.5 font-display text-xl">{education.residentAssistant.title}</h3>
+                <p className="text-[13px] text-[#5a4e44]">
+                  {education.residentAssistant.org} · {education.residentAssistant.period}
+                </p>
+                <ul className="mt-1.5 flex flex-col gap-0.5 text-sm leading-relaxed text-[#4a4038]">
+                  {education.residentAssistant.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              </CloudCard>
+            </div>
 
             <p className="max-w-3xl pt-4 text-[15px] leading-relaxed text-[#4a4038]">
               <span className="mb-1 block text-xs uppercase tracking-widest text-[#5a4e44]">Coursework</span>

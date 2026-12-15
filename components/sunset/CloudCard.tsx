@@ -11,8 +11,8 @@ import { useEffect, useRef, useState } from "react";
  *   `PEAKS` (small, bigger, biggest, smaller...), which gives the mound its triangle shape;
  * - a band along the bottom between the end circles, so the bottom is one flat line with the
  *   end circles rounding off its corners.
- * The circles are grown until the text block (centred, in the lower, wider part of the mound)
- * fits entirely inside the cloud. Until it has measured itself, the card shows a plain white
+ * The circles are grown until the centred text block fits inside the cloud: its lower lines in the
+ * wide body, its short top lines (label, title) up under the dome. Until it has measured itself, the card shows a plain white
  * rounded box. Cards bob gently and stay still for reduced motion (see CloudCardStyles).
  */
 
@@ -27,9 +27,14 @@ const PEAKS = [
 const SHADOW = "#eadfc9"; // a flat shadow along the bottom edge, a shade deeper than the cream sky
 const SHADOW_DROP = 7; // px
 
-const TEXT_WIDTH = 0.6; // text block width as a share of the card's width
-const BOTTOM_PAD = 30; // space between the text and the flat bottom, px
-const EDGE_ROOM = 14; // minimum cloud around the text block, px
+const TEXT_WIDTH = 0.66; // text block width as a share of the card's width
+const BOTTOM_PAD = 26; // space between the text and the flat bottom, px
+const EDGE_ROOM = 12; // minimum cloud around the text block, px
+// Text in a card is centred, so its top lines (label, title) are short. Only the top part of the
+// block has to fit under the dome, and only at this share of the full width; that keeps the
+// dome compact and lets the text fill it.
+const TOP_SHARE = 0.35;
+const TOP_WIDTH = 0.62;
 
 type Circle = { x: number; r: number }; // centre x and radius; every circle sits on the bottom line
 
@@ -54,10 +59,15 @@ function buildCloud(width: number, textH: number, peaks: number[]) {
       (y <= band && x >= circles[0].x && x <= circles[circles.length - 1].x) ||
       circles.some((c) => (x - c.x) ** 2 + (y - c.r) ** 2 <= c.r ** 2);
     let fits = true;
-    for (let row = 0; row <= 6 && fits; row++) {
-      const y = ty0 + ((ty1 - ty0) * row) / 6;
+    const mid = width / 2;
+    const half = (tx1 - tx0) / 2;
+    for (let row = 0; row <= 8 && fits; row++) {
+      const t = row / 8; // 0 = bottom of the text block, 1 = top
+      const y = ty0 + (ty1 - ty0) * t;
+      // full width for most of the block, narrowing towards the top lines
+      const narrow = t <= 1 - TOP_SHARE ? 1 : 1 - (1 - TOP_WIDTH) * ((t - (1 - TOP_SHARE)) / TOP_SHARE);
       for (let col = 0; col <= 14 && fits; col++) {
-        fits = inside(tx0 + ((tx1 - tx0) * col) / 14, y);
+        fits = inside(mid - half * narrow + ((2 * half * narrow) * col) / 14, y);
       }
     }
     if (fits) {
@@ -135,7 +145,7 @@ export default function CloudCard({
       )}
       <div
         ref={content}
-        className={cloud ? "absolute" : "relative mx-auto rounded-[32px] bg-white p-8"}
+        className={`text-center ${cloud ? "absolute" : "relative mx-auto rounded-[32px] bg-white p-8"}`}
         style={{
           width: width !== null ? width * TEXT_WIDTH : undefined,
           ...(cloud && width !== null && textH !== null
