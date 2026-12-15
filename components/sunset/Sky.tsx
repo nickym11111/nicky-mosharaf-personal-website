@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Clouds from "./Clouds";
 
 /**
  * The scroll-driven sky. Every <section data-sky="#hex" data-time="8:04 AM"> on the page is a
  * stop: as you scroll between two sections the background blends from one colour to the next,
- * the clouds change colour with it, the sun sinks from the top right to below the horizon, and the
- * clock shows the nearest time.
+ * the sun sinks from the top right to below the horizon, and the clock shows the nearest time.
  * It writes styles straight to the DOM on each animation frame, so scrolling never re-renders React.
  */
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -21,7 +19,6 @@ export default function Sky() {
   const sky = useRef<HTMLDivElement>(null);
   const sun = useRef<HTMLDivElement>(null);
   const clock = useRef<HTMLSpanElement>(null);
-  const clouds = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sections = [...document.querySelectorAll<HTMLElement>("section[data-sky]")];
@@ -41,8 +38,6 @@ export default function Sky() {
       const t = Math.min(Math.max((within - 0.6) / 0.4, 0), 1);
       const colour = mix(hex(cur.dataset.sky!), hex(next.dataset.sky!), t);
       if (sky.current) sky.current.style.backgroundColor = rgb(colour);
-      const cloud = mix(hex(cur.dataset.cloud ?? "#ffffff"), hex(next.dataset.cloud ?? "#ffffff"), t);
-      clouds.current?.style.setProperty("--cloud", rgb(cloud));
       if (clock.current) clock.current.textContent = (t > 0.5 ? next : cur).dataset.time ?? "";
 
       // The sun sets over the whole page: high at the top, gone below the horizon by dusk.
@@ -80,10 +75,6 @@ export default function Sky() {
         className="fixed -z-10 h-[90px] w-[90px] rounded-full bg-[#f6d77a]"
         style={{ top: "8vh", right: "10vw" }}
       />
-      {/* clouds float in front of the sun, behind the page content */}
-      <div ref={clouds} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <Clouds />
-      </div>
       <div className="fixed right-4 top-4 z-50 rounded-full bg-white/80 px-3.5 py-1.5 text-[13px] font-semibold tracking-wide text-[#2a2320] shadow-sm backdrop-blur sm:right-6 sm:top-5">
         <span ref={clock}>8:04 AM</span>
       </div>

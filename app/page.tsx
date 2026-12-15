@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Sky from "@/components/sunset/Sky";
 import ContactForm from "@/components/sunset/ContactForm";
+import CloudCard, { CloudCardStyles } from "@/components/sunset/CloudCard";
 import { education, experiences, hobbies } from "@/lib/content";
 
 const work = experiences.filter((e) => e.kind === "work");
 const forge = experiences.find((e) => e.company === "Forge at Northeastern");
-const practicum = experiences.find((e) => e.company === "Northeastern University");
+const gpa = education.stats.find((s) => s.label === "GPA");
+const honors = education.stats.filter((s) => s.label !== "GPA");
 const [sunsets, travel, food] = hobbies;
 
 const NAV = [
@@ -20,15 +22,12 @@ const NAV = [
 function Hour({
   id,
   sky,
-  cloud,
   time,
   dark = false,
   children,
 }: {
   id: string;
   sky: string;
-  /** Colour of the clouds while this section is on screen; blends with the sky as you scroll. */
-  cloud: string;
   time: string;
   dark?: boolean;
   children: React.ReactNode;
@@ -37,7 +36,6 @@ function Hour({
     <section
       id={id}
       data-sky={sky}
-      data-cloud={cloud}
       data-time={time}
       aria-label={time}
       className={`scroll-mt-16 px-[6%] py-24 sm:py-32 ${dark ? "text-[#f7eedf]" : "text-[#2a2320]"}`}
@@ -65,6 +63,7 @@ export default function Home() {
   return (
     <div className="relative font-sans">
       <Sky />
+      <CloudCardStyles />
 
       <nav
         aria-label="Sections"
@@ -82,7 +81,7 @@ export default function Home() {
 
       <main>
         {/* 8:04 AM: hello */}
-        <Hour id="top" sky="#eef3f7" cloud="#ffffff" time="8:04 AM">
+        <Hour id="top" sky="#eef3f7" time="8:04 AM">
           <div className="flex flex-wrap items-center gap-12 pt-10">
             <div className="flex min-w-0 flex-[999_1_440px] flex-col gap-6">
               <h1 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl">
@@ -106,62 +105,65 @@ export default function Home() {
         </Hour>
 
         {/* 10:30 AM: Northeastern */}
-        <Hour id="school" sky="#f7f1e3" cloud="#ffffff" time="10:30 AM">
+        <Hour id="school" sky="#f7f1e3" time="10:30 AM">
           <Heading>Class is in session</Heading>
 
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
-              <p className="font-display text-2xl">{education.school}</p>
-              <p className="text-[#4a4038]">
-                {education.degree}, {education.concentration}
-              </p>
-              <p className="text-sm text-[#5a4e44]">
-                {education.college} · {education.expected}
+          {/* Three cloud-shaped cards: the degree on the left, capstone and RA staggered on the right */}
+          <div className="grid gap-x-12 md:grid-cols-2">
+            <div className="flex flex-col">
+              <CloudCard shape={0} bob={8} className="mt-24 sm:mt-28">
+                <p className="font-display text-2xl sm:text-3xl">{education.school}</p>
+                <p className="mt-1.5 text-[#4a4038]">
+                  {education.degree}, {education.concentration}
+                </p>
+                <p className="mt-0.5 text-sm text-[#5a4e44]">
+                  {education.college} · {education.expected}
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-5">
+                  <p className="font-display text-5xl leading-none sm:text-6xl">
+                    {gpa?.value.split(" ")[0]} <span className="font-sans text-sm text-[#5a4e44]">GPA</span>
+                  </p>
+                  <ul className="flex flex-col items-start gap-1.5" aria-label="Honors">
+                    {honors.map((h) => (
+                      <li key={h.label} className="rounded-full bg-[#f7f1e3] px-3 py-1.5 text-[13px]">
+                        {h.value}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </CloudCard>
+              <p className="mt-10 px-2 text-[15px] leading-relaxed text-[#4a4038]">
+                <span className="mb-1 block text-xs uppercase tracking-widest text-[#5a4e44]">Coursework</span>
+                {education.coursework.join(" · ")}
               </p>
             </div>
-            <dl className="grid gap-3 sm:grid-cols-3">
-              {education.stats.map((s) => (
-                <div key={s.label} className="rounded-2xl bg-white/70 px-5 py-4">
-                  <dt className="text-xs uppercase tracking-widest text-[#5a4e44]">{s.label}</dt>
-                  <dd className="mt-1 text-lg font-semibold">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="text-[15px] leading-relaxed text-[#4a4038]">
-              <span className="mr-2 text-xs uppercase tracking-widest text-[#5a4e44]">Coursework</span>
-              {education.coursework.join(" · ")}
-            </p>
-          </div>
 
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <div className="flex flex-col rounded-2xl bg-white/70 p-6">
-              <p className="text-xs uppercase tracking-widest text-[#5a4e44]">Capstone</p>
-              <h3 className="mt-1 font-display text-2xl">{education.capstone.name}</h3>
-              <p className="text-sm text-[#5a4e44]">{education.capstone.period}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
-              {practicum && (
-                <div className="mt-auto pt-4">
-                  <Tags tags={practicum.tags} />
-                </div>
-              )}
-            </div>
-            <div className="flex flex-col rounded-2xl bg-white/70 p-6">
-              <p className="text-xs uppercase tracking-widest text-[#5a4e44]">On campus</p>
-              <h3 className="mt-1 font-display text-2xl">{education.residentAssistant.title}</h3>
-              <p className="text-sm text-[#5a4e44]">
-                {education.residentAssistant.org} · {education.residentAssistant.period}
-              </p>
-              <ul className="mt-3 list-disc pl-5 text-[15px] leading-relaxed text-[#4a4038]">
-                {education.residentAssistant.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
+            <div className="flex flex-col md:pl-8">
+              <CloudCard shape={1} bob={6.5} className="mt-24">
+                <p className="text-xs uppercase tracking-widest text-[#5a4e44]">
+                  Capstone · {education.capstone.period}
+                </p>
+                <h3 className="mt-1 font-display text-2xl">{education.capstone.name}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
+              </CloudCard>
+              <CloudCard shape={2} bob={7.5} className="mt-32 md:ml-10">
+                <p className="text-xs uppercase tracking-widest text-[#5a4e44]">On campus</p>
+                <h3 className="mt-1 font-display text-2xl">{education.residentAssistant.title}</h3>
+                <p className="text-sm text-[#5a4e44]">
+                  {education.residentAssistant.org} · {education.residentAssistant.period}
+                </p>
+                <ul className="mt-2 list-disc pl-5 text-[15px] leading-relaxed text-[#4a4038]">
+                  {education.residentAssistant.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              </CloudCard>
             </div>
           </div>
         </Hour>
 
         {/* 1:15 PM: work */}
-        <Hour id="work" sky="#f6deb6" cloud="#fff6e6" time="1:15 PM">
+        <Hour id="work" sky="#f6deb6" time="1:15 PM">
           <Heading>Clocked in</Heading>
           <ul className="grid gap-4 md:grid-cols-2">
             {work.map((e) => {
@@ -202,7 +204,7 @@ export default function Home() {
 
         {/* 4:40 PM: Forge */}
         {forge?.roles && (
-          <Hour id="forge" sky="#f3c894" cloud="#fbe2bd" time="4:40 PM">
+          <Hour id="forge" sky="#f3c894" time="4:40 PM">
             <Heading>After class: Forge</Heading>
             <p className="max-w-2xl text-lg leading-relaxed text-[#3a2e26]">
               Forge at Northeastern is a student-run software studio. I started as a developer, led a project
@@ -235,7 +237,7 @@ export default function Home() {
         )}
 
         {/* 6:05 PM: life */}
-        <Hour id="life" sky="#f1b97a" cloud="#f8d3a6" time="6:05 PM">
+        <Hour id="life" sky="#f1b97a" time="6:05 PM">
           <Heading>Off the clock</Heading>
           <p className="max-w-xl text-lg leading-relaxed text-[#3a2e26]">
             Usually somewhere new, or looking for something good to eat.
@@ -278,7 +280,7 @@ export default function Home() {
         </Hour>
 
         {/* 7:12 PM: golden hour */}
-        <Hour id="golden" sky="#d96f4e" cloud="#f09a7a" time="7:12 PM">
+        <Hour id="golden" sky="#d96f4e" time="7:12 PM">
           <h2 className="font-display text-5xl text-[#22140f] sm:text-7xl">Golden hour.</h2>
           <p className="max-w-xl text-lg leading-relaxed text-[#22140f]">
             My favourite part of any day. I chase these wherever I am.
@@ -302,7 +304,7 @@ export default function Home() {
         </Hour>
 
         {/* 8:30 PM: dusk */}
-        <Hour id="hi" sky="#2e2440" cloud="#45385c" time="8:30 PM" dark>
+        <Hour id="hi" sky="#2e2440" time="8:30 PM" dark>
           <h2 className="font-display text-4xl leading-tight sm:text-6xl">
             Before it gets dark, <em>say hi.</em>
           </h2>

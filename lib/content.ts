@@ -220,7 +220,7 @@ export const education = {
   },
   residentAssistant: {
     title: "Resident Assistant",
-    org: "Northeastern Residential Life",
+    org: "Residential Life",
     period: "September 2024 – Present",
     highlights: [
       "Organize and host 20+ student events, including a 48-hour student hackathon",
