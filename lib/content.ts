@@ -16,12 +16,9 @@ export type Experience = {
   company: string;
   location: string;
   period: string;
-  upcoming: boolean;
   highlights?: string[];
   tags: string[];
   imagePaths: (string | null)[];
-  imageAspect?: string;
-  imageWidth?: string;
 };
 
 export const experiences: Experience[] = [
@@ -31,15 +28,12 @@ export const experiences: Experience[] = [
     kind: "work",
     location: "Somerville, MA",
     period: "August – December 2026",
-    upcoming: false,
     highlights: [
       "Rebuilding the operator UI end to end for a breakthrough metal 3D printer",
       "Building a computer vision system to detect and stop faulty prints early",
     ],
     tags: ["Full-Stack", "Computer Vision", "Hardware", "Rust"],
     imagePaths: ["/images/studio3e8_icecream.jpg"],
-    imageAspect: "aspect-[16/9]",
-    imageWidth: "w-64",
   },
   {
     role: "Software Engineer Intern",
@@ -47,7 +41,6 @@ export const experiences: Experience[] = [
     kind: "work",
     location: "Richmond, VA",
     period: "June – August 2026",
-    upcoming: false,
     highlights: [
       "Built a Go/Angular autofill feature spanning 22 partner loyalty programs",
       "Proposed and shipped an end-to-end regex validation system",
@@ -55,7 +48,6 @@ export const experiences: Experience[] = [
     ],
     tags: ["Go", "Angular", "PostgreSQL"],
     imagePaths: ["/images/me_at_capital_one.jpg", "/images/CapitalOneTeam.JPEG"],
-    imageWidth: "w-48",
   },
   {
     role: "Machine Learning Co-op",
@@ -63,7 +55,6 @@ export const experiences: Experience[] = [
     kind: "work",
     location: "Cambridge, MA",
     period: "September – December 2025",
-    upcoming: false,
     highlights: [
       "Trained an Embedder model with checkpoint recovery and Tensorboard tracking",
       "Built a GraphBatchSampler achieving 6x representation of targeted molecules in test sets",
@@ -71,15 +62,12 @@ export const experiences: Experience[] = [
     ],
     tags: ["Python", "PyTorch Lightning", "BigQuery", "Tensorboard"],
     imagePaths: ["/images/gsk_co_ops.jpg"],
-    imageAspect: "aspect-[4/3]",
-    imageWidth: "w-56",
   },
   {
     company: "Forge at Northeastern",
     kind: "campus",
     location: "Boston, MA",
     period: "January 2025 – Present",
-    upcoming: false,
     roles: [
       {
         title: "Software Director",
@@ -116,8 +104,6 @@ export const experiences: Experience[] = [
       "/images/forge_showcase.jpeg",
       "/images/me_speaking_@_forge.jpeg",
     ],
-    imageAspect: "aspect-[4/3]",
-    imageWidth: "w-56",
   },
   {
     role: "Software Engineer Intern",
@@ -125,15 +111,12 @@ export const experiences: Experience[] = [
     kind: "work",
     location: "Somerville, MA",
     period: "June – August 2025",
-    upcoming: false,
     highlights: [
       "Reduced process run time by 45% through Python caching",
       "Delivered 4 full-stack pages on internal grid analysis tooling",
     ],
     tags: ["Python", "TypeScript", "Vue.js"],
     imagePaths: ["/images/climate_tech_stock_photo.jpeg", "/images/Women_of_GTL.jpg"],
-    imageAspect: "aspect-[16/9]",
-    imageWidth: "w-64",
   },
   {
     role: "ServiceNow Practicum",
@@ -141,7 +124,6 @@ export const experiences: Experience[] = [
     kind: "campus",
     location: "Boston, MA",
     period: "Spring 2026",
-    upcoming: false,
     highlights: [
       "Designed approval workflows with branching, looping, and error handling",
       "Built custom UI for overtime logging, monthly views, and approval tracking",
@@ -149,8 +131,6 @@ export const experiences: Experience[] = [
     ],
     tags: ["ServiceNow", "Flow Designer", "UI Builder", "Automated Test Framework"],
     imagePaths: ["/images/servicenow_team.jpg", "/images/servicenow_full_group.jpeg"],
-    imageAspect: "aspect-[3/2]",
-    imageWidth: "w-56",
   },
 ];
 

@@ -1,19 +1,10 @@
 import { ImageResponse } from "next/og";
 
-export const size = {
-  width: 32,
-  height: 32,
-};
+export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
-const PLAYFAIR_ITALIC_SEMIBOLD_URL =
-  "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_naUXtHA_w.woff";
-
-export default async function Icon() {
-  const fontData = await fetch(PLAYFAIR_ITALIC_SEMIBOLD_URL).then((res) =>
-    res.arrayBuffer()
-  );
-
+// Favicon: a small sun setting over dusk, matching the home page.
+export default function Icon() {
   return new ImageResponse(
     (
       <div
@@ -21,30 +12,26 @@ export default async function Icon() {
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#ffffff",
-          color: "#1d4437",
-          fontFamily: "Playfair Display",
-          fontStyle: "italic",
-          fontWeight: 600,
-          fontSize: 20,
-          letterSpacing: "-0.5px",
+          position: "relative",
+          borderRadius: 7,
+          overflow: "hidden",
+          background: "#f1b97a",
         }}
       >
-        NM
+        <div
+          style={{
+            position: "absolute",
+            left: 7,
+            top: 10,
+            width: 18,
+            height: 18,
+            borderRadius: 9,
+            background: "#d96f4e",
+          }}
+        />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 21, bottom: 0, background: "#2e2440" }} />
       </div>
     ),
-    {
-      ...size,
-      fonts: [
-        {
-          name: "Playfair Display",
-          data: fontData,
-          style: "italic",
-          weight: 600,
-        },
-      ],
-    }
+    { ...size },
   );
 }

@@ -1,23 +1,42 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-});
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
 });
 
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
+const description =
+  "Software engineer in Boston and Computer Science student at Northeastern University. Spend a day with me, from morning to golden hour.";
+
+// The share image comes from app/opengraph-image.tsx; Next.js fills in its full URL
+// (the Vercel production address on deploys, localhost in development).
 export const metadata: Metadata = {
-  title: "Nicky Mosharaf",
-  description: "Software engineer and builder.",
+  title: {
+    default: "Nicky Mosharaf",
+    template: "%s · Nicky Mosharaf",
+  },
+  description,
+  openGraph: {
+    title: "Nicky Mosharaf",
+    description,
+    siteName: "Nicky Mosharaf",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nicky Mosharaf",
+    description,
+  },
 };
 
 export default function RootLayout({
@@ -26,11 +45,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${dmSans.variable} antialiased`}
-    >
-      <body className="min-h-screen bg-white text-stone-900">{children}</body>
+    <html lang="en" className={`${dmSans.variable} ${fraunces.variable} antialiased`}>
+      <body className="min-h-screen">{children}</body>
     </html>
   );
 }

@@ -1,10 +1,7 @@
 import Image from "next/image";
-import { Fraunces } from "next/font/google";
 import Sky from "@/components/sunset/Sky";
 import ContactForm from "@/components/sunset/ContactForm";
 import { education, experiences, hobbies } from "@/lib/content";
-
-const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-fraunces" });
 
 const work = experiences.filter((e) => e.kind === "work");
 const forge = experiences.find((e) => e.company === "Forge at Northeastern");
@@ -62,7 +59,7 @@ const Tags = ({ tags }: { tags: string[] }) => (
 
 export default function Home() {
   return (
-    <div className={`${fraunces.variable} relative font-sans`}>
+    <div className="relative font-sans">
       <Sky />
 
       <nav
