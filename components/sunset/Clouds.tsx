@@ -1,40 +1,61 @@
+"use client";
+
+import { useId } from "react";
+
 /**
- * Flat cartoon clouds that float in the sky behind the page. Each cloud is a few circles on a
- * rounded base, all one colour, so together they read as one clean shape with a flat bottom.
- * Their colour comes from the --cloud CSS variable, which <Sky> blends as you scroll.
+ * Soft, realistic clouds made with SVG noise filters (no packages).
+ * Each cloud is three blurred ellipses. The browser's feTurbulence filter generates fractal
+ * noise and feDisplacementMap uses it to tear their edges into wisps. The middle layer uses
+ * the darker --cloud-shade colour and sits a little lower, giving each cloud a shaded underside.
+ * Colours come from --cloud and --cloud-shade, which <Sky> blends as you scroll.
+ *
+ * Each ellipse is drawn off-screen and only its box-shadow is shown, so the blur stays soft
+ * without blurring anything else.
  */
-type Shape = { circles: [number, number, number][]; base: [number, number, number, number] };
-
-// viewBox is 0 0 200 100 for every shape; base = [x, y, width, height] of the flat bottom
-const SHAPES: Shape[] = [
-  { circles: [[52, 66, 26], [92, 50, 38], [138, 60, 30], [166, 74, 18]], base: [30, 66, 150, 30] },
-  { circles: [[60, 62, 30], [108, 56, 36], [146, 70, 22]], base: [36, 66, 128, 30] },
-  { circles: [[44, 72, 18], [78, 58, 28], [118, 46, 36], [156, 66, 24]], base: [28, 70, 150, 26] },
-];
-
 const CLOUDS = [
-  { shape: 0, left: "5vw", top: "16vh", width: "clamp(150px, 20vw, 280px)", drift: 95, delay: 0 },
-  { shape: 1, left: "56vw", top: "12vh", width: "clamp(110px, 13vw, 190px)", drift: 120, delay: -40 },
-  { shape: 2, left: "30vw", top: "60vh", width: "clamp(160px, 22vw, 300px)", drift: 105, delay: -20 },
-  { shape: 1, left: "76vw", top: "44vh", width: "clamp(120px, 15vw, 210px)", drift: 130, delay: -70 },
-  { shape: 0, left: "10vw", top: "82vh", width: "clamp(100px, 12vw, 170px)", drift: 110, delay: -55 },
+  { left: "4vw", top: "14vh", w: 300, h: 110, drift: 95, delay: 0 },
+  { left: "55vw", top: "10vh", w: 200, h: 80, drift: 120, delay: -40 },
+  { left: "28vw", top: "58vh", w: 320, h: 120, drift: 105, delay: -20 },
+  { left: "74vw", top: "42vh", w: 240, h: 90, drift: 130, delay: -70 },
+  { left: "8vw", top: "80vh", w: 190, h: 75, drift: 110, delay: -55 },
 ];
 
-function Cloud({ shape }: { shape: Shape }) {
-  const [x, y, w, h] = shape.base;
+function Cloud({
+  w,
+  h,
+  ids,
+}: {
+  w: number;
+  h: number;
+  ids: { back: string; mid: string; front: string };
+}) {
+  const layer = (filter: string, color: string, dy: number, blur: number, spread: number, opacity = 1) => (
+    <div
+      style={{
+        position: "absolute",
+        left: -w,
+        top: -h,
+        width: w,
+        height: h,
+        borderRadius: "50%",
+        boxShadow: `${w}px ${h + dy}px ${blur}px ${spread}px ${color}`,
+        filter: `url(#${filter})`,
+        opacity,
+      }}
+    />
+  );
   return (
-    <svg viewBox="0 0 200 100" className="block h-auto w-full" aria-hidden="true">
-      <g fill="var(--cloud, #ffffff)">
-        {shape.circles.map(([cx, cy, r]) => (
-          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />
-        ))}
-        <rect x={x} y={y} width={w} height={h} rx={h / 2} />
-      </g>
-    </svg>
+    <div style={{ position: "relative", width: w, height: h }}>
+      {layer(ids.back, "var(--cloud, #ffffff)", 0, 16, 24)}
+      {layer(ids.mid, "var(--cloud-shade, #c9d4de)", 16, 20, 4, 0.7)}
+      {layer(ids.front, "var(--cloud, #ffffff)", -6, 16, 0, 0.9)}
+    </div>
   );
 }
 
 export default function Clouds() {
+  const base = useId().replace(/:/g, "");
+  const ids = { back: `${base}-back`, mid: `${base}-mid`, front: `${base}-front` };
   return (
     <>
       <style>{`
@@ -42,19 +63,27 @@ export default function Clouds() {
         .cloud-drift { animation: cloud-drift ease-in-out infinite alternate; }
         @media (prefers-reduced-motion: reduce) { .cloud-drift { animation: none } }
       `}</style>
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <filter id={ids.back} x="-50%" y="-50%" width="200%" height="200%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves={4} seed={3} />
+          <feDisplacementMap in="SourceGraphic" scale={100} />
+        </filter>
+        <filter id={ids.mid} x="-50%" y="-50%" width="200%" height="200%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves={3} seed={7} />
+          <feDisplacementMap in="SourceGraphic" scale={85} />
+        </filter>
+        <filter id={ids.front} x="-50%" y="-50%" width="200%" height="200%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves={2} seed={11} />
+          <feDisplacementMap in="SourceGraphic" scale={65} />
+        </filter>
+      </svg>
       {CLOUDS.map((c, i) => (
         <div
           key={i}
           className="cloud-drift absolute"
-          style={{
-            left: c.left,
-            top: c.top,
-            width: c.width,
-            animationDuration: `${c.drift}s`,
-            animationDelay: `${c.delay}s`,
-          }}
+          style={{ left: c.left, top: c.top, animationDuration: `${c.drift}s`, animationDelay: `${c.delay}s` }}
         >
-          <Cloud shape={SHAPES[c.shape]} />
+          <Cloud w={c.w} h={c.h} ids={ids} />
         </div>
       ))}
     </>

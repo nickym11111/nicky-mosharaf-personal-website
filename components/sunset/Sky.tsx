@@ -43,6 +43,9 @@ export default function Sky() {
       if (sky.current) sky.current.style.backgroundColor = rgb(colour);
       const cloud = mix(hex(cur.dataset.cloud ?? "#ffffff"), hex(next.dataset.cloud ?? "#ffffff"), t);
       clouds.current?.style.setProperty("--cloud", rgb(cloud));
+      // shaded underside: halfway between the cloud and a darker version of the sky
+      const shade = mix(cloud, colour.map((v) => v * 0.78), 0.5);
+      clouds.current?.style.setProperty("--cloud-shade", rgb(shade));
       if (clock.current) clock.current.textContent = (t > 0.5 ? next : cur).dataset.time ?? "";
 
       // The sun sets over the whole page: high at the top, gone below the horizon by dusk.
@@ -53,7 +56,11 @@ export default function Sky() {
         sun.current.style.width = sun.current.style.height = `${size}px`;
         sun.current.style.top = `${8 + p * 92}vh`;
         sun.current.style.right = `${10 + p * 30}vw`;
-        sun.current.style.backgroundColor = rgb(mix(SUN_START, SUN_END, Math.min(p * 1.15, 1)));
+        // a glowing sun: a near-white centre fading to its colour, with a soft halo
+        const glow = mix(SUN_START, SUN_END, Math.min(p * 1.15, 1));
+        const core = mix(glow, [255, 255, 255], 0.7);
+        sun.current.style.background = `radial-gradient(circle, ${rgb(core)} 0%, ${rgb(core)} 45%, ${rgb(glow)} 100%)`;
+        sun.current.style.boxShadow = `0 0 ${size * 0.7}px ${size * 0.3}px rgba(${glow.join(",")},0.5)`;
         sun.current.style.opacity = p > 0.9 ? String(Math.max(0, (1 - p) * 10)) : "1";
       }
     };
