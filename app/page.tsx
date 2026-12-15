@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Sky from "@/components/sunset/Sky";
 import ContactForm from "@/components/sunset/ContactForm";
-import { education, experiences, hobbies, skills } from "@/lib/content";
+import { education, experiences, hobbies } from "@/lib/content";
 
 const work = experiences.filter((e) => e.kind === "work");
 const forge = experiences.find((e) => e.company === "Forge at Northeastern");
@@ -190,17 +190,6 @@ export default function Home() {
               );
             })}
           </ul>
-          <div className="flex flex-col gap-3 rounded-2xl bg-[#fff8ec] p-6">
-            <h3 className="font-display text-xl">Tools I use</h3>
-            <div className="flex flex-col gap-2 sm:flex-row sm:gap-4">
-              <p className="w-28 shrink-0 text-sm text-[#5a4e44]">Languages</p>
-              <Tags tags={skills.languages} />
-            </div>
-            <div className="flex flex-col gap-2 sm:flex-row sm:gap-4">
-              <p className="w-28 shrink-0 text-sm text-[#5a4e44]">Tools &amp; libraries</p>
-              <Tags tags={skills.tools} />
-            </div>
-          </div>
         </Hour>
 
         {/* 4:40 PM: Forge */}
