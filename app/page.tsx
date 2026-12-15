@@ -107,50 +107,54 @@ export default function Home() {
         {/* 10:30 AM: Northeastern */}
         <Hour id="school" sky="#f7f1e3" time="10:30 AM">
           <Heading>Class is in session</Heading>
-          <div>
-            <p className="text-xl font-semibold">{education.school}</p>
-            <p className="text-[#4a4038]">
-              {education.college} · {education.degree}, {education.concentration} · {education.expected}
+
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-1">
+              <p className="font-display text-2xl">{education.school}</p>
+              <p className="text-[#4a4038]">
+                {education.degree}, {education.concentration}
+              </p>
+              <p className="text-sm text-[#5a4e44]">
+                {education.college} · {education.expected}
+              </p>
+            </div>
+            <dl className="grid gap-3 sm:grid-cols-3">
+              {education.stats.map((s) => (
+                <div key={s.label} className="rounded-2xl bg-white/70 px-5 py-4">
+                  <dt className="text-xs uppercase tracking-widest text-[#5a4e44]">{s.label}</dt>
+                  <dd className="mt-1 text-lg font-semibold">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-[15px] leading-relaxed text-[#4a4038]">
+              <span className="mr-2 text-xs uppercase tracking-widest text-[#5a4e44]">Coursework</span>
+              {education.coursework.join(" · ")}
             </p>
           </div>
-          <dl className="grid gap-3 sm:grid-cols-3">
-            {education.stats.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-white/70 px-5 py-4">
-                <dt className="text-xs uppercase tracking-widest text-[#5a4e44]">{s.label}</dt>
-                <dd className="mt-1 text-lg font-semibold">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl bg-white/70 p-6">
-              <p className="text-xs uppercase tracking-widest text-[#5a4e44]">
-                Capstone · {education.capstone.period}
-              </p>
+
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="flex flex-col rounded-2xl bg-white/70 p-6">
+              <p className="text-xs uppercase tracking-widest text-[#5a4e44]">Capstone</p>
               <h3 className="mt-1 font-display text-2xl">{education.capstone.name}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
+              <p className="text-sm text-[#5a4e44]">{education.capstone.period}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#4a4038]">{education.capstone.summary}</p>
               {practicum && (
-                <div className="mt-3">
+                <div className="mt-auto pt-4">
                   <Tags tags={practicum.tags} />
                 </div>
               )}
             </div>
-            <div className="flex flex-col gap-4 rounded-2xl bg-white/70 p-6">
-              <div>
-                <p className="text-xs uppercase tracking-widest text-[#5a4e44]">On campus</p>
-                <h3 className="mt-1 font-display text-2xl">{education.residentAssistant.title}</h3>
-                <p className="text-sm text-[#5a4e44]">
-                  {education.residentAssistant.org} · {education.residentAssistant.period}
-                </p>
-                <ul className="mt-2 list-disc pl-5 text-[15px] leading-relaxed text-[#4a4038]">
-                  {education.residentAssistant.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="mb-2 text-xs uppercase tracking-widest text-[#5a4e44]">Coursework</p>
-                <Tags tags={education.coursework} />
-              </div>
+            <div className="flex flex-col rounded-2xl bg-white/70 p-6">
+              <p className="text-xs uppercase tracking-widest text-[#5a4e44]">On campus</p>
+              <h3 className="mt-1 font-display text-2xl">{education.residentAssistant.title}</h3>
+              <p className="text-sm text-[#5a4e44]">
+                {education.residentAssistant.org} · {education.residentAssistant.period}
+              </p>
+              <ul className="mt-3 list-disc pl-5 text-[15px] leading-relaxed text-[#4a4038]">
+                {education.residentAssistant.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
             </div>
           </div>
         </Hour>
