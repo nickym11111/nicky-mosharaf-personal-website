@@ -108,16 +108,15 @@ export default function Home() {
         <Hour id="school" sky="#f7f1e3" time="10:30 AM">
           <Heading>Class is in session</Heading>
 
-          {/* Three cloud cards: Northeastern and RA side by side, the capstone centred beneath them */}
+          {/* Three cloud cards: Northeastern and RA side by side, the capstone beneath Northeastern */}
           <div className="flex flex-col gap-6 pt-4">
             <div className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:gap-10">
               <CloudCard shape={0} bob={8}>
                 <p className="font-display text-2xl">{education.school}</p>
                 <p className="mt-1 text-[15px] text-[#4a4038]">
-                  {education.degree}, {education.concentration}
-                </p>
-                <p className="text-[13px] text-[#5a4e44]">
-                  {education.college} · {education.expected}
+                  {education.degree}
+                  <br />
+                  {education.concentration}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
                   <p className="font-display text-4xl leading-none">
@@ -133,13 +132,10 @@ export default function Home() {
                 </div>
               </CloudCard>
 
-              <CloudCard shape={1} bob={7.5} align="left" className="md:mt-12">
+              <CloudCard shape={1} bob={7.5} className="md:mt-12">
                 <p className="text-[11px] uppercase tracking-widest text-[#5a4e44]">On campus</p>
                 <h3 className="mt-0.5 font-display text-xl">{education.residentAssistant.title}</h3>
-                <p className="text-[13px] text-[#5a4e44]">
-                  {education.residentAssistant.org} · {education.residentAssistant.period}
-                </p>
-                <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed text-[#4a4038]">
+                <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-left text-sm leading-relaxed text-[#4a4038]">
                   {education.residentAssistant.highlights.map((h) => (
                     <li key={h}>{h}</li>
                   ))}
@@ -147,7 +143,7 @@ export default function Home() {
               </CloudCard>
             </div>
 
-            <CloudCard shape={2} bob={6.5} className="w-full md:mx-auto md:w-[52%]">
+            <CloudCard shape={2} bob={6.5} className="w-full md:ml-[10%] md:w-[52%]">
               <p className="text-[11px] uppercase tracking-widest text-[#5a4e44]">
                 Capstone · {education.capstone.period}
               </p>
