@@ -4,6 +4,12 @@
 export type Role = {
   title: string;
   period: string;
+  /** Short dates for the Forge timeline, e.g. "FALL 2025". */
+  term?: string;
+  /** One-line summary for the Forge timeline card. */
+  summary?: string;
+  /** Where the role sits on the Forge timeline, in months after January 2025 (start, end). */
+  span?: [number, number];
   highlights: string[];
   project?: string;
   projectUrl?: string;
@@ -110,6 +116,9 @@ export const experiences: Experience[] = [
       {
         title: "Software Director",
         period: "July 2026 – Present",
+        term: "JUL 2026 – NOW",
+        summary: "Hire and lead project leads (12 so far) and set engineering standards for 60+ student developers",
+        span: [18, 23.5],
         highlights: [
           "Hire and onboard project leads (12 to date), directing a cumulative 60+ student developers across Forge software projects",
           "Run design and code reviews and set engineering standards across teams: documentation, git workflow and deployment",
@@ -118,6 +127,9 @@ export const experiences: Experience[] = [
       {
         title: "Software Project Lead",
         period: "September – December 2025",
+        term: "FALL 2025",
+        summary: "Led 8 developers building KitchenCloud, a mobile tool for shared kitchens, and ran code and design reviews",
+        span: [8, 11.5],
         highlights: [
           "Led 8 developers building KitchenCloud, a mobile tool for tracking, cost-splitting and receipt-parsed inventory in shared kitchens",
           "Owned the roadmap and led code and design reviews",
@@ -128,6 +140,9 @@ export const experiences: Experience[] = [
       {
         title: "Software Developer",
         period: "January – April 2025",
+        term: "JAN – APR 2025",
+        summary: "Built key screens and the rewards and leaderboard experience for Moosement, a workplace wellness app",
+        span: [0, 3.5],
         highlights: [
           "Built key screens for a workplace wellness app",
           "Designed the rewards and leaderboard experience",

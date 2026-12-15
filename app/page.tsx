@@ -3,10 +3,18 @@ import Sky from "@/components/sunset/Sky";
 import ContactForm from "@/components/sunset/ContactForm";
 import CloudCard, { CloudCardStyles } from "@/components/sunset/CloudCard";
 import TimeCard from "@/components/sunset/TimeCard";
+import ForgeTimeline, { type ForgePhoto } from "@/components/sunset/ForgeTimeline";
 import { education, experiences, hobbies } from "@/lib/content";
 
 const work = experiences.filter((e) => e.kind === "work");
 const forge = experiences.find((e) => e.company === "Forge at Northeastern");
+// Photos pinned around the Forge timeline: the team above the line, then two below it.
+const FORGE_PHOTOS: ForgePhoto[] = [
+  { src: "/images/forge_team.jpg", alt: "The Forge at Northeastern team", caption: "The Forge team", width: 300, height: 205 },
+  { src: "/images/forge_showcase.jpeg", alt: "Forge members holding flowers in front of a Thank you from Forge slide", caption: "Thank you from Forge", width: 160, height: 172 },
+  { src: "/images/me_speaking_@_forge.jpeg", alt: "Nicky presenting to the Forge team", caption: "Presenting to the team", width: 210, height: 143 },
+];
+
 // small tilts so the time cards in the rack look hand-placed
 const TILTS = [-1.2, 0.8, -0.6, 1.1];
 const gpa = education.stats.find((s) => s.label === "GPA");
@@ -180,56 +188,14 @@ export default function Home() {
         {/* 4:40 PM: Forge */}
         {forge?.roles && (
           <Hour id="forge" sky="#f3c894" time="4:40 PM">
-            {/* intro on the left, the team photo pinned as a polaroid on the right */}
-            <div className="flex flex-col items-start gap-10 md:flex-row md:items-center md:justify-between">
-              <div className="flex max-w-xl flex-col gap-7">
-                <Heading>After class: Forge</Heading>
-                <p className="text-lg leading-relaxed text-[#3a2e26]">
-                  Forge at Northeastern is a student-run software studio. I started as a developer, led a project
-                  team, and now direct the software branch.
-                </p>
-              </div>
-              <figure className="relative mx-auto shrink-0 sun-shadow rotate-2 bg-white p-2.5 pb-9 md:mx-0 md:mr-6">
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-2 left-1/2 -ml-2 h-4 w-4 rounded-full bg-[#3e5c76] shadow-[0_2px_3px_rgba(0,0,0,0.3),inset_-3px_-3px_0_rgba(0,0,0,0.18)]"
-                />
-                <Image
-                  src="/images/forge_team.jpg"
-                  alt="The Forge at Northeastern team"
-                  width={360}
-                  height={262}
-                  sizes="(max-width: 768px) 80vw, 360px"
-                  className="h-auto w-full max-w-[360px] object-cover"
-                />
-                <figcaption className="absolute inset-x-0 bottom-2 text-center text-sm text-[#5a4234]">
-                  The Forge team
-                </figcaption>
-              </figure>
+            <div className="flex max-w-2xl flex-col gap-5">
+              <Heading>After class: Forge</Heading>
+              <p className="text-lg leading-relaxed text-[#3a2e26]">
+                Forge at Northeastern is a student-run software studio. I started as a developer, led a project
+                team, and now direct the software branch.
+              </p>
             </div>
-            <ol className="grid gap-4 md:grid-cols-3">
-              {forge.roles.map((r) => (
-                <li key={r.title} className="flex flex-col gap-2 rounded-2xl bg-[#fbe6c8] p-6">
-                  <p className="text-sm text-[#5a4234]">{r.period}</p>
-                  <h3 className="font-display text-xl">{r.title}</h3>
-                  <ul className="list-disc pl-5 text-[15px] leading-relaxed text-[#3a2e26]">
-                    {r.highlights.map((h) => (
-                      <li key={h}>{h}</li>
-                    ))}
-                  </ul>
-                  {r.project && r.projectUrl && (
-                    <a
-                      href={r.projectUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-auto pt-2 text-sm font-semibold underline underline-offset-4"
-                    >
-                      {r.project} on GitHub ↗
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ol>
+            <ForgeTimeline roles={forge.roles} photos={FORGE_PHOTOS} />
           </Hour>
         )}
 
