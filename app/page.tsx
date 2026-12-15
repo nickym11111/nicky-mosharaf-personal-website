@@ -19,7 +19,7 @@ const FORGE_PHOTOS: ForgePhoto[] = [
 const TILTS = [-1.2, 0.8, -0.6, 1.1];
 const gpa = education.stats.find((s) => s.label === "GPA");
 const honors = education.stats.filter((s) => s.label !== "GPA");
-const [sunsets, travel, food] = hobbies;
+const [sunsets, travel] = hobbies;
 
 const NAV = [
   { href: "#school", label: "Education" },
@@ -220,22 +220,6 @@ export default function Home() {
                     />
                     <figcaption className="text-sm font-medium">{travel.captions?.[i]}</figcaption>
                   </figure>
-                </li>
-              ) : null,
-            )}
-          </ul>
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6">
-            {food.imagePaths.map((src, i) =>
-              src ? (
-                <li key={src}>
-                  <Image
-                    src={src}
-                    alt={`Food photo ${i + 1}`}
-                    width={180}
-                    height={180}
-                    sizes="(max-width: 640px) 30vw, 180px"
-                    className="sun-shadow aspect-square w-full rounded-xl object-cover"
-                  />
                 </li>
               ) : null,
             )}

@@ -237,17 +237,6 @@ export const hobbies: {
       "Morocco",
     ],
   },
-  {
-    title: "Food",
-    imagePaths: [
-      "/images/food_IMG_2726.jpg",
-      "/images/food_IMG_1652.jpg",
-      "/images/food_IMG_1396.jpg",
-      "/images/food_IMG_0877.jpg",
-      "/images/food_IMG_0945.jpg",
-      "/images/food_IMG_1921.jpg",
-    ],
-  },
 ];
 
 
