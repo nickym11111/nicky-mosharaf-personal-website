@@ -49,7 +49,7 @@ export default function TimeCard({ job, tilt }: { job: Experience; tilt: number 
       {photo && (
         // polaroid pinned to the bottom edge, tilted against the card
         <div
-          className="sun-shadow absolute -bottom-[62px] left-1/2 z-10 -ml-[58px] bg-white px-1.5 pb-[18px] pt-1.5"
+          className="sun-shadow absolute -bottom-[100px] left-1/2 z-10 -ml-[86px] bg-white px-1.5 pb-[18px] pt-1.5"
           style={{ transform: `rotate(${-tilt * 3}deg)` }}
         >
           <span
@@ -59,10 +59,10 @@ export default function TimeCard({ job, tilt }: { job: Experience; tilt: number 
           <Image
             src={photo}
             alt={`At ${job.company}`}
-            width={104}
-            height={80}
-            sizes="104px"
-            className="h-20 w-[104px] object-cover"
+            width={160}
+            height={120}
+            sizes="160px"
+            className="h-[120px] w-40 object-cover"
             style={{ objectPosition: job.photoFocus ?? "center" }}
           />
         </div>
