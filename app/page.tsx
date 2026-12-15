@@ -20,12 +20,15 @@ const NAV = [
 function Hour({
   id,
   sky,
+  cloud,
   time,
   dark = false,
   children,
 }: {
   id: string;
   sky: string;
+  /** Colour of the clouds while this section is on screen; blends with the sky as you scroll. */
+  cloud: string;
   time: string;
   dark?: boolean;
   children: React.ReactNode;
@@ -34,6 +37,7 @@ function Hour({
     <section
       id={id}
       data-sky={sky}
+      data-cloud={cloud}
       data-time={time}
       aria-label={time}
       className={`scroll-mt-16 px-[6%] py-24 sm:py-32 ${dark ? "text-[#f7eedf]" : "text-[#2a2320]"}`}
@@ -78,7 +82,7 @@ export default function Home() {
 
       <main>
         {/* 8:04 AM: hello */}
-        <Hour id="top" sky="#eef3f7" time="8:04 AM">
+        <Hour id="top" sky="#eef3f7" cloud="#ffffff" time="8:04 AM">
           <div className="flex flex-wrap items-center gap-12 pt-10">
             <div className="flex min-w-0 flex-[999_1_440px] flex-col gap-6">
               <h1 className="font-display text-5xl leading-[1.02] tracking-tight sm:text-7xl">
@@ -86,11 +90,8 @@ export default function Home() {
                 <br />
                 I&apos;m <em>Nicky Mosharaf.</em>
               </h1>
-              <p className="max-w-xl text-lg leading-relaxed text-[#4a4038] sm:text-xl">
-                Software engineer in Boston. I study Computer Science at Northeastern University, and I&apos;m
-                energized by hard problems and good people.
-              </p>
-              <p className="text-sm text-[#5a4e44]">Scroll to spend a day with me ↓</p>
+              <p className="max-w-xl text-lg leading-relaxed text-[#4a4038] sm:text-xl">Spend a day with me.</p>
+              <p className="text-sm text-[#5a4e44]">Scroll ↓</p>
             </div>
             <Image
               src="/images/headshot.jpg"
@@ -105,7 +106,7 @@ export default function Home() {
         </Hour>
 
         {/* 10:30 AM: Northeastern */}
-        <Hour id="school" sky="#f7f1e3" time="10:30 AM">
+        <Hour id="school" sky="#f7f1e3" cloud="#ffffff" time="10:30 AM">
           <Heading>Class is in session</Heading>
 
           <div className="flex flex-col gap-6">
@@ -160,7 +161,7 @@ export default function Home() {
         </Hour>
 
         {/* 1:15 PM: work */}
-        <Hour id="work" sky="#f6deb6" time="1:15 PM">
+        <Hour id="work" sky="#f6deb6" cloud="#fff6e6" time="1:15 PM">
           <Heading>Clocked in</Heading>
           <ul className="grid gap-4 md:grid-cols-2">
             {work.map((e) => {
@@ -201,7 +202,7 @@ export default function Home() {
 
         {/* 4:40 PM: Forge */}
         {forge?.roles && (
-          <Hour id="forge" sky="#f3c894" time="4:40 PM">
+          <Hour id="forge" sky="#f3c894" cloud="#fbe2bd" time="4:40 PM">
             <Heading>After class: Forge</Heading>
             <p className="max-w-2xl text-lg leading-relaxed text-[#3a2e26]">
               Forge at Northeastern is a student-run software studio. I started as a developer, led a project
@@ -234,7 +235,7 @@ export default function Home() {
         )}
 
         {/* 6:05 PM: life */}
-        <Hour id="life" sky="#f1b97a" time="6:05 PM">
+        <Hour id="life" sky="#f1b97a" cloud="#f8d3a6" time="6:05 PM">
           <Heading>Off the clock</Heading>
           <p className="max-w-xl text-lg leading-relaxed text-[#3a2e26]">
             Usually somewhere new, or looking for something good to eat.
@@ -277,7 +278,7 @@ export default function Home() {
         </Hour>
 
         {/* 7:12 PM: golden hour */}
-        <Hour id="golden" sky="#d96f4e" time="7:12 PM">
+        <Hour id="golden" sky="#d96f4e" cloud="#f09a7a" time="7:12 PM">
           <h2 className="font-display text-5xl text-[#22140f] sm:text-7xl">Golden hour.</h2>
           <p className="max-w-xl text-lg leading-relaxed text-[#22140f]">
             My favourite part of any day. I chase these wherever I am.
@@ -301,7 +302,7 @@ export default function Home() {
         </Hour>
 
         {/* 8:30 PM: dusk */}
-        <Hour id="hi" sky="#2e2440" time="8:30 PM" dark>
+        <Hour id="hi" sky="#2e2440" cloud="#45385c" time="8:30 PM" dark>
           <h2 className="font-display text-4xl leading-tight sm:text-6xl">
             Before it gets dark, <em>say hi.</em>
           </h2>
