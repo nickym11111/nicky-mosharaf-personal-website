@@ -25,6 +25,8 @@ export type Experience = {
   summary?: string[];
   tags: string[];
   imagePaths: (string | null)[];
+  /** Company logo (public/images/logos), shown on the time cards. */
+  logo?: string;
   /** Where to centre the cropped photo on the home page (CSS object-position), e.g. on faces. */
   photoFocus?: string;
 };
@@ -49,6 +51,7 @@ export const experiences: Experience[] = [
     ],
     tags: ["Computer Vision", "Rust", "Python", "JavaScript", "Hardware"],
     photoFocus: "center 30%",
+    logo: "/images/logos/studio3e8.png",
     imagePaths: ["/images/studio3e8_team.jpg", "/images/studio3e8_icecream.jpg"],
   },
   {
@@ -70,6 +73,7 @@ export const experiences: Experience[] = [
     ],
     tags: ["Go", "Angular", "PostgreSQL"],
     photoFocus: "center 12%",
+    logo: "/images/logos/capitalone.png",
     imagePaths: ["/images/me_at_capital_one.jpg", "/images/CapitalOneTeam.JPEG"],
   },
   {
@@ -91,6 +95,7 @@ export const experiences: Experience[] = [
     ],
     tags: ["Python", "PyTorch Lightning", "BigQuery", "TensorBoard"],
     photoFocus: "center 28%",
+    logo: "/images/logos/gsk.png",
     imagePaths: ["/images/gsk_co_ops.jpg"],
   },
   {
@@ -152,6 +157,7 @@ export const experiences: Experience[] = [
     ],
     tags: ["Python", "TypeScript", "Vue.js", "Optimization"],
     photoFocus: "center 62%",
+    logo: "/images/logos/newgrid.png",
     imagePaths: ["/images/Women_of_GTL.jpg"],
   },
   {
