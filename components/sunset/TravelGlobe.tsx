@@ -7,7 +7,8 @@ import type { Place } from "@/lib/content";
 
 /**
  * "Off the clock": a big, slowly spinning globe with a pin for every place. Click a pin and the
- * globe turns to face it and a photo pops up above it, captioned with the place's name. Places
+ * globe turns to face it and, once it stops, a photo pops up above it, captioned with the place's
+ * name. Click the pin again, another pin, or drag the globe to close it. Places
  * without a photo yet show "Photo coming soon". You can also drag the globe.
  *
  * How the pins are clickable: cobe (a ~6 KB WebGL globe) draws the pins, and for each marker with
@@ -30,6 +31,8 @@ type AnchorStyle = React.CSSProperties & { positionAnchor?: string };
 export default function TravelGlobe({ places }: { places: Place[] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [open, setOpen] = useState<number | null>(null);
+  // the photo appears once the globe has finished turning, so it doesn't slide along with the pin
+  const [arrived, setArrived] = useState(false);
   const target = useRef<number | null>(null);
   const drag = useRef<{ x: number; phi: number } | null>(null);
   const view = useRef({ phi: 0 });
@@ -52,15 +55,19 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
       height: width * dpr,
       phi: view.current.phi,
       theta: 0,
+      shading: 0, // flat colours instead of the lit look (whose land reads as near-black dots)
       dark: 0,
       diffuse: 1.2,
-      mapSamples: 16000,
-      mapBrightness: 5,
-      baseColor: [0.99, 0.9, 0.78], // warm cream
+      mapSamples: 22000, // finer dots
+      mapBrightness: 2,
+      mapColor: [0.85, 0.55, 0.38], // land: warm terracotta
+      mapFade: 0.25, // land softly fades toward the globe's edge
+      baseColor: [0.99, 0.93, 0.84], // ocean: warm cream
       markerColor: [0.24, 0.36, 0.46], // slate blue, like the stamps and pins elsewhere
       glowColor: [1, 0.85, 0.65], // sunset glow
-      markers: places.map((p) => ({ location: p.location, size: p.photo ? 0.08 : 0.06, id: pinId(p.name) })),
+      markers: places.map((p) => ({ location: p.location, size: p.photo ? 0.05 : 0.038, id: pinId(p.name) })),
       markerElevation: 0, // pins sit flat on the surface, so they never poke out past the globe's edge
+      markerSurface: 0, // crisp, solid discs rather than soft shaded dots
     });
 
     let raf = 0;
@@ -73,7 +80,10 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
         let d = t - v.phi;
         d = Math.atan2(Math.sin(d), Math.cos(d));
         v.phi += still ? d : d * 0.08;
-        if (Math.abs(d) < 0.001) target.current = null;
+        if (Math.abs(d) < 0.001) {
+          target.current = null;
+          setArrived(true);
+        }
       } else if (!drag.current && !still && openRef.current === null) {
         v.phi += 0.0025; // idle spin, paused while a photo is open
       }
@@ -88,8 +98,9 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
   }, [places]);
 
   const choose = (i: number) => {
-    if (open === i) return setOpen(null);
+    if (open === i) return setOpen(null); // clicking the same pin again closes it
     setOpen(i);
+    setArrived(false);
     target.current = phiFor(places[i].location[1]);
   };
 
@@ -120,6 +131,7 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
           onPointerDown={(e) => {
             drag.current = { x: e.clientX, phi: view.current.phi };
             target.current = null;
+            setOpen(null); // dragging closes the photo
             e.currentTarget.setPointerCapture(e.pointerId);
           }}
           onPointerMove={(e) => {
@@ -154,7 +166,7 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
         })}
 
         {/* the photo for the open pin, popping up above it */}
-        {place && (
+        {place && arrived && (
           <figure
             className="globe-popup sun-shadow absolute z-20 m-0 -translate-x-1/2 -rotate-2 bg-white p-2 pb-8"
             style={
@@ -165,14 +177,6 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
               } as AnchorStyle
             }
           >
-            <button
-              type="button"
-              onClick={() => setOpen(null)}
-              aria-label="Close photo"
-              className="absolute -right-3 -top-3 grid h-8 w-8 place-items-center rounded-full bg-[#2a2320] text-sm text-white"
-            >
-              ×
-            </button>
             {place.photo ? (
               // most travel photos are portrait; landscape ones are marked `wide`
               <Image
