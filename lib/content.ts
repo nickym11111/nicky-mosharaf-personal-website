@@ -269,14 +269,16 @@ export type Place = {
   region: "Americas" | "Europe" | "Middle East & Africa" | "Oceania";
   /** Where the pin goes: [latitude, longitude], usually the main city. */
   location: [number, number];
-  /** Photo in public/images; places without one show a "photo coming soon" card. */
+  /** Photo in public/images. Places without one are left off the globe until they get one. */
   photo?: string;
   /** Set for landscape photos; the globe's pop-up is portrait by default. */
   wide?: boolean;
 };
 
-// Places for the globe in "Off the clock". New places have no photo yet.
-export const places: Place[] = [
+// Every place I've been. Only places with a photo go on the globe (see `places` below); the rest
+// are waiting for photos. To add one, put the photo in public/images and set `photo`: it then
+// shows up on the globe by itself.
+export const allPlaces: Place[] = [
   { name: "Canada", region: "Americas", location: [45.5, -73.57], photo: "/images/travel_montreal.jpg" },
   { name: "New York City", region: "Americas", location: [40.71, -74.01] },
   { name: "Los Angeles", region: "Americas", location: [34.05, -118.24] },
@@ -298,3 +300,12 @@ export const places: Place[] = [
   { name: "Morocco", region: "Middle East & Africa", location: [31.63, -7.99], photo: "/images/travel_morocco.jpg" },
   { name: "Australia", region: "Oceania", location: [-33.87, 151.21] },
 ];
+
+/** The places on the globe: the ones with a photo. */
+export const places = allPlaces.filter((p) => p.photo);
+
+/**
+ * Waiting for photos, so not on the globe yet: New York City, Los Angeles, Puerto Rico, Austria,
+ * Czech Republic, Greece and Australia.
+ */
+export const placesWithoutPhotos = allPlaces.filter((p) => !p.photo);
