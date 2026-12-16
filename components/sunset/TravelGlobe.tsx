@@ -6,27 +6,38 @@ import { useEffect, useRef, useState } from "react";
 import type { Place } from "@/lib/content";
 
 /**
- * "Off the clock": a slowly spinning globe with a pin for every place, a list of places grouped
- * by region, and a postcard for the selected place. Choosing a place turns the globe to face it.
- * You can also drag the globe. Places without a photo yet show a "photo coming soon" postcard.
+ * "Off the clock": a big, slowly spinning globe with a pin for every place. Click a pin and the
+ * globe turns to face it and a photo pops up above it, captioned with the place's name. Places
+ * without a photo yet show "Photo coming soon". You can also drag the globe.
  *
- * Uses cobe (a ~6 KB WebGL globe). The globe is driven from our own animation loop through
- * globe.update(); with reduced motion it doesn't auto-spin and turns instantly.
+ * How the pins are clickable: cobe (a ~6 KB WebGL globe) draws the pins, and for each marker with
+ * an `id` it also places an invisible CSS anchor (`--cobe-<id>`) on top of it and sets
+ * `--cobe-visible-<id>` on :root while that pin faces the viewer. Our buttons and the photo
+ * pop-up are positioned on those anchors with CSS Anchor Positioning, and use the visibility
+ * variable so pins round the back are hidden and can't be clicked. Browsers without anchor
+ * positioning get a plain row of place buttons under the globe instead (pure CSS, see <style>).
  */
-const REGIONS: Place["region"][] = ["Americas", "Europe", "Middle East & Africa", "Oceania"];
+const pinId = (name: string) => "pin-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-// The globe angles that put a [lat, lng] location facing the viewer (from cobe's docs).
-const anglesFor = ([lat, lng]: [number, number]): [number, number] => [
-  Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2),
-  (lat * Math.PI) / 180,
-];
+// The globe stays level (no tilt), so the equator runs straight across the middle; choosing a
+// place only turns it left or right. This is the turn that brings a longitude to the front
+// (from cobe's docs).
+const phiFor = (lng: number) => Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2);
+
+// Anchor positioning isn't in React's CSS types yet.
+type AnchorStyle = React.CSSProperties & { positionAnchor?: string };
 
 export default function TravelGlobe({ places }: { places: Place[] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [selected, setSelected] = useState(() => Math.max(0, places.findIndex((p) => p.name === "Italy")));
-  const target = useRef<[number, number] | null>(anglesFor(places[selected].location));
+  const [open, setOpen] = useState<number | null>(null);
+  const target = useRef<number | null>(null);
   const drag = useRef<{ x: number; phi: number } | null>(null);
-  const view = useRef({ phi: 0, theta: 0.3 });
+  const view = useRef({ phi: 0 });
+  // read by the animation loop, so opening a photo doesn't rebuild the globe
+  const openRef = useRef<number | null>(null);
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
 
   useEffect(() => {
     const el = canvas.current;
@@ -40,7 +51,7 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
       width: width * dpr,
       height: width * dpr,
       phi: view.current.phi,
-      theta: view.current.theta,
+      theta: 0,
       dark: 0,
       diffuse: 1.2,
       mapSamples: 16000,
@@ -48,7 +59,8 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
       baseColor: [0.99, 0.9, 0.78], // warm cream
       markerColor: [0.24, 0.36, 0.46], // slate blue, like the stamps and pins elsewhere
       glowColor: [1, 0.85, 0.65], // sunset glow
-      markers: places.map((p) => ({ location: p.location, size: p.photo ? 0.06 : 0.045 })),
+      markers: places.map((p) => ({ location: p.location, size: p.photo ? 0.08 : 0.06, id: pinId(p.name) })),
+      markerElevation: 0, // pins sit flat on the surface, so they never poke out past the globe's edge
     });
 
     let raf = 0;
@@ -56,18 +68,17 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
       raf = requestAnimationFrame(tick);
       const v = view.current;
       const t = target.current;
-      if (t && !drag.current) {
+      if (t !== null && !drag.current) {
         // ease towards the chosen place, taking the short way round
-        let d = t[0] - v.phi;
+        let d = t - v.phi;
         d = Math.atan2(Math.sin(d), Math.cos(d));
         v.phi += still ? d : d * 0.08;
-        v.theta += still ? t[1] - v.theta : (t[1] - v.theta) * 0.08;
         if (Math.abs(d) < 0.001) target.current = null;
-      } else if (!drag.current && !still) {
-        v.phi += 0.0025; // idle spin
+      } else if (!drag.current && !still && openRef.current === null) {
+        v.phi += 0.0025; // idle spin, paused while a photo is open
       }
       if (el.offsetWidth !== width) width = el.offsetWidth;
-      globe.update({ phi: v.phi, theta: v.theta, width: width * dpr, height: width * dpr });
+      globe.update({ phi: v.phi, theta: 0, width: width * dpr, height: width * dpr });
     };
     raf = requestAnimationFrame(tick);
     return () => {
@@ -77,17 +88,30 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
   }, [places]);
 
   const choose = (i: number) => {
-    setSelected(i);
-    target.current = anglesFor(places[i].location);
+    if (open === i) return setOpen(null);
+    setOpen(i);
+    target.current = phiFor(places[i].location[1]);
   };
 
-  const place = places[selected];
+  const place = open === null ? null : places[open];
   const withPhotos = places.filter((p) => p.photo).length;
 
   return (
-    <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      {/* the globe: drag to spin */}
-      <div className="mx-auto aspect-square w-full max-w-[520px]">
+    <div className="flex flex-col items-center gap-5">
+      <style>{`
+        .globe-pin, .globe-popup { display: none; }
+        @supports (anchor-name: --a) {
+          .globe-pin { display: block; }
+          .globe-popup { display: block; }
+          .globe-list { display: none; }
+        }
+      `}</style>
+
+      <p className="text-sm text-[#3a2e26]">
+        {places.length} places · {withPhotos} with photos. Click a pin, or drag to spin.
+      </p>
+
+      <div className="relative mx-auto aspect-square w-full max-w-[760px]">
         <canvas
           ref={canvas}
           aria-label={`Globe with pins on ${places.length} places I've been`}
@@ -104,65 +128,102 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
           onPointerUp={() => (drag.current = null)}
           onPointerCancel={() => (drag.current = null)}
         />
+
+        {/* a clickable spot on every pin; hidden and unclickable while the pin is round the back */}
+        {places.map((p, i) => {
+          const id = pinId(p.name);
+          const style: AnchorStyle = {
+            positionAnchor: `--cobe-${id}`,
+            left: "anchor(center)",
+            top: "anchor(center)",
+            opacity: `var(--cobe-visible-${id}, 0)`,
+            pointerEvents: `var(--cobe-visible-${id}, none)` as React.CSSProperties["pointerEvents"],
+          };
+          return (
+            <button
+              key={p.name}
+              type="button"
+              onClick={() => choose(i)}
+              aria-label={p.name}
+              aria-pressed={open === i}
+              title={p.name}
+              className="globe-pin absolute z-10 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-transparent transition-colors hover:border-white focus-visible:border-white"
+              style={style}
+            />
+          );
+        })}
+
+        {/* the photo for the open pin, popping up above it */}
+        {place && (
+          <figure
+            className="globe-popup sun-shadow absolute z-20 m-0 -translate-x-1/2 -rotate-2 bg-white p-2 pb-8"
+            style={
+              {
+                positionAnchor: `--cobe-${pinId(place.name)}`,
+                left: "anchor(center)",
+                bottom: "calc(anchor(top) + 18px)",
+              } as AnchorStyle
+            }
+          >
+            <button
+              type="button"
+              onClick={() => setOpen(null)}
+              aria-label="Close photo"
+              className="absolute -right-3 -top-3 grid h-8 w-8 place-items-center rounded-full bg-[#2a2320] text-sm text-white"
+            >
+              ×
+            </button>
+            {place.photo ? (
+              <Image
+                src={place.photo}
+                alt={place.name}
+                width={260}
+                height={180}
+                sizes="260px"
+                className="block h-[180px] w-[260px] object-cover"
+              />
+            ) : (
+              <div className="flex h-[180px] w-[260px] items-center justify-center border-2 border-dashed border-[#e2c79c] bg-[#f6ead6] text-sm text-[#5a4234]">
+                Photo coming soon
+              </div>
+            )}
+            <figcaption className="absolute inset-x-0 bottom-2 text-center font-display text-base italic">
+              {place.name}
+            </figcaption>
+          </figure>
+        )}
       </div>
 
-      <div className="flex flex-col gap-7">
-        {/* postcard for the selected place */}
-        <article className="sun-shadow relative mx-auto w-full max-w-[420px] -rotate-1 bg-[#fffdf6] p-2.5 pb-4 lg:mx-0">
-          {place.photo ? (
-            <Image
-              src={place.photo}
-              alt={place.name}
-              width={400}
-              height={260}
-              sizes="(max-width: 640px) 90vw, 400px"
-              className="aspect-[20/13] w-full object-cover"
-            />
-          ) : (
-            <div className="flex aspect-[20/13] w-full items-center justify-center border-2 border-dashed border-[#e2c79c] bg-[#f6ead6] text-sm text-[#5a4234]">
-              Photo coming soon
-            </div>
-          )}
-          <p className="mt-2.5 px-1 font-display text-lg italic">Greetings from {place.name}</p>
-          <span className="absolute right-5 top-5 flex h-[60px] w-[50px] items-center justify-center border-2 border-[#3e5c76] bg-[#fffdf6] p-1 text-center font-mono text-[8px] font-semibold tracking-[1px] text-[#3e5c76] outline-dotted outline-[3px] outline-[#fffdf6]">
-            {place.name.toUpperCase()}
-          </span>
-        </article>
-
-        {/* every place, grouped by region */}
-        <div className="flex flex-col gap-4">
-          <p className="text-sm text-[#3a2e26]">
-            {places.length} places · {withPhotos} with photos. Pick one to spin the globe there.
-          </p>
-          {REGIONS.map((region) => (
-            <div key={region}>
-              <p className="mb-1.5 font-mono text-[10.5px] font-semibold tracking-[2px] text-[#5a4234]">
-                {region.toUpperCase()}
-              </p>
-              <ul className="flex flex-wrap gap-1.5">
-                {places.map((p, i) =>
-                  p.region === region ? (
-                    <li key={p.name}>
-                      <button
-                        type="button"
-                        onClick={() => choose(i)}
-                        aria-pressed={i === selected}
-                        className={`rounded-full border px-3 py-1.5 text-[13px] transition-colors ${
-                          i === selected
-                            ? "border-[#2a2320] bg-[#2a2320] text-[#fff8ec]"
-                            : "border-[#d9a46c] bg-[#fbe3c4] hover:border-[#2a2320]"
-                        }`}
-                      >
-                        {p.name}
-                        {!p.photo && <span className="sr-only"> (photo coming soon)</span>}
-                      </button>
-                    </li>
-                  ) : null,
-                )}
-              </ul>
-            </div>
+      {/* browsers without anchor positioning: pick a place here, photo shows below */}
+      <div className="globe-list flex w-full max-w-2xl flex-col items-center gap-5">
+        <ul className="flex flex-wrap justify-center gap-1.5">
+          {places.map((p, i) => (
+            <li key={p.name}>
+              <button
+                type="button"
+                onClick={() => choose(i)}
+                aria-pressed={open === i}
+                className={`rounded-full border px-3 py-1.5 text-[13px] ${
+                  open === i ? "border-[#2a2320] bg-[#2a2320] text-[#fff8ec]" : "border-[#d9a46c] bg-[#fbe3c4]"
+                }`}
+              >
+                {p.name}
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
+        {place && (
+          <figure className="sun-shadow relative m-0 bg-white p-2 pb-8">
+            {place.photo ? (
+              <Image src={place.photo} alt={place.name} width={320} height={220} sizes="320px" className="block h-[220px] w-[320px] max-w-full object-cover" />
+            ) : (
+              <div className="flex h-[220px] w-[320px] max-w-full items-center justify-center bg-[#f6ead6] text-sm text-[#5a4234]">
+                Photo coming soon
+              </div>
+            )}
+            <figcaption className="absolute inset-x-0 bottom-2 text-center font-display italic">{place.name}</figcaption>
+          </figure>
+        )}
       </div>
     </div>
   );
