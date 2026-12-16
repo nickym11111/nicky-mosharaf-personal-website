@@ -20,9 +20,11 @@ import type { Place } from "@/lib/content";
  */
 const pinId = (name: string) => "pin-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-// The globe stays level (no tilt), so the equator runs straight across the middle; choosing a
-// place only turns it left or right. This is the turn that brings a longitude to the front
-// (from cobe's docs).
+// The globe has a fixed tilt of about 20° towards the north, where almost every place is, so the
+// pins sit around the middle rather than bunched at the top. The equator still runs straight
+// across (just below the centre), and choosing a place only turns the globe left or right.
+// phiFor is the turn that brings a longitude to the front (from cobe's docs).
+const TILT = 0.35;
 const phiFor = (lng: number) => Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2);
 
 // Anchor positioning isn't in React's CSS types yet.
@@ -47,21 +49,22 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
     if (!el) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // cobe takes the size in CSS pixels and multiplies by devicePixelRatio itself
     let width = el.offsetWidth;
 
     const globe = createGlobe(el, {
       devicePixelRatio: dpr,
-      width: width * dpr,
-      height: width * dpr,
+      width,
+      height: width,
       phi: view.current.phi,
-      theta: 0,
+      theta: TILT,
       shading: 0, // flat colours instead of the lit look (whose land reads as near-black dots)
       dark: 0,
       diffuse: 1.2,
       mapSamples: 22000, // finer dots
       mapBrightness: 2,
       mapColor: [0.85, 0.55, 0.38], // land: warm terracotta
-      mapFade: 0.25, // land softly fades toward the globe's edge
+      mapFade: 0.08, // land fades only right at the edge, so pins near it still sit on land
       baseColor: [0.99, 0.93, 0.84], // ocean: warm cream
       markerColor: [0.24, 0.36, 0.46], // slate blue, like the stamps and pins elsewhere
       glowColor: [1, 0.85, 0.65], // sunset glow
@@ -87,8 +90,13 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
       } else if (!drag.current && !still && openRef.current === null) {
         v.phi += 0.0025; // idle spin, paused while a photo is open
       }
-      if (el.offsetWidth !== width) width = el.offsetWidth;
-      globe.update({ phi: v.phi, theta: 0, width: width * dpr, height: width * dpr });
+      // only pass a size when it changes: setting it resets (and blanks) the canvas
+      if (el.offsetWidth !== width) {
+        width = el.offsetWidth;
+        globe.update({ phi: v.phi, theta: TILT, width, height: width });
+      } else {
+        globe.update({ phi: v.phi, theta: TILT });
+      }
     };
     raf = requestAnimationFrame(tick);
     return () => {
