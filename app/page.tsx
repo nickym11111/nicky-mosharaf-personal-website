@@ -12,9 +12,9 @@ const forge = experiences.find((e) => e.company === "Forge at Northeastern");
 // Photos pinned around the Forge timeline, in this order: one above the line in the middle, then
 // one below the line on the left and one on the right.
 const FORGE_PHOTOS: ForgePhoto[] = [
-  { src: "/images/forge_talk_room.jpg", alt: "Nicky presenting the software leadership team to a full room", caption: "Presenting to the team", width: 300, height: 172, brightness: 0.85 },
-  { src: "/images/forge_team.jpg", alt: "The Forge at Northeastern team", caption: "The Forge team", width: 300, height: 205 },
-  { src: "/images/forge_talk_mic.jpg", alt: "Nicky speaking into a microphone", caption: "On the mic", width: 150, height: 225 },
+  { src: "/images/forge_talk_room.jpg", alt: "Nicky presenting the software leadership team to a full room", caption: "Introducing the Software Branch", width: 300, height: 172, brightness: 0.85 },
+  { src: "/images/forge_team.jpg", alt: "The KitchenCloud team at Forge", caption: "The KitchenCloud Team", width: 300, height: 205 },
+  { src: "/images/forge_talk_mic.jpg", alt: "Nicky speaking into a microphone", caption: "Mic Closeup", width: 150, height: 225 },
 ];
 
 // small tilts so the time cards in the rack look hand-placed
