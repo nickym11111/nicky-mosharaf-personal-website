@@ -15,7 +15,9 @@ const pct = (m: number) => `${(m / MONTHS) * 100}%`;
 const LINE_Y = 300; // px from the top of the wide timeline
 const HEIGHT = 640;
 
-export type ForgePhoto = { src: string; alt: string; caption: string; width: number; height: number };
+// width/height are the size shown; a different shape from the file crops it (from the centre).
+// brightness below 1 dims a photo that's too bright next to the others.
+export type ForgePhoto = { src: string; alt: string; caption: string; width: number; height: number; brightness?: number };
 
 function RoleCard({ role, className = "", style }: { role: Role; className?: string; style?: React.CSSProperties }) {
   return (
@@ -55,7 +57,7 @@ function Pinned({ photo, className, style }: { photo: ForgePhoto; className: str
         height={photo.height}
         sizes={`${photo.width}px`}
         className="block object-cover"
-        style={{ width: photo.width, height: photo.height }}
+        style={{ width: photo.width, height: photo.height, filter: photo.brightness ? `brightness(${photo.brightness})` : undefined }}
       />
       <figcaption className="absolute inset-x-0 bottom-[10px] text-center text-xs text-[#5a4234]">{photo.caption}</figcaption>
     </figure>
