@@ -105,10 +105,11 @@ export default function Home() {
               alt="Portrait of Nicky Mosharaf"
               width={340}
               height={425}
-              sizes="(max-width: 378px) 90vw, 340px" // never wider than 340px
+              // smaller on phones, so the headline (not the photo) is the first thing to fill the screen
+              sizes="(max-width: 639px) 200px, 340px"
               loading="eager"
               fetchPriority="high"
-              className="sun-shadow aspect-[4/5] w-full max-w-[340px] flex-[1_1_280px] rounded-3xl object-cover object-top"
+              className="sun-shadow aspect-[4/5] w-full max-w-[200px] flex-[1_1_200px] rounded-3xl object-cover object-top sm:max-w-[340px] sm:flex-[1_1_280px]"
             />
           </div>
         </Hour>
