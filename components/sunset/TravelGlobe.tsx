@@ -26,6 +26,7 @@ const pinId = (name: string) => "pin-" + name.toLowerCase().replace(/[^a-z0-9]+/
 // phiFor is the turn that brings a longitude to the front (from cobe's docs).
 const TILT = 0.35;
 const TURN_MS = 800; // how long turning to a place takes
+const HOLD_MS = 2000; // how long the idle spin stays paused after a click, a drag or the mouse leaving
 const phiFor = (lng: number) => Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2);
 
 // Anchor positioning isn't in React's CSS types yet.
@@ -39,6 +40,10 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
   // the turn in progress: from/to angle and when it started (time-based, so frame rate doesn't matter)
   const target = useRef<{ from: number; to: number; start: number | null } | null>(null);
   const drag = useRef<{ x: number; phi: number } | null>(null);
+  // pausing the idle spin, so pins are easy to click: held while the mouse is over the globe, and
+  // for HOLD_MS after a click, a drag or the mouse leaving. Handlers ask for a hold; the loop times it.
+  const hovering = useRef(false);
+  const holdRequested = useRef(false);
   const view = useRef({ phi: 0 });
   // read by the animation loop, so opening a photo doesn't rebuild the globe
   const openRef = useRef<number | null>(null);
@@ -76,13 +81,18 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
     });
 
     let raf = 0;
+    let resumeAt = 0;
     const tick = () => {
       raf = requestAnimationFrame(tick);
+      const now = performance.now();
+      if (holdRequested.current) {
+        resumeAt = now + HOLD_MS;
+        holdRequested.current = false;
+      }
       const v = view.current;
       const t = target.current;
       if (t !== null && !drag.current) {
         // turn to the chosen place over a fixed time, easing out; show the photo when done
-        const now = performance.now();
         if (t.start === null) t.start = now; // the turn starts on its first frame
         const p = still ? 1 : Math.min(1, (now - t.start) / TURN_MS);
         const eased = 1 - (1 - p) ** 3;
@@ -91,8 +101,8 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
           target.current = null;
           setArrived(true);
         }
-      } else if (!drag.current && !still && openRef.current === null) {
-        v.phi += 0.0025; // idle spin, paused while a photo is open
+      } else if (!drag.current && !still && openRef.current === null && !hovering.current && now >= resumeAt) {
+        v.phi += 0.0025; // idle spin: paused while a photo is open, while hovering, and just after a click or drag
       }
       // only pass a size when it changes: setting it resets (and blanks) the canvas
       if (el.offsetWidth !== width) {
@@ -121,7 +131,6 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
   };
 
   const place = open === null ? null : places[open];
-  const withPhotos = places.filter((p) => p.photo).length;
 
   return (
     <div className="flex flex-col items-center gap-5">
@@ -134,11 +143,15 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
         }
       `}</style>
 
-      <p className="text-sm text-[#3a2e26]">
-        {places.length} places · {withPhotos} with photos. Click a pin, or drag to spin.
-      </p>
-
-      <div className="relative mx-auto aspect-square w-full max-w-[760px]">
+      <div
+        className="relative mx-auto aspect-square w-full max-w-[760px]"
+        onPointerEnter={() => (hovering.current = true)}
+        onPointerLeave={() => {
+          hovering.current = false;
+          holdRequested.current = true;
+        }}
+        onPointerDownCapture={() => (holdRequested.current = true)} // any click on the globe or a pin
+      >
         <canvas
           ref={canvas}
           aria-label={`Globe with pins on ${places.length} places I've been`}
@@ -153,8 +166,14 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
           onPointerMove={(e) => {
             if (drag.current) view.current.phi = drag.current.phi + (e.clientX - drag.current.x) / 150;
           }}
-          onPointerUp={() => (drag.current = null)}
-          onPointerCancel={() => (drag.current = null)}
+          onPointerUp={() => {
+            drag.current = null;
+            holdRequested.current = true; // stay still for a moment after letting go
+          }}
+          onPointerCancel={() => {
+            drag.current = null;
+            holdRequested.current = true;
+          }}
         />
 
         {/* a clickable spot on every pin; hidden and unclickable while the pin is round the back */}
