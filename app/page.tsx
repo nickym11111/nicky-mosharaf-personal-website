@@ -52,6 +52,10 @@ function Hour({
       data-time={time}
       aria-label={time}
       className={`scroll-mt-16 px-[6%] py-24 sm:py-32 ${dark ? "text-[#f7eedf]" : "text-[#2a2320]"}`}
+      // Light text needs a dark background of its own, not just the scroll-driven sky behind it
+      // (which is still light when the page first loads, or if scripts don't run). It fades in
+      // over the empty top padding, so it still blends with the sky as you scroll in.
+      style={dark ? { background: `linear-gradient(to bottom, transparent, ${sky} 6rem)` } : undefined}
     >
       <div className="mx-auto flex max-w-[1120px] flex-col gap-7">{children}</div>
     </section>
@@ -101,8 +105,9 @@ export default function Home() {
               alt="Portrait of Nicky Mosharaf"
               width={340}
               height={425}
-              sizes="(max-width: 640px) 90vw, 340px"
-              preload
+              sizes="(max-width: 378px) 90vw, 340px" // never wider than 340px
+              loading="eager"
+              fetchPriority="high"
               className="sun-shadow aspect-[4/5] w-full max-w-[340px] flex-[1_1_280px] rounded-3xl object-cover object-top"
             />
           </div>

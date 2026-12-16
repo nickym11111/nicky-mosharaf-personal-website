@@ -13,11 +13,13 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
   weight: ["600"],
+  preload: false, // only used further down the page, so it needn't compete with the first view
 });
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
+  weight: ["400"], // the only weight used: much smaller files than the full variable font
   style: ["normal", "italic"],
 });
 

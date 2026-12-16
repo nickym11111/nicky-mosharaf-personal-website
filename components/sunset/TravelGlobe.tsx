@@ -1,6 +1,5 @@
 "use client";
 
-import createGlobe from "cobe";
 import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Place } from "@/lib/content";
@@ -16,7 +15,7 @@ import type { Place } from "@/lib/content";
  * `--cobe-visible-<id>` on :root while that pin faces the viewer. Our buttons and the photo
  * pop-up are positioned on those anchors with CSS Anchor Positioning, and use the visibility
  * variable so pins round the back are hidden and can't be clicked. Browsers without anchor
- * positioning get a plain row of place buttons under the globe instead (pure CSS, see <style>).
+ * positioning, and phones, get a row of place buttons under the globe instead (pure CSS, see <style>).
  */
 const pinId = (name: string) => "pin-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
@@ -90,69 +89,90 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
     if (!el) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    // cobe takes the size in CSS pixels and multiplies by devicePixelRatio itself
-    let width = el.offsetWidth;
-
-    const globe = createGlobe(el, {
-      devicePixelRatio: dpr,
-      width,
-      height: width,
-      phi: view.current.phi,
-      theta: TILT,
-      shading: 0, // flat colours instead of the lit look (whose land reads as near-black dots)
-      dark: 0,
-      diffuse: 1.2,
-      mapSamples: 22000, // finer dots
-      mapBrightness: 2,
-      mapColor: [0.85, 0.55, 0.38], // land: warm terracotta
-      mapFade: 0.08, // land fades only right at the edge, so pins near it still sit on land
-      baseColor: [0.99, 0.93, 0.84], // ocean: warm cream
-      markerColor: [0.24, 0.36, 0.46], // slate blue, like the stamps and pins elsewhere
-      glowColor: [1, 0.85, 0.65], // sunset glow
-      markers: places.map((p) => ({ location: p.location, size: p.photo ? 0.05 : 0.038, id: pinId(p.name) })),
-      markerElevation: 0, // pins sit flat on the surface, so they never poke out past the globe's edge
-      markerSurface: 0, // crisp, solid discs rather than soft shaded dots
-    });
-
+    let globe: { update: (o: object) => void; destroy: () => void } | null = null;
     let raf = 0;
-    let resumeAt = 0;
-    let last = performance.now();
-    const tick = () => {
-      raf = requestAnimationFrame(tick);
-      const now = performance.now();
-      const dt = Math.min(now - last, 100); // ms since the last frame (capped, e.g. after a background tab)
-      last = now;
-      if (holdRequested.current) {
-        resumeAt = now + HOLD_MS;
-        holdRequested.current = false;
-      }
-      const v = view.current;
-      const t = target.current;
-      if (t !== null && !drag.current) {
-        // turn to the chosen place over a fixed time, easing out; show the photo when done
-        if (t.start === null) t.start = now; // the turn starts on its first frame
-        const p = still ? 1 : Math.min(1, (now - t.start) / TURN_MS);
-        const eased = 1 - (1 - p) ** 3;
-        v.phi = t.from + (t.to - t.from) * eased;
-        if (p >= 1) {
-          target.current = null;
-          setArrived(true);
+    let gone = false;
+
+    // The globe's code (cobe and WebGL) only loads and starts once the globe is getting close to
+    // the screen, so it doesn't slow down the first view of the page.
+    const start = async () => {
+      const { default: createGlobe } = await import("cobe");
+      if (gone) return;
+      // cobe takes the size in CSS pixels and multiplies by devicePixelRatio itself
+      let width = el.offsetWidth;
+      const g = createGlobe(el, {
+        devicePixelRatio: dpr,
+        width,
+        height: width,
+        phi: view.current.phi,
+        theta: TILT,
+        shading: 0, // flat colours instead of the lit look (whose land reads as near-black dots)
+        dark: 0,
+        diffuse: 1.2,
+        mapSamples: 22000, // finer dots
+        mapBrightness: 2,
+        mapColor: [0.85, 0.55, 0.38], // land: warm terracotta
+        mapFade: 0.08, // land fades only right at the edge, so pins near it still sit on land
+        baseColor: [0.99, 0.93, 0.84], // ocean: warm cream
+        markerColor: [0.24, 0.36, 0.46], // slate blue, like the stamps and pins elsewhere
+        glowColor: [1, 0.85, 0.65], // sunset glow
+        markers: places.map((p) => ({ location: p.location, size: p.photo ? 0.05 : 0.038, id: pinId(p.name) })),
+        markerElevation: 0, // pins sit flat on the surface, so they never poke out past the globe's edge
+        markerSurface: 0, // crisp, solid discs rather than soft shaded dots
+      });
+      globe = g;
+
+      let resumeAt = 0;
+      let last = performance.now();
+      const tick = () => {
+        raf = requestAnimationFrame(tick);
+        const now = performance.now();
+        const dt = Math.min(now - last, 100); // ms since the last frame (capped, e.g. after a background tab)
+        last = now;
+        if (holdRequested.current) {
+          resumeAt = now + HOLD_MS;
+          holdRequested.current = false;
         }
-      } else if (!drag.current && !still && openRef.current === null && now >= resumeAt) {
-        v.phi += SPIN_PER_MS * dt; // idle spin: paused just after a click or drag, and while a photo is open
-      }
-      // only pass a size when it changes: setting it resets (and blanks) the canvas
-      if (el.offsetWidth !== width) {
-        width = el.offsetWidth;
-        globe.update({ phi: v.phi, theta: TILT, width, height: width });
-      } else {
-        globe.update({ phi: v.phi, theta: TILT });
-      }
+        const v = view.current;
+        const t = target.current;
+        if (t !== null && !drag.current) {
+          // turn to the chosen place over a fixed time, easing out; show the photo when done
+          if (t.start === null) t.start = now; // the turn starts on its first frame
+          const p = still ? 1 : Math.min(1, (now - t.start) / TURN_MS);
+          const eased = 1 - (1 - p) ** 3;
+          v.phi = t.from + (t.to - t.from) * eased;
+          if (p >= 1) {
+            target.current = null;
+            setArrived(true);
+          }
+        } else if (!drag.current && !still && openRef.current === null && now >= resumeAt) {
+          v.phi += SPIN_PER_MS * dt; // idle spin: paused just after a click or drag, and while a photo is open
+        }
+        // only pass a size when it changes: setting it resets (and blanks) the canvas
+        if (el.offsetWidth !== width) {
+          width = el.offsetWidth;
+          g.update({ phi: v.phi, theta: TILT, width, height: width });
+        } else {
+          g.update({ phi: v.phi, theta: TILT });
+        }
+      };
+      raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        start();
+      },
+      { rootMargin: "800px 0px" },
+    );
+    io.observe(el);
     return () => {
+      gone = true;
+      io.disconnect();
       cancelAnimationFrame(raf);
-      globe.destroy();
+      globe?.destroy();
     };
   }, [places]);
 
@@ -174,9 +194,11 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
       <style>{`
         .globe-pin, .globe-popup { display: none; }
         @supports (anchor-name: --a) {
-          .globe-pin { display: block; }
-          .globe-popup { display: block; }
-          .globe-list { display: none; }
+          @media (min-width: 640px) {
+            .globe-pin { display: block; }
+            .globe-popup { display: block; }
+            .globe-list { display: none; }
+          }
         }
       `}</style>
 
@@ -263,7 +285,8 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
         )}
       </div>
 
-      {/* browsers without anchor positioning: pick a place here, photo shows below */}
+      {/* phones (where the globe is small and pins sit too close to tap) and browsers without anchor
+          positioning: pick a place here and the globe turns to it; the photo shows below */}
       <div className="globe-list flex w-full max-w-2xl flex-col items-center gap-5">
         <ul className="flex flex-wrap justify-center gap-1.5">
           {places.map((p, i) => (
@@ -284,7 +307,11 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
         {place && (
           <figure className="sun-shadow relative m-0 bg-[#fffaf0] p-2 pb-11">
             {place.photo ? (
-              <Image src={place.photo} alt={place.name} width={320} height={220} sizes="320px" className="block h-[220px] w-[320px] max-w-full object-cover" />
+              <Image
+                {...photoProps(place)}
+                alt={place.name}
+                className={`block object-cover ${place.wide ? "h-[210px] w-[280px]" : "h-[280px] w-[210px]"}`}
+              />
             ) : (
               <div className="flex h-[220px] w-[320px] max-w-full items-center justify-center bg-[#f6ead6] text-sm text-[#5a4234]">
                 Photo coming soon

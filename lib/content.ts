@@ -287,7 +287,7 @@ export const allPlaces: Place[] = [
   { name: "Puerto Rico", region: "Americas", location: [18.47, -66.11] },
   { name: "Costa Rica", region: "Americas", location: [9.93, -84.08], photo: "/images/travel_costa_rica.jpg" },
   { name: "Brazil", region: "Americas", location: [-22.91, -43.17], photo: "/images/travel_brazil.jpg" },
-  { name: "Ireland", region: "Europe", location: [53.35, -6.26], photo: "/images/travel_dublin.jpg" },
+  { name: "Ireland", region: "Europe", location: [53.3, -8.6], photo: "/images/travel_dublin.jpg" }, // mid-Ireland, not Dublin: keeps the pin clear of London's
   { name: "England", region: "Europe", location: [51.51, -0.13], photo: "/images/london_me.jpg" },
   { name: "Spain", region: "Europe", location: [41.39, 2.17], photo: "/images/travel_barcelona.jpg" },
   { name: "Italy", region: "Europe", location: [41.9, 12.5], photo: "/images/travel_italy.jpg" },
