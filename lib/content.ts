@@ -271,6 +271,8 @@ export type Place = {
   location: [number, number];
   /** Photo in public/images; places without one show a "photo coming soon" card. */
   photo?: string;
+  /** Set for landscape photos; the globe's pop-up is portrait by default. */
+  wide?: boolean;
 };
 
 // Places for the globe in "Off the clock". New places have no photo yet.
@@ -278,8 +280,8 @@ export const places: Place[] = [
   { name: "Canada", region: "Americas", location: [45.5, -73.57], photo: "/images/travel_montreal.jpg" },
   { name: "New York City", region: "Americas", location: [40.71, -74.01] },
   { name: "Los Angeles", region: "Americas", location: [34.05, -118.24] },
-  { name: "Utah", region: "Americas", location: [37.47, -112.55], photo: "/images/travel_utah.jpg" }, // between Zion and Bryce Canyon
-  { name: "Mexico", region: "Americas", location: [20.63, -87.08] }, // Playa del Carmen
+  { name: "Utah", region: "Americas", location: [37.47, -112.55], photo: "/images/travel_utah.jpg", wide: true }, // between Zion and Bryce Canyon
+  { name: "Mexico", region: "Americas", location: [20.63, -87.08], photo: "/images/travel_mexico.jpg" }, // Playa del Carmen
   { name: "Puerto Rico", region: "Americas", location: [18.47, -66.11] },
   { name: "Costa Rica", region: "Americas", location: [9.93, -84.08], photo: "/images/travel_costa_rica.jpg" },
   { name: "Brazil", region: "Americas", location: [-22.91, -43.17], photo: "/images/travel_brazil.jpg" },
@@ -291,8 +293,8 @@ export const places: Place[] = [
   { name: "Czech Republic", region: "Europe", location: [50.08, 14.44] },
   { name: "Albania", region: "Europe", location: [41.33, 19.82], photo: "/images/travel_albania.jpg" },
   { name: "Greece", region: "Europe", location: [37.98, 23.73] },
-  { name: "Istanbul", region: "Middle East & Africa", location: [41.01, 28.98] },
-  { name: "Iran", region: "Middle East & Africa", location: [32.65, 51.67] }, // Isfahan
+  { name: "Istanbul", region: "Middle East & Africa", location: [41.01, 28.98], photo: "/images/travel_istanbul.jpg" },
+  { name: "Iran", region: "Middle East & Africa", location: [32.65, 51.67], photo: "/images/travel_iran.jpg" }, // Isfahan
   { name: "Morocco", region: "Middle East & Africa", location: [31.63, -7.99], photo: "/images/travel_morocco.jpg" },
   { name: "Australia", region: "Oceania", location: [-33.87, 151.21] },
 ];

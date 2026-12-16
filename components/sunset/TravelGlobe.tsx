@@ -174,16 +174,17 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
               ×
             </button>
             {place.photo ? (
+              // most travel photos are portrait; landscape ones are marked `wide`
               <Image
                 src={place.photo}
                 alt={place.name}
-                width={260}
-                height={180}
-                sizes="260px"
-                className="block h-[180px] w-[260px] object-cover"
+                width={place.wide ? 280 : 210}
+                height={place.wide ? 210 : 280}
+                sizes={place.wide ? "280px" : "210px"}
+                className={`block object-cover ${place.wide ? "h-[210px] w-[280px]" : "h-[280px] w-[210px]"}`}
               />
             ) : (
-              <div className="flex h-[180px] w-[260px] items-center justify-center border-2 border-dashed border-[#e2c79c] bg-[#f6ead6] text-sm text-[#5a4234]">
+              <div className="flex h-[280px] w-[210px] items-center justify-center border-2 border-dashed border-[#e2c79c] bg-[#f6ead6] text-sm text-[#5a4234]">
                 Photo coming soon
               </div>
             )}
