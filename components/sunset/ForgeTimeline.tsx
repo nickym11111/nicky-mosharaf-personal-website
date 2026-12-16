@@ -13,7 +13,7 @@ const MONTHS = 24; // the line runs Jan 2025 → Dec 2026
 const pct = (m: number) => `${(m / MONTHS) * 100}%`;
 
 const LINE_Y = 300; // px from the top of the wide timeline
-const HEIGHT = 600;
+const HEIGHT = 640;
 
 export type ForgePhoto = { src: string; alt: string; caption: string; width: number; height: number };
 
@@ -65,7 +65,8 @@ function Pinned({ photo, className, style }: { photo: ForgePhoto; className: str
 export default function ForgeTimeline({ roles, photos }: { roles: Role[]; photos: ForgePhoto[] }) {
   // oldest first, along the line from left to right
   const ordered = [...roles].filter((r) => r.span).sort((a, b) => a.span![0] - b.span![0]);
-  const [team, showcase, speaking] = photos;
+  // see FORGE_PHOTOS in app/page.tsx for the order
+  const [room, speaking, team, mic] = photos;
 
   return (
     <>
@@ -123,9 +124,10 @@ export default function ForgeTimeline({ roles, photos }: { roles: Role[]; photos
           );
         })}
 
-        {team && <Pinned photo={team} className="absolute -rotate-2" style={{ left: "38%", bottom: HEIGHT - LINE_Y + 40 }} />}
-        {showcase && <Pinned photo={showcase} className="absolute rotate-2" style={{ left: 8, top: LINE_Y + 52 }} />}
-        {speaking && <Pinned photo={speaking} className="absolute -rotate-3" style={{ right: 0, top: LINE_Y + 60 }} />}
+        {room && <Pinned photo={room} className="absolute -rotate-2" style={{ left: "29%", bottom: HEIGHT - LINE_Y + 36 }} />}
+        {speaking && <Pinned photo={speaking} className="absolute rotate-3" style={{ left: "51%", bottom: HEIGHT - LINE_Y + 96 }} />}
+        {team && <Pinned photo={team} className="absolute rotate-2" style={{ left: 8, top: LINE_Y + 52 }} />}
+        {mic && <Pinned photo={mic} className="absolute -rotate-3" style={{ right: 0, top: LINE_Y + 52 }} />}
       </div>
 
       {/* narrower screens: vertical timeline, then the photos */}
