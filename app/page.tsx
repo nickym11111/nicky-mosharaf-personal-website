@@ -174,8 +174,8 @@ export default function Home() {
           </div>
 
           {/* the time clock rack: a wooden board the cards stand in, with a rail along the bottom */}
-          <div className="relative rounded-[10px] bg-[#c99d6e] px-4 pb-36 pt-8 shadow-[inset_0_0_0_6px_#b48658] sm:px-6">
-            <ol className="grid items-start gap-x-8 gap-y-40 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative rounded-[10px] bg-[#c99d6e] px-4 pb-40 pt-8 shadow-[inset_0_0_0_6px_#b48658] sm:px-6">
+            <ol className="grid items-start gap-x-8 gap-y-44 sm:grid-cols-2 lg:grid-cols-4">
               {work.map((job, i) => (
                 <li key={job.company}>
                   <TimeCard job={job} tilt={TILTS[i % TILTS.length]} />

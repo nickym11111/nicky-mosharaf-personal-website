@@ -235,7 +235,7 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
         {/* the photo for the open pin, popping up above it */}
         {place && arrived && (
           <figure
-            className="globe-popup sun-shadow absolute z-20 m-0 -translate-x-1/2 -rotate-2 bg-white p-2 pb-8"
+            className="globe-popup sun-shadow absolute z-20 m-0 -translate-x-1/2 -rotate-2 bg-[#fffaf0] p-2 pb-11"
             style={
               {
                 positionAnchor: `--cobe-${pinId(place.name)}`,
@@ -256,7 +256,7 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
                 Photo coming soon
               </div>
             )}
-            <figcaption className="absolute inset-x-0 bottom-2 text-center font-display text-base italic">
+            <figcaption className="absolute inset-x-0 bottom-3 text-center font-display text-base italic">
               {place.name}
             </figcaption>
           </figure>
@@ -282,7 +282,7 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
           ))}
         </ul>
         {place && (
-          <figure className="sun-shadow relative m-0 bg-white p-2 pb-8">
+          <figure className="sun-shadow relative m-0 bg-[#fffaf0] p-2 pb-11">
             {place.photo ? (
               <Image src={place.photo} alt={place.name} width={320} height={220} sizes="320px" className="block h-[220px] w-[320px] max-w-full object-cover" />
             ) : (
@@ -290,7 +290,7 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
                 Photo coming soon
               </div>
             )}
-            <figcaption className="absolute inset-x-0 bottom-2 text-center font-display italic">{place.name}</figcaption>
+            <figcaption className="absolute inset-x-0 bottom-3 text-center font-display italic">{place.name}</figcaption>
           </figure>
         )}
       </div>

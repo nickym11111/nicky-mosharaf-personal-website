@@ -43,7 +43,7 @@ function RoleCard({ role, className = "", style }: { role: Role; className?: str
 /** A pinned photo. Pass its positioning ("absolute" on the wide timeline, "relative" in the stack). */
 function Pinned({ photo, className, style }: { photo: ForgePhoto; className: string; style?: React.CSSProperties }) {
   return (
-    <figure className={`sun-shadow m-0 bg-white px-2 pb-7 pt-2 ${className}`} style={style}>
+    <figure className={`sun-shadow m-0 bg-[#fffaf0] px-2 pb-9 pt-2 ${className}`} style={style}>
       <span
         aria-hidden="true"
         className="absolute -top-[7px] left-1/2 -ml-2 h-4 w-4 rounded-full bg-[#3e5c76] shadow-[0_2px_3px_rgba(0,0,0,0.3)]"
@@ -57,7 +57,7 @@ function Pinned({ photo, className, style }: { photo: ForgePhoto; className: str
         className="block object-cover"
         style={{ width: photo.width, height: photo.height }}
       />
-      <figcaption className="absolute inset-x-0 bottom-[7px] text-center text-xs text-[#5a4234]">{photo.caption}</figcaption>
+      <figcaption className="absolute inset-x-0 bottom-[10px] text-center text-xs text-[#5a4234]">{photo.caption}</figcaption>
     </figure>
   );
 }
