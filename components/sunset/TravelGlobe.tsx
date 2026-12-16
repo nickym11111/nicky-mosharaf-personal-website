@@ -1,7 +1,7 @@
 "use client";
 
 import createGlobe from "cobe";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Place } from "@/lib/content";
 
@@ -25,10 +25,20 @@ const pinId = (name: string) => "pin-" + name.toLowerCase().replace(/[^a-z0-9]+/
 // across (just below the centre), and choosing a place only turns the globe left or right.
 // phiFor is the turn that brings a longitude to the front (from cobe's docs).
 const TILT = 0.35;
-const TURN_MS = 800; // how long turning to a place takes
+const TURN_MS = 500; // how long turning to a place takes
 const HOLD_MS = 2000; // how long the idle spin stays paused after a click or a drag
 const SPIN_PER_MS = (2 * Math.PI) / 40000; // idle spin: one full turn every 40 seconds
 const phiFor = (lng: number) => Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2);
+
+// Size props for a place's photo, shared by the popup and the prefetch below so both ask for the
+// same files (and the popup finds them already downloaded).
+const photoProps = (p: Place) => ({
+  src: p.photo!,
+  alt: p.name,
+  width: p.wide ? 280 : 210,
+  height: p.wide ? 210 : 280,
+  sizes: p.wide ? "280px" : "210px",
+});
 
 // Anchor positioning isn't in React's CSS types yet.
 type AnchorStyle = React.CSSProperties & { positionAnchor?: string };
@@ -50,6 +60,30 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
   useEffect(() => {
     openRef.current = open;
   }, [open]);
+
+  // Download every photo in the background once the globe is getting close to the screen, so
+  // clicking a pin shows its photo straight away instead of waiting for it to load.
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        for (const p of places) {
+          if (!p.photo) continue;
+          const { props } = getImageProps(photoProps(p));
+          const img = new window.Image();
+          if (props.sizes) img.sizes = props.sizes; // sizes before srcset, so the right one is picked
+          if (props.srcSet) img.srcset = props.srcSet;
+          img.src = props.src;
+        }
+      },
+      { rootMargin: "800px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [places]);
 
   useEffect(() => {
     const el = canvas.current;
@@ -213,11 +247,8 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
             {place.photo ? (
               // most travel photos are portrait; landscape ones are marked `wide`
               <Image
-                src={place.photo}
+                {...photoProps(place)}
                 alt={place.name}
-                width={place.wide ? 280 : 210}
-                height={place.wide ? 210 : 280}
-                sizes={place.wide ? "280px" : "210px"}
                 className={`block object-cover ${place.wide ? "h-[210px] w-[280px]" : "h-[280px] w-[210px]"}`}
               />
             ) : (
