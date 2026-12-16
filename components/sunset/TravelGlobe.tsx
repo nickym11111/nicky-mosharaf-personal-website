@@ -25,6 +25,7 @@ const pinId = (name: string) => "pin-" + name.toLowerCase().replace(/[^a-z0-9]+/
 // across (just below the centre), and choosing a place only turns the globe left or right.
 // phiFor is the turn that brings a longitude to the front (from cobe's docs).
 const TILT = 0.35;
+const TURN_MS = 800; // how long turning to a place takes
 const phiFor = (lng: number) => Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2);
 
 // Anchor positioning isn't in React's CSS types yet.
@@ -35,7 +36,8 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
   const [open, setOpen] = useState<number | null>(null);
   // the photo appears once the globe has finished turning, so it doesn't slide along with the pin
   const [arrived, setArrived] = useState(false);
-  const target = useRef<number | null>(null);
+  // the turn in progress: from/to angle and when it started (time-based, so frame rate doesn't matter)
+  const target = useRef<{ from: number; to: number; start: number | null } | null>(null);
   const drag = useRef<{ x: number; phi: number } | null>(null);
   const view = useRef({ phi: 0 });
   // read by the animation loop, so opening a photo doesn't rebuild the globe
@@ -79,11 +81,13 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
       const v = view.current;
       const t = target.current;
       if (t !== null && !drag.current) {
-        // ease towards the chosen place, taking the short way round
-        let d = t - v.phi;
-        d = Math.atan2(Math.sin(d), Math.cos(d));
-        v.phi += still ? d : d * 0.08;
-        if (Math.abs(d) < 0.001) {
+        // turn to the chosen place over a fixed time, easing out; show the photo when done
+        const now = performance.now();
+        if (t.start === null) t.start = now; // the turn starts on its first frame
+        const p = still ? 1 : Math.min(1, (now - t.start) / TURN_MS);
+        const eased = 1 - (1 - p) ** 3;
+        v.phi = t.from + (t.to - t.from) * eased;
+        if (p >= 1) {
           target.current = null;
           setArrived(true);
         }
@@ -109,7 +113,11 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
     if (open === i) return setOpen(null); // clicking the same pin again closes it
     setOpen(i);
     setArrived(false);
-    target.current = phiFor(places[i].location[1]);
+    // take the short way round
+    const from = view.current.phi;
+    let d = phiFor(places[i].location[1]) - from;
+    d = Math.atan2(Math.sin(d), Math.cos(d));
+    target.current = { from, to: from + d, start: null };
   };
 
   const place = open === null ? null : places[open];
