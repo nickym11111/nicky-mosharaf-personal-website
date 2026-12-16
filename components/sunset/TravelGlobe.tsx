@@ -202,8 +202,9 @@ export default function TravelGlobe({ places }: { places: Place[] }) {
         }
       `}</style>
 
+      {/* the globe sits inside its canvas with ~10% of empty margin; trim it so it doesn't stack on the gaps above and below */}
       <div
-        className="relative mx-auto aspect-square w-full max-w-[760px]"
+        className="relative mx-auto -my-8 aspect-square w-full max-w-[760px] sm:-my-16"
         onPointerDownCapture={() => (holdRequested.current = true)} // any click on the globe or a pin
       >
         <canvas
