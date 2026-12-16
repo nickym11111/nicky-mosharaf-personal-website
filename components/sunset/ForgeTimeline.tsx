@@ -128,7 +128,7 @@ export default function ForgeTimeline({ roles, photos }: { roles: Role[]; photos
 
         {room && <Pinned photo={room} className="absolute -rotate-2" style={{ left: "38%", bottom: HEIGHT - LINE_Y + 40 }} />}
         {team && <Pinned photo={team} className="absolute rotate-2" style={{ left: 8, top: LINE_Y + 52 }} />}
-        {mic && <Pinned photo={mic} className="absolute -rotate-3" style={{ right: 0, top: LINE_Y + 52 }} />}
+        {mic && <Pinned photo={mic} className="absolute -rotate-3" style={{ right: 64, top: LINE_Y + 52 }} />}
       </div>
 
       {/* narrower screens: vertical timeline, then the photos */}
