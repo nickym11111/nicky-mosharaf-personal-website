@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Experience } from "@/lib/content";
 
 /**
@@ -44,6 +45,14 @@ export default function TimeCard({ job, tilt }: { job: Experience; tilt: number 
           ))}
         </ul>
         <p className="border-t border-dashed border-[#e7dcc6] pt-2 text-[11px] text-[#5a4e44]">{job.tags.join(" · ")}</p>
+        {job.caseStudy && (
+          <Link
+            href={job.caseStudy}
+            className="self-center rounded-full bg-[#2a2320] px-3.5 py-1.5 text-xs font-semibold text-[#fffdf6] hover:bg-[#3e5c76]"
+          >
+            See the case study →<span className="sr-only">: {job.company}</span>
+          </Link>
+        )}
       </div>
 
       {photo && (

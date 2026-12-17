@@ -37,6 +37,8 @@ export type Experience = {
   logoFit?: "cover" | "contain";
   /** Where to centre the cropped photo on the home page (CSS object-position), e.g. on faces. */
   photoFocus?: string;
+  /** Path of this job's case study page, linked from its time card. */
+  caseStudy?: string;
 };
 
 export const experiences: Experience[] = [
@@ -59,6 +61,7 @@ export const experiences: Experience[] = [
     ],
     tags: ["Computer Vision", "Rust", "Python", "JavaScript", "Hardware"],
     photoFocus: "center 30%",
+    caseStudy: "/work/studio-3e8",
     logo: "/images/logos/studio3e8.png",
     imagePaths: ["/images/studio3e8_team.jpg", "/images/studio3e8_icecream.jpg"],
   },
