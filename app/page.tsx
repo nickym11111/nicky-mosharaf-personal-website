@@ -31,16 +31,24 @@ const NAV = [
   { href: "#hi", label: "Say hi" },
 ];
 
-/** One time of day. `sky` is the background the page blends to while this section is on screen. */
+/**
+ * One time of day. `sky` is the background the page blends to while this section is on screen.
+ * `via` lists colours to pass through on the way to the next section's sky, and `blend` stretches
+ * that change over more scrolling (in screens); see Sky.
+ */
 function Hour({
   id,
   sky,
+  via,
+  blend,
   time,
   dark = false,
   children,
 }: {
   id: string;
   sky: string;
+  via?: string[];
+  blend?: number;
   time: string;
   dark?: boolean;
   children: React.ReactNode;
@@ -49,12 +57,16 @@ function Hour({
     <section
       id={id}
       data-sky={sky}
+      data-via={via?.join(",")}
+      data-blend={blend}
+      data-dark={dark || undefined}
       data-time={time}
       aria-label={time}
-      className={`scroll-mt-16 px-[6%] py-24 sm:py-32 ${dark ? "text-[#f7eedf]" : "text-[#2a2320]"}`}
+      className={`scroll-mt-16 px-[6%] py-16 sm:py-20 ${dark ? "text-[#f7eedf]" : "text-[#2a2320]"}`}
       // Light text needs a dark background of its own, not just the scroll-driven sky behind it
       // (which is still light when the page first loads, or if scripts don't run). It fades in
-      // over the empty top padding, so it still blends with the sky as you scroll in.
+      // over the empty top padding. Once the sky is running it takes over (Sky turns this off), so
+      // the dark doesn't rise up under the golden-hour sky as a block of its own.
       style={dark ? { background: `linear-gradient(to bottom, transparent, ${sky} 6rem)` } : undefined}
     >
       <div className="mx-auto flex max-w-[1120px] flex-col gap-7">{children}</div>
@@ -215,7 +227,8 @@ export default function Home() {
         </Hour>
 
         {/* 7:12 PM: golden hour */}
-        <Hour id="golden" sky="#d96f4e" time="7:12 PM">
+        {/* dusk passes through rose, plum and violet on its way to night, over a longer stretch */}
+        <Hour id="golden" sky="#d96f4e" via={["#c0605f", "#8e4a63", "#5a3757"]} blend={1.8} time="7:12 PM">
           <h2 className="font-display text-5xl text-[#22140f] sm:text-7xl">Golden hour.</h2>
           <p className="max-w-xl text-lg leading-relaxed text-[#22140f]">
             My favourite part of any day. I chase these wherever I am.
