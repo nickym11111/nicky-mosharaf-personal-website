@@ -12,7 +12,9 @@ import { useEffect, useRef, useState } from "react";
  * - a band along the bottom between the end circles, so the bottom is one flat line with the
  *   end circles rounding off its corners.
  * The circles are grown until the centred text block fits inside the cloud: its lower lines in the
- * wide body, its short top lines (label, title) up under the dome. Until it has measured itself, the card shows a plain white
+ * wide body, its short top lines (label, title) up under the dome. The dome can only grow so tall
+ * (MAX_CROWN); past that, as on phones where the text wraps into a tall block, the same crown is
+ * lifted onto a straight-sided body with rounded bottom corners, rather than ballooning into a blob. Until it has measured itself, the card shows a plain white
  * rounded box. Cards bob gently and stay still for reduced motion (see CloudCardStyles).
  */
 
@@ -36,46 +38,90 @@ const EDGE_ROOM = 12; // minimum cloud around the text block, px
 const TOP_SHARE = 0.35;
 const TOP_WIDTH = 0.62;
 
-type Circle = { x: number; r: number }; // centre x and radius; every circle sits on the bottom line
+// The bumpy top never gets taller than this share of the card's width, so it keeps the wide,
+// flat-bottomed look of the desktop clouds. When narrow cards (phones, tablets) need more room
+// for their text, the cloud grows a straight-sided body under the same top instead of the bumps
+// ballooning into one round blob.
+const MAX_CROWN = 0.58;
+// Narrow cards are mostly straight-sided body, so their text can run wider.
+const NARROW = 400; // px: phone and tablet cards are 300-350 px wide, desktop ones 400+
+const NARROW_TEXT_WIDTH = 0.78;
 
-function buildCloud(width: number, textH: number, peaks: number[], align: "center" | "left") {
-  const textW = width * TEXT_WIDTH;
+type Circle = { x: number; r: number }; // centre x and radius; every circle sits on the crown's bottom line
+
+/**
+ * The cloud is the classic shape (a row of circles on a flat strip) lifted by `lift` px, sitting on
+ * a straight-sided body with rounded bottom corners. With lift 0 it is just the classic shape.
+ */
+type Cloud = { circles: Circle[]; band: number; lift: number; end: number; height: number; textW: number };
+
+function makeCloud(width: number, k: number, peaks: number[], lift: number): Omit<Cloud, "textW"> | null {
+  const radii = peaks.map((p) => p * k);
+  // a body needs matching end bumps so its straight sides meet both of them cleanly
+  if (lift > 0) radii[0] = radii[radii.length - 1] = Math.min(radii[0], radii[radii.length - 1]);
+  const first = radii[0];
+  const last = radii[radii.length - 1];
+  const step = (width - first - last) / (radii.length - 1);
+  const circles: Circle[] = radii.map((r, i) => ({ x: first + step * i, r }));
+  // neighbours must overlap, or the top would have notches between bumps
+  if (circles.some((c, i) => i > 0 && c.x - circles[i - 1].x > (c.r + circles[i - 1].r) * 0.8)) return null;
+  const band = Math.min(first, last); // height of the flat strip along the crown's bottom
+  return { circles, band, lift, end: first, height: lift + Math.max(...radii.map((r) => 2 * r)) };
+}
+
+/** Is the point (x, y) inside the cloud? y is the height above the bottom line. */
+function inside(c: Omit<Cloud, "textW">, width: number, x: number, y: number) {
+  const { circles, band, lift, end } = c;
+  const a = circles[0].x;
+  const b = circles[circles.length - 1].x;
+  // the crown: the circles and the flat strip under them, lifted
+  if (y >= lift && y <= lift + band && x >= a && x <= b) return true;
+  if (circles.some((ci) => (x - ci.x) ** 2 + (y - lift - ci.r) ** 2 <= ci.r ** 2)) return true;
+  if (lift === 0) return false;
+  // the body: straight sides between the end bumps, and rounded bottom corners
+  if (y >= end && y <= lift + end && x >= 0 && x <= width) return true;
+  if (y >= 0 && y <= end && x >= a && x <= b) return true;
+  return [a, b].some((cx) => (x - cx) ** 2 + (y - end) ** 2 <= end ** 2);
+}
+
+function buildCloud(width: number, textH: number, peaks: number[], align: "center" | "left"): Cloud | null {
+  const textW = width * (width < NARROW ? NARROW_TEXT_WIDTH : TEXT_WIDTH);
   const tx0 = (width - textW) / 2 - EDGE_ROOM;
   const tx1 = (width + textW) / 2 + EDGE_ROOM;
   const ty0 = BOTTOM_PAD - EDGE_ROOM / 2; // heights above the bottom line
   const ty1 = BOTTOM_PAD + textH + EDGE_ROOM;
+  const mid = width / 2;
+  const half = (tx1 - tx0) / 2;
 
-  // grow the bumps until the whole text block sits inside the cloud
-  for (let k = Math.max(40, textH / 2); k < 3000; k += 4) {
-    const radii = peaks.map((p) => p * k);
-    const first = radii[0];
-    const last = radii[radii.length - 1];
-    const step = (width - first - last) / (radii.length - 1);
-    const circles: Circle[] = radii.map((r, i) => ({ x: first + step * i, r }));
-    // neighbours must overlap, or the top would have notches between bumps
-    if (circles.some((c, i) => i > 0 && c.x - circles[i - 1].x > (c.r + circles[i - 1].r) * 0.8)) continue;
-    const band = Math.min(first, last); // height of the flat strip along the bottom
-    const inside = (x: number, y: number) =>
-      (y <= band && x >= circles[0].x && x <= circles[circles.length - 1].x) ||
-      circles.some((c) => (x - c.x) ** 2 + (y - c.r) ** 2 <= c.r ** 2);
-    let fits = true;
-    const mid = width / 2;
-    const half = (tx1 - tx0) / 2;
-    for (let row = 0; row <= 8 && fits; row++) {
+  const fits = (c: Omit<Cloud, "textW">) => {
+    for (let row = 0; row <= 8; row++) {
       const t = row / 8; // 0 = bottom of the text block, 1 = top
       const y = ty0 + (ty1 - ty0) * t;
       // full width for most of the block, narrowing towards the top lines
       const narrow = t <= 1 - TOP_SHARE ? 1 : 1 - (1 - TOP_WIDTH) * ((t - (1 - TOP_SHARE)) / TOP_SHARE);
       // centred text narrows around the middle; left-aligned text keeps its left edge
       const x0 = align === "left" ? tx0 : mid - half * narrow;
-      for (let col = 0; col <= 14 && fits; col++) {
-        fits = inside(x0 + ((2 * half * narrow) * col) / 14, y);
+      for (let col = 0; col <= 14; col++) {
+        if (!inside(c, width, x0 + (2 * half * narrow * col) / 14, y)) return false;
       }
     }
-    if (fits) {
-      const height = Math.max(...radii.map((r) => 2 * r));
-      return { circles, band, height, textW };
-    }
+    return true;
+  };
+
+  // grow the bumps until the whole text block sits inside the cloud, up to the crown's size limit
+  const maxK = (MAX_CROWN * width) / (2 * Math.max(...peaks));
+  let largest: Omit<Cloud, "textW"> | null = null;
+  for (let k = Math.max(40, textH / 2); k <= maxK; k += 4) {
+    const c = makeCloud(width, k, peaks, 0);
+    if (!c) continue;
+    if (fits(c)) return { ...c, textW };
+    largest = c;
+  }
+  // still too much text: keep the biggest crown allowed and raise it on a body until the text fits
+  const k = largest ? largest.circles[0].r / peaks[0] : maxK;
+  for (let lift = 4; lift < 3000; lift += 4) {
+    const c = makeCloud(width, Math.min(k, maxK), peaks, lift);
+    if (c && fits(c)) return { ...c, textW };
   }
   return null;
 }
@@ -145,14 +191,28 @@ export default function CloudCard({
               }
             >
               {cloud.circles.map((c) => (
-                <circle key={c.x} cx={c.x} cy={cloud.height - c.r} r={c.r} />
+                <circle key={c.x} cx={c.x} cy={cloud.height - cloud.lift - c.r} r={c.r} />
               ))}
               <rect
                 x={cloud.circles[0].x}
-                y={cloud.height - cloud.band}
+                y={cloud.height - cloud.lift - cloud.band}
                 width={cloud.circles[cloud.circles.length - 1].x - cloud.circles[0].x}
                 height={cloud.band}
               />
+              {cloud.lift > 0 && (
+                <>
+                  {/* the body under the crown: straight sides, rounded bottom corners */}
+                  <rect x={0} y={cloud.height - cloud.lift - cloud.end} width={width} height={cloud.lift} />
+                  <rect
+                    x={cloud.circles[0].x}
+                    y={cloud.height - cloud.end}
+                    width={cloud.circles[cloud.circles.length - 1].x - cloud.circles[0].x}
+                    height={cloud.end}
+                  />
+                  <circle cx={cloud.circles[0].x} cy={cloud.height - cloud.end} r={cloud.end} />
+                  <circle cx={cloud.circles[cloud.circles.length - 1].x} cy={cloud.height - cloud.end} r={cloud.end} />
+                </>
+              )}
             </g>
           ))}
         </svg>
@@ -161,7 +221,7 @@ export default function CloudCard({
         ref={content}
         className={`${align === "left" ? "text-left" : "text-center"} ${cloud ? "absolute" : "relative mx-auto rounded-[32px] bg-white p-8"}`}
         style={{
-          width: width !== null ? width * TEXT_WIDTH : undefined,
+          width: width !== null ? (cloud ? cloud.textW : width * TEXT_WIDTH) : undefined,
           ...(cloud && width !== null && textH !== null
             ? { left: (width - cloud.textW) / 2, top: cloud.height - BOTTOM_PAD - textH }
             : {}),
