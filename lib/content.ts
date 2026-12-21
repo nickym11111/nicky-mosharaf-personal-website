@@ -44,7 +44,7 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     role: "Software Engineer Co-op",
-    company: "studio 3e8",
+    company: "Studio 3e8",
     kind: "work",
     location: "Somerville, MA",
     period: "August – December 2026",
