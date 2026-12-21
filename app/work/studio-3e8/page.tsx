@@ -4,11 +4,12 @@ import ScreenDeck from "@/components/studio3e8/ScreenDeck";
 import Link from "next/link";
 import PledgeChart from "@/components/studio3e8/PledgeChart";
 import YouTubeFacade from "@/components/studio3e8/YouTubeFacade";
+import TrackMap, { Crumb, type Track } from "@/components/studio3e8/TrackMap";
 
 export const metadata: Metadata = {
-  title: "studio 3e8",
+  title: "Studio 3e8",
   description:
-    "Software Engineer Co-op at studio 3e8, Fall 2026: a computer vision check that catches failed metal prints, a rebuilt printer touchscreen, and the Mesa 1 launch.",
+    "Software Engineer Co-op at Studio 3e8, Fall 2026: a computer vision check that catches failed metal prints, a rebuilt printer touchscreen, and the Mesa 1 launch.",
 };
 
 /** Touchscreen before/after pairs (screenshots with internal names, addresses and serials covered). */
@@ -37,12 +38,33 @@ const LAUNCH_FILM_ID = "ggmTSVNf9PA";
 // The Kickstarter teaser (365K+ views). The films card plays it and links to the launch film.
 const TEASER_ID: string | null = "SRKj_QPDHXw";
 
-const STATS = [
-  { value: "$265K+", label: "pledged on Kickstarter, 86% of goal in 2 weeks" },
-  { value: "20K+", label: "visitors to the site I rebuilt solo" },
-  { value: "365K+", label: "views on the teaser I co-wrote" },
-  { value: "50+", label: "automated print alerts across 5 printers" },
-];
+/** The page's two halves and what's in each: drawn as the map under the intro, and used for each section's label. */
+const MACHINE: Track = {
+  n: "01",
+  id: "machine",
+  title: "On the machine",
+  tools: "Python · OpenCV · Rust · React/TypeScript",
+  line: "#3e5c76",
+  ink: "#3e5c76",
+  items: [
+    { id: "print-check", title: "A print that checks itself", stat: "50+ alerts across 5 printers" },
+    { id: "touchscreen", title: "From debug screen to product", stat: "5 touchscreen pages rebuilt" },
+  ],
+};
+
+const LAUNCH: Track = {
+  n: "02",
+  id: "launch",
+  title: "The launch",
+  tools: "Kickstarter · Stripe · Vercel · Mailchimp",
+  line: "#b8733f",
+  ink: "#8a4f22", // darker than the line colour so small text stays readable on the tan background
+  items: [
+    { id: "kickstarter", title: "$100K on day one", stat: "$265K+ pledged, 86% of goal in 2 weeks" },
+    { id: "reservation", title: "A $50 spot in line", stat: "44 reservations, $40K+ in pledges" },
+    { id: "website-emails-films", title: "The website, emails and films", stat: "20K+ visitors · 365K+ teaser views" },
+  ],
+};
 
 const RESERVATION = [
   { value: "44", label: "reservations" },
@@ -55,12 +77,14 @@ const card = "rounded-lg border border-[#e7dcc6] bg-[#fffdf6]";
 const bullets = "flex flex-col gap-2 text-[15px] leading-normal text-[#3a2e26]";
 const bullet = "pl-4 -indent-3";
 
-function TrackHeading({ n, title, tools }: { n: string; title: string; tools: string }) {
+function TrackHeading({ track }: { track: Track }) {
   return (
-    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-2 border-[#2a2320] pb-2.5">
-      <span className="font-mono text-[13px] font-semibold tracking-[2px]">{n}</span>
-      <h2 className="font-display text-[32px] leading-tight sm:text-[38px]">{title}</h2>
-      <span className="text-[13px] text-[#5a4e44] sm:ml-auto">{tools}</span>
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-[3px] pb-2.5" style={{ borderColor: track.line }}>
+      <span className="font-mono text-2xl font-semibold tracking-[2px]" style={{ color: track.ink }}>
+        {track.n}
+      </span>
+      <h2 className="font-display text-[32px] leading-tight sm:text-[38px]">{track.title}</h2>
+      <span className="text-[13px] text-[#5a4e44] sm:ml-auto">{track.tools}</span>
     </div>
   );
 }
@@ -80,7 +104,7 @@ export default function Studio3e8() {
           <div className="grid items-end gap-8 lg:grid-cols-[1fr_480px]">
             <div className="flex flex-col gap-3">
               <p className="font-mono text-[13px] font-semibold tracking-[2px] text-[#3e5c76]">FALL 2026 · SOFTWARE ENGINEER CO-OP</p>
-              <h1 className="font-display text-5xl leading-[1.02] sm:text-[64px]">studio 3e8</h1>
+              <h1 className="font-display text-5xl leading-[1.02] sm:text-[64px]">Studio 3e8</h1>
               <p className="text-lg leading-relaxed text-[#3a2e26] sm:text-[19px]">
                 A small team in Somerville building the Mesa 1, a metal 3D printer for your desk. I worked on both halves of
                 it: the software running on the machine, and the launch that sold it.
@@ -100,22 +124,16 @@ export default function Studio3e8() {
           </div>
         </header>
 
-        {/* stat strip */}
-        <section aria-label="Results" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {STATS.map((s) => (
-            <div key={s.value} className={`${card} flex flex-col gap-1 px-5 py-4`}>
-              <span className="font-display text-[32px] leading-tight sm:text-4xl">{s.value}</span>
-              <span className="text-[13.5px] text-[#5a4e44]">{s.label}</span>
-            </div>
-          ))}
-        </section>
+        {/* the map of the page: one project, two tracks */}
+        <TrackMap root="The Mesa 1" tracks={[MACHINE, LAUNCH]} />
 
         {/* 01: on the machine */}
-        <section className="flex flex-col gap-10">
-          <TrackHeading n="01" title="On the machine" tools="Python · OpenCV · Rust · React/TypeScript" />
+        <section id={MACHINE.id} className="flex scroll-mt-8 flex-col gap-10">
+          <TrackHeading track={MACHINE} />
 
-          <article className="grid items-start gap-8 lg:grid-cols-[1fr_520px] lg:gap-12">
+          <article id="print-check" className="grid scroll-mt-8 items-start gap-8 lg:grid-cols-[1fr_520px] lg:gap-12">
             <div className="flex flex-col gap-3.5">
+              <Crumb track={MACHINE}>Computer vision</Crumb>
               <h3 className="font-display text-[28px] leading-tight">A print that checks itself</h3>
               <p className="text-base leading-relaxed text-[#3a2e26]">
                 My idea: print two small test squares beside every part, and swap their materials each layer. If the camera
@@ -141,9 +159,10 @@ export default function Studio3e8() {
             </figure>
           </article>
 
-          <article className="grid items-start gap-8 lg:grid-cols-[600px_1fr] lg:gap-12">
+          <article id="touchscreen" className="grid scroll-mt-8 items-start gap-8 lg:grid-cols-[600px_1fr] lg:gap-12">
             <ScreenDeck pairs={SCREENS} start={1} />
             <div className="flex flex-col gap-3.5 lg:order-none">
+              <Crumb track={MACHINE}>Touchscreen</Crumb>
               <h3 className="font-display text-[28px] leading-tight">From debug screen to product</h3>
               <p className="text-base leading-relaxed text-[#3a2e26]">
                 I rebuilt 5 pages of the printer&apos;s touchscreen, from Rust to React: status tables became live camera feeds, a
@@ -159,11 +178,12 @@ export default function Studio3e8() {
         </section>
 
         {/* 02: the launch */}
-        <section className="flex flex-col gap-10">
-          <TrackHeading n="02" title="The launch" tools="Kickstarter · Stripe · Vercel · Mailchimp" />
+        <section id={LAUNCH.id} className="flex scroll-mt-8 flex-col gap-10">
+          <TrackHeading track={LAUNCH} />
 
-          <article className="grid items-start gap-8 lg:grid-cols-[1fr_560px] lg:gap-12">
+          <article id="kickstarter" className="grid scroll-mt-8 items-start gap-8 lg:grid-cols-[1fr_560px] lg:gap-12">
             <div className="flex flex-col gap-3.5">
+              <Crumb track={LAUNCH}>Kickstarter</Crumb>
               <h3 className="font-display text-[28px] leading-tight">$100K on day one</h3>
               <p className="text-base leading-relaxed text-[#3a2e26]">
                 I built and launched the Kickstarter: the campaign page, the story graphics, and the reward setup. It was
@@ -180,9 +200,9 @@ export default function Studio3e8() {
             <PledgeChart />
           </article>
 
-          <article className={`${card} grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:gap-10`}>
+          <article id="reservation" className={`${card} grid scroll-mt-8 items-center gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:gap-10`}>
             <div className="flex flex-col gap-2.5">
-              <p className="font-mono text-xs font-semibold tracking-[2px] text-[#3e5c76]">MY IDEA</p>
+              <Crumb track={LAUNCH}>My idea</Crumb>
               <h3 className="font-display text-[28px] leading-tight">A $50 spot in line</h3>
               <p className="text-base leading-relaxed text-[#3a2e26]">
                 Before launch, people who found us had nothing to do but wait. I proposed a refundable $50 reservation and
@@ -199,83 +219,101 @@ export default function Studio3e8() {
             </dl>
           </article>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            <article className={`${card} flex flex-col overflow-hidden`}>
-              <div className="relative aspect-[16/10] w-full bg-white">
-                <Image
-                  src="/images/studio3e8/website-estimator.jpg"
-                  alt="The What you can make section of studio3e8.com: 12 signet rings, a benchy and 4 rooks in copper, each with its cost and print time"
-                  fill
-                  sizes="(min-width: 768px) 360px, 88vw"
-                  className="object-contain"
-                />
-              </div>
-              <div className="flex flex-1 flex-col gap-2 px-5 pb-5 pt-4">
-                <h3 className="font-display text-[22px]">The website</h3>
-                <p className="text-[14.5px] leading-relaxed text-[#3a2e26]">
-                  Sole developer. Moved the site off Wix, and built the reservation page, the FAQ and a &quot;what you can
-                  make&quot; cost estimator.
-                </p>
-                <p className="font-display text-2xl">
-                  20K+ <span className="font-sans text-[13px] text-[#5a4e44]">visitors</span>
-                </p>
-                <a
-                  href="https://studio3e8.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto self-start text-[13px] font-semibold underline underline-offset-4"
-                >
-                  Visit studio3e8.com ↗<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </div>
-            </article>
-
-            <article className={`${card} flex flex-col overflow-hidden`}>
-              <div className="relative aspect-[16/10] w-full bg-[#ead3ac]">
-                <Image
-                  src="/images/studio3e8/launch-email.jpg"
-                  alt="The top of a launch email: You reserved a Mesa 1. Get ready to claim your early-bird kit."
-                  fill
-                  sizes="(min-width: 768px) 360px, 88vw"
-                  className="object-cover object-top"
-                />
-              </div>
-              <div className="flex flex-1 flex-col gap-2 px-5 pb-5 pt-4">
-                <h3 className="font-display text-[22px]">The emails</h3>
-                <p className="text-[14.5px] leading-relaxed text-[#3a2e26]">
-                  Designed and hand-coded about 15 launch emails, from the first reservation note to the final countdown.
-                </p>
-                <p className="font-display text-2xl">
-                  34.7% <span className="font-sans text-[13px] text-[#5a4e44]">open rate</span>
-                </p>
-              </div>
-            </article>
-
-            <article className={`${card} flex flex-col overflow-hidden`}>
-              <YouTubeFacade
-                id={TEASER_ID ?? LAUNCH_FILM_ID}
-                title={TEASER_ID ? "Mesa 1 Kickstarter teaser" : "The Mesa 1 is live on Kickstarter: launch film"}
-              />
-              <div className="flex flex-1 flex-col gap-2 px-5 pb-5 pt-4">
-                <h3 className="font-display text-[22px]">The films</h3>
-                <p className="text-[14.5px] leading-relaxed text-[#3a2e26]">Co-wrote the scripts for the teaser and the launch film.</p>
-                <p className="font-display text-2xl">
-                  365K+ <span className="font-sans text-[13px] text-[#5a4e44]">teaser views · 30K+ launch film</span>
-                </p>
-                {TEASER_ID && (
+          <div id="website-emails-films" className="flex scroll-mt-8 flex-col gap-3.5">
+            <Crumb track={LAUNCH}>Website · emails · films</Crumb>
+            <div className="grid gap-5 md:grid-cols-3">
+              <article className={`${card} flex flex-col overflow-hidden`}>
+                <div className="relative aspect-[16/10] w-full bg-white">
+                  <Image
+                    src="/images/studio3e8/website-estimator.jpg"
+                    alt="The What you can make section of studio3e8.com: 12 signet rings, a benchy and 4 rooks in copper, each with its cost and print time"
+                    fill
+                    sizes="(min-width: 768px) 360px, 88vw"
+                    className="object-contain"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col gap-2 px-5 pb-5 pt-4">
+                  <h3 className="font-display text-[22px]">The website</h3>
+                  <p className="text-[14.5px] leading-relaxed text-[#3a2e26]">
+                    Sole developer. Moved the site off Wix, and built the reservation page, the FAQ and a &quot;what you can
+                    make&quot; cost estimator.
+                  </p>
+                  <p className="font-display text-2xl">
+                    20K+ <span className="font-sans text-[13px] text-[#5a4e44]">visitors</span>
+                  </p>
                   <a
-                    href={`https://www.youtube.com/watch?v=${LAUNCH_FILM_ID}`}
+                    href="https://studio3e8.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-auto self-start text-[13px] font-semibold underline underline-offset-4"
                   >
-                    Watch the launch film ↗<span className="sr-only"> (opens in a new tab)</span>
+                    Visit studio3e8.com ↗<span className="sr-only"> (opens in a new tab)</span>
                   </a>
-                )}
-              </div>
-            </article>
+                </div>
+              </article>
+
+              <article className={`${card} flex flex-col overflow-hidden`}>
+                <div className="relative aspect-[16/10] w-full bg-[#ead3ac]">
+                  <Image
+                    src="/images/studio3e8/launch-email.jpg"
+                    alt="The top of a launch email: You reserved a Mesa 1. Get ready to claim your early-bird kit."
+                    fill
+                    sizes="(min-width: 768px) 360px, 88vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col gap-2 px-5 pb-5 pt-4">
+                  <h3 className="font-display text-[22px]">The emails</h3>
+                  <p className="text-[14.5px] leading-relaxed text-[#3a2e26]">
+                    Designed and hand-coded about 15 launch emails, from the first reservation note to the final countdown.
+                  </p>
+                  <p className="font-display text-2xl">
+                    34.7% <span className="font-sans text-[13px] text-[#5a4e44]">open rate</span>
+                  </p>
+                </div>
+              </article>
+
+              <article className={`${card} flex flex-col overflow-hidden`}>
+                <YouTubeFacade
+                  id={TEASER_ID ?? LAUNCH_FILM_ID}
+                  title={TEASER_ID ? "Mesa 1 Kickstarter teaser" : "The Mesa 1 is live on Kickstarter: launch film"}
+                />
+                <div className="flex flex-1 flex-col gap-2 px-5 pb-5 pt-4">
+                  <h3 className="font-display text-[22px]">The films</h3>
+                  <p className="text-[14.5px] leading-relaxed text-[#3a2e26]">Co-wrote the scripts for the teaser and the launch film.</p>
+                  <p className="font-display text-2xl">
+                    365K+ <span className="font-sans text-[13px] text-[#5a4e44]">teaser views · 30K+ launch film</span>
+                  </p>
+                  {TEASER_ID && (
+                    <a
+                      href={`https://www.youtube.com/watch?v=${LAUNCH_FILM_ID}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-auto self-start text-[13px] font-semibold underline underline-offset-4"
+                    >
+                      Watch the launch film ↗<span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+          </div>
           </div>
         </section>
+
+        {/* closing: where to go next */}
+        <footer className="flex flex-col items-start gap-5 border-t-2 border-[#2a2320] pt-8">
+          <p className="max-w-2xl font-display text-[28px] leading-tight sm:text-[32px]">
+            One printer, two halves: software that keeps a print honest, and a launch that put it on desks.
+          </p>
+          <div className="flex flex-wrap gap-3 text-[14px] font-semibold">
+            <Link href="/#work" className="rounded-full bg-[#2a2320] px-5 py-2.5 text-[#fff8ec] hover:bg-black">
+              ← Back to the day
+            </Link>
+            <Link href="/#hi" className="rounded-full border-2 border-[#2a2320] px-5 py-2 hover:bg-[#fff8ec]">
+              Say hi
+            </Link>
+          </div>
+        </footer>
       </main>
     </div>
   );
