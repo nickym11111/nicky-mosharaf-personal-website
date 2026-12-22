@@ -113,11 +113,13 @@ export default function Studio3e8() {
         >
           <p>
             Failed metal prints were caught by someone checking each run by hand, often too late to save it. My idea was to print two small
-            test squares beside every part and swap their materials each layer. If the camera sees the swap, both materials are arriving.
+            test squares beside every part and swap their materials each layer, so the camera has something to compare against.
           </p>
           <p>
-            When metal lands where scaffold should be, a bot posts the photo to the team chat. In its first 8 weeks it raised more than 50
-            alerts across 5 printers.
+            Lighting varies too much across the bed to compare the squares with each other, so the check compares each square with its own
+            previous layer. Shadows cancel out, and the gap between materials doubles. The pass threshold is learned from each print&apos;s
+            first six layers. A second test catches metal in the wrong square from a single photo, by measuring the largest connected patch.
+            When a material stops arriving, the printer stops itself and posts the photo to the team chat.
           </p>
         </Story>
 
