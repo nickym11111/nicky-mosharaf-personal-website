@@ -186,7 +186,7 @@ export default function Studio3e8() {
             an audience. I worked on three parts of it.
           </p>
           <p>
-            I co-wrote the scripts for the teaser and the launch film. I built the website on my own, moving it off Wix and adding the
+            I assisted with the scripts for the teaser and the launch film. I moved the website off Wix and built the
             reservation page, the FAQ and a &ldquo;what you can make&rdquo; cost estimator. And I designed and hand-coded about 15 emails,
             from the first reservation note to the final countdown.
           </p>
