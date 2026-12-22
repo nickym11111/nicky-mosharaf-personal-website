@@ -42,10 +42,10 @@ export default function PledgeChart() {
         <circle cx={x(first.day)} cy={y(first.pledged)} r="5" fill="#b8733f" />
         <circle cx={x(peak.day)} cy={y(peak.pledged)} r="5" fill="#b8733f" />
         <text x={x(first.day) + 10} y={y(first.pledged) + 16} fontSize="13" fill="#2a2320">
-          $100K · day 1
+          Day 1: $100K
         </text>
         <text x={x(peak.day) - 8} y={y(peak.pledged) + 22} textAnchor="end" fontSize="13" fill="#2a2320">
-          $265K · day 13
+          Day 13: $265K
         </text>
         <text x="0" y="247" fontFamily="var(--font-plex-mono), monospace" fontSize="11" fill="#5a4e44">
           DEC 1

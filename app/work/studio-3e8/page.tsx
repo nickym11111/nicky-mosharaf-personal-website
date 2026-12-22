@@ -162,7 +162,7 @@ export default function Studio3e8() {
                     <a href="https://studio3e8.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                       studio3e8.com ↗
                     </a>
-                    , 20K+ visitors.
+                    , 20K+ visitors and 35K+ page views.
                   </figcaption>
                 </figure>
                 <figure className="m-0 flex flex-col gap-2">
