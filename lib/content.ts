@@ -50,12 +50,12 @@ export const experiences: Experience[] = [
     highlights: [
       "Proposed and built a computer vision quality check that lays a test material pattern, measures coverage against expected thresholds, and alerts the team through a Slack bot when a run drifts out of spec, replacing manual operator inspection across 100+ R&D print runs",
       "Redesigned and rebuilt 5 pages of the printer's touchscreen UI across the stack in Rust, Python and JavaScript, shipping new features and fixing bugs to improve reliability",
-      "Owned the product's public launch: rebuilt the company website (10K+ visitors), built and launched the Kickstarter campaign ($213K+ pledged in its first week), and secured $10K in non-dilutive funding through the Google × Kickstarter Next Wave fund",
+      "Owned the product's public launch: rebuilt the company website (20K+ visitors), built and launched the Kickstarter campaign ($213K+ pledged in its first week), and secured $10K in non-dilutive funding through the Google × Kickstarter Next Wave fund",
     ],
     summary: [
       "Built a computer vision check that flags bad print runs over Slack, replacing manual inspection across 100+ runs",
       "Rebuilt 5 pages of the printer's touchscreen UI in Rust, Python and JavaScript",
-      "Drove the product launch: a new website (10K+ visitors), a Kickstarter ($213K+ in week one), and $10K from Google × Kickstarter",
+      "Drove the product launch: a new website (20K+ visitors), a Kickstarter ($213K+ in week one), and $10K from Google × Kickstarter",
     ],
     tags: ["Computer Vision", "Rust", "Python", "JavaScript", "Hardware"],
     photoFocus: "center 30%",
