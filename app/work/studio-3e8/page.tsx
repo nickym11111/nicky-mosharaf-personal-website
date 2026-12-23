@@ -202,7 +202,7 @@ export default function Studio3e8() {
         >
           <p>
             A Kickstarter goes best when people already want the product on day one, so we spent the months before launch building an
-            audience. I made the website, the datasheet and the emails, and assisted with the videos.
+            audience. I made the website, the datasheet and the emails, and drafted the video scripts.
           </p>
           <p>
             I planned, designed and built the new studio3e8.com section by section, from the early-bird kit and material packs to a 3D
@@ -216,7 +216,7 @@ export default function Studio3e8() {
             >
               2-page technical datasheet ↗
             </a>{" "}
-            and the launch emails, and assisted with the scripts for the teaser and the launch film.
+            and the launch emails, and drafted the scripts for the teaser and the launch film.
           </p>
         </Story>
 
