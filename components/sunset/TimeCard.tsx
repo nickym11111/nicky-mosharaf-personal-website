@@ -8,7 +8,8 @@ import type { Experience } from "@/lib/content";
  * bottom edge. `tilt` (degrees) gives each card in the rack a slightly different angle.
  *
  * A job with its own page is one big link: the card grows a little on hover or keyboard focus,
- * and a quiet "See what I built →" line says where it goes on touch screens, which have no hover.
+ * and on touch screens, which have no hover, a quiet "Read more →" line says it opens something.
+ * Devices with a mouse don't show that line: the hover growth already says it.
  */
 export default function TimeCard({ job, tilt }: { job: Experience; tilt: number }) {
   const photo = job.imagePaths.find((p): p is string => !!p);
@@ -53,11 +54,8 @@ export default function TimeCard({ job, tilt }: { job: Experience; tilt: number 
         </ul>
         <p className="border-t border-dashed border-[#e7dcc6] pt-2 text-[11px] text-[#5a4e44]">{job.tags.join(" · ")}</p>
         {job.caseStudy && (
-          <span className="self-center text-[12.5px] font-semibold text-[#3e5c76] underline underline-offset-4 group-hover:decoration-2">
-            See what I built{" "}
-            <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none">
-              →
-            </span>
+          <span className="self-center text-[12.5px] font-semibold text-[#3e5c76] underline underline-offset-4 [@media(hover:hover)]:hidden">
+            Read more <span aria-hidden="true">→</span>
           </span>
         )}
       </div>

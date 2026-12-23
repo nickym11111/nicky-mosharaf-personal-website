@@ -110,7 +110,6 @@ export default function Home() {
                 I&apos;m <em>Nicky Mosharaf.</em>
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-[#4a4038] sm:text-xl">Spend a day with me.</p>
-              <p className="text-sm text-[#5a4e44]">Scroll ↓</p>
             </div>
             <Image
               src="/images/headshot.jpg"
