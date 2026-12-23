@@ -14,12 +14,8 @@ export const metadata: Metadata = {
 const JOB = {
   company: "Studio 3e8",
   intro:
-    "A small team in Somerville building the Mesa 1, a metal 3D printer for your desk. I worked on both halves of it: the software running on the machine, and the launch that sold it.",
-  spec: [
-    { label: "Role", value: "Software Engineer Co\u2011op" },
-    { label: "When", value: "Fall 2026, August to December" },
-    { label: "Where", value: "Somerville, MA" },
-  ],
+    "Studio 3e8 is a small team building the Mesa 1, a metal 3D printer for your desk. Over a fall co-op I worked on both halves of it: the software that runs the machine, and the launch that brought it to its first backers.",
+  meta: ["Software Engineer Co\u2011op", "Fall 2026", "Somerville, MA"],
   tools: ["Python", "OpenCV", "Rust", "React", "TypeScript", "three.js", "Cloudflare Workers", "Vercel", "Mailchimp"],
 };
 
@@ -68,20 +64,9 @@ export default function Studio3e8() {
           </Link>
           <div className="flex flex-col gap-4">
             <h1 className="font-display text-5xl leading-[1.02] sm:text-[64px]">{JOB.company}</h1>
+            <p className="font-mono text-[12px] font-semibold tracking-[1.5px] text-[#5a4e44]">{JOB.meta.join(" \u00b7 ").toUpperCase()}</p>
             <p className="text-lg leading-relaxed text-[#3a2e26]">{JOB.intro}</p>
           </div>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-[#d9c7a6] py-5 sm:grid-cols-3">
-            {JOB.spec.map((s) => (
-              <div key={s.label} className="flex flex-col gap-1">
-                <dt className="font-mono text-[11px] font-semibold tracking-[2px] text-[#5a4e44]">{s.label.toUpperCase()}</dt>
-                <dd className="text-[15px]">{s.value}</dd>
-              </div>
-            ))}
-            <div className="col-span-2 flex flex-col gap-1 sm:col-span-3">
-              <dt className="font-mono text-[11px] font-semibold tracking-[2px] text-[#5a4e44]">BUILT WITH</dt>
-              <dd className="text-[15px]">{JOB.tools.join(", ")}</dd>
-            </div>
-          </dl>
           <Image
             src="/images/studio3e8/kickstarter-cover.jpg"
             alt="The Mesa 1 printer on a workbench with its crucibles, printed metal parts and powder cartridges, with the Kickstarter Project We Love and Next Wave Fund badges"
@@ -241,6 +226,12 @@ export default function Studio3e8() {
             application won $10K from the Google &times; Kickstarter Next Wave Fund.
           </p>
         </Story>
+
+        <p className="text-[15px] text-[#3a2e26]">
+          <span className="font-mono text-[11px] font-semibold tracking-[2px] text-[#5a4e44]">BUILT WITH</span>
+          <br />
+          {JOB.tools.join(", ")}
+        </p>
 
         <footer className="flex flex-wrap items-center gap-3 border-t border-[#d9c7a6] pt-8 text-[14px] font-semibold">
           <Link href="/#work" className="rounded-full bg-[#2a2320] px-5 py-2.5 text-[#fff8ec] hover:bg-black">
