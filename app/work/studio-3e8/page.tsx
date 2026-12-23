@@ -138,8 +138,8 @@ export default function Studio3e8() {
             and delete need a press and hold, so one stray tap can&apos;t end a print.
           </p>
           <p>
-            I also fixed the backend so a print can&apos;t start on an unhomed machine, where it used to run to &ldquo;complete&rdquo; without
-            depositing anything, and so failures record the real reason instead of &ldquo;Manually cancelled&rdquo;.
+            I also added safeguards in the backend: the printer checks that every axis is homed before a print starts, and a failed print
+            now records its exact cause in the print history.
           </p>
         </Story>
 
