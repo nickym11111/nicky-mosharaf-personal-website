@@ -138,7 +138,7 @@ export default function Studio3e8() {
             and delete need a press and hold, so one stray tap can&apos;t end a print.
           </p>
           <p>
-            I also added safeguards in the backend: the printer checks that every axis is homed before a print starts, and a failed print
+            I also added safeguards in the backend: the printer checks that every axis a print uses is homed before it starts, and a failed print
             now records its exact cause in the print history.
           </p>
         </Story>
