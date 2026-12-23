@@ -232,7 +232,7 @@ export default function Studio3e8() {
             {JOB.tools.join(", ")}
           </p>
           <Link href="/#hi" className="self-start rounded-full bg-[#2a2320] px-5 py-2.5 text-[14px] font-semibold text-[#fff8ec] hover:bg-black">
-            Say hi →
+            Ask me about this →
           </Link>
         </footer>
       </main>
