@@ -123,8 +123,7 @@ export default function Studio3e8() {
           </p>
           <p>
             The layers below and above the part have no squares, so I added a second check for them. Each scaffold layer is printed at 90°
-            to the one below, and an FFT of the photo finds which way its lines run. If they didn&apos;t turn, nothing was deposited. It
-            flagged 0 of 84 healthy layers.
+            to the one below, and an FFT of the photo finds which way its lines run. If they didn&apos;t turn, nothing was deposited.
           </p>
         </Story>
 
