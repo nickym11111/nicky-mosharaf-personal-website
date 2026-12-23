@@ -121,6 +121,11 @@ export default function Studio3e8() {
             first 6 layers. A second test spots metal in the wrong square from a single photo, and if the scaffold square jumps from under
             20% to over 70% metal in one layer, the printer stops itself and posts the photo to the team chat.
           </p>
+          <p>
+            The layers below and above the part have no squares, so I added a second check for them. Each scaffold layer is printed at 90°
+            to the one below, and an FFT of the photo finds which way its lines run. If they didn&apos;t turn, nothing was deposited. It
+            flagged 0 of 84 healthy layers.
+          </p>
         </Story>
 
         <Story id="touchscreen" title="From debug screen to product" stat="5 pages rebuilt" media={<ScreenDeck pairs={SCREENS} />}>
