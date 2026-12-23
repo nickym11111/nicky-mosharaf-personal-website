@@ -146,40 +146,39 @@ export default function Studio3e8() {
         <Story
           id="audience"
           title="Building the audience"
-          stat="365K+ teaser views"
+          stat="20K+ site visitors"
           media={
             <div className="flex flex-col gap-4">
               <figure className="m-0 flex flex-col gap-2">
-                <div className="overflow-hidden rounded-lg">
-                  <YouTubeFacade id="SRKj_QPDHXw" title="Mesa 1 Kickstarter teaser" />
-                </div>
+                <Image
+                  src="/images/studio3e8/website-estimator.jpg"
+                  alt="The What you can make cost estimator on studio3e8.com"
+                  width={1360}
+                  height={700}
+                  sizes="(min-width: 768px) 720px, 90vw"
+                  className="h-auto w-full rounded-lg border border-[#e7dcc6] bg-white"
+                />
                 <figcaption className="text-sm text-[#5a4e44]">
-                  The teaser.{" "}
-                  <a href="https://www.youtube.com/watch?v=ggmTSVNf9PA" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                    Watch the launch film ↗
+                  <a href="https://studio3e8.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                    studio3e8.com ↗
                   </a>
+                  , 20K+ visitors and 35K+ page views.
                 </figcaption>
               </figure>
               <div className="grid gap-4 sm:grid-cols-[1.7fr_1fr]">
                 <figure className="m-0 flex flex-col gap-2">
-                  <div className="relative aspect-[1360/700] w-full overflow-hidden rounded-lg border border-[#e7dcc6] bg-white sm:aspect-auto sm:flex-1">
-                    <Image
-                      src="/images/studio3e8/website-estimator.jpg"
-                      alt="The What you can make cost estimator on studio3e8.com"
-                      fill
-                      sizes="(min-width: 768px) 450px, 90vw"
-                      className="object-cover object-left-top"
-                    />
+                  <div className="overflow-hidden rounded-lg">
+                    <YouTubeFacade id="SRKj_QPDHXw" title="Mesa 1 Kickstarter teaser" />
                   </div>
                   <figcaption className="text-sm text-[#5a4e44]">
-                    <a href="https://studio3e8.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                      studio3e8.com ↗
+                    The teaser, 365K+ views.{" "}
+                    <a href="https://www.youtube.com/watch?v=ggmTSVNf9PA" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                      Watch the launch film ↗
                     </a>
-                    , 20K+ visitors and 35K+ page views.
                   </figcaption>
                 </figure>
                 <figure className="m-0 flex flex-col gap-2">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#e7dcc6] bg-[#f6f6f4] sm:aspect-[3/4]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#e7dcc6] bg-[#f6f6f4] sm:aspect-auto sm:flex-1">
                     <Image
                       src="/images/studio3e8/launch-email-countdown.jpg"
                       alt="A countdown email: 6 days to lock in the $3,500 early-bird kit, with a photo of the Mesa 1 and a button to reserve one for $50."
@@ -195,13 +194,14 @@ export default function Studio3e8() {
           }
         >
           <p>
-            A Kickstarter goes best when people already want the product on day one, so the team spent the months before launch building
-            an audience. I worked on three parts of it.
+            A Kickstarter goes best when people already want the product on day one, so we spent the months before launch building an
+            audience. I built the website and the emails, and assisted with the videos.
           </p>
           <p>
             I rebuilt studio3e8.com from scratch and moved it off Wix to Vercel. It includes a 3D &ldquo;what you can make&rdquo; estimator
-            that prices real parts from slicer data, an FAQ, and a forms backend on Cloudflare. I also designed and hand-coded about 15
-            launch emails, and assisted with the scripts for the teaser and the launch film.
+            that prices real parts from slicer data, an FAQ, and a forms backend on Cloudflare. Moving the old forms over turned up 78
+            subscribers the team didn&apos;t know they had. I also designed and hand-coded 15 launch emails, and assisted with the scripts for the teaser and the
+            launch film.
           </p>
         </Story>
 
