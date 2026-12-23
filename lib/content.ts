@@ -37,6 +37,8 @@ export type Experience = {
   logoFit?: "cover" | "contain";
   /** Where to centre the cropped photo on the home page (CSS object-position), e.g. on faces. */
   photoFocus?: string;
+  /** Path of this job's case study page, linked from its time card. */
+  caseStudy?: string;
 };
 
 export const experiences: Experience[] = [
@@ -48,17 +50,18 @@ export const experiences: Experience[] = [
     period: "August – December 2026",
     term: "Fall 2026",
     highlights: [
-      "Proposed and built a computer vision quality check that lays a test material pattern, measures coverage against expected thresholds, and alerts the team through a Slack bot when a run drifts out of spec, replacing manual operator inspection across 100+ R&D print runs",
-      "Redesigned and rebuilt 5 pages of the printer's touchscreen UI across the stack in Rust, Python and JavaScript, shipping new features and fixing bugs to improve reliability",
-      "Owned the product's public launch: rebuilt the company website (20K+ visitors), built and launched the Kickstarter campaign ($213K+ pledged in its first week), and secured $10K in non-dilutive funding through the Google × Kickstarter Next Wave fund",
+      "Proposed and built a computer vision quality check that lays a test material pattern, measures coverage against expected thresholds, and alerts the team through a Slack bot when a run drifts out of spec, replacing manual operator inspection across 200+ R&D print runs",
+      "Redesigned and rebuilt 5 pages of the printer's touchscreen UI in React and TypeScript, with backend fixes in Rust, shipping new features and fixing bugs to improve reliability",
+      "Owned the product's public launch: rebuilt the company website (20K+ visitors), built and launched the Kickstarter campaign ($100K pledged on day one), and secured $10K in non-dilutive funding through the Google × Kickstarter Next Wave fund",
     ],
     summary: [
-      "Built a computer vision check that flags bad print runs over Slack, replacing manual inspection across 100+ runs",
-      "Rebuilt 5 pages of the printer's touchscreen UI in Rust, Python and JavaScript",
-      "Drove the product launch: a new website (20K+ visitors), a Kickstarter ($213K+ in week one), and $10K from Google × Kickstarter",
+      "Built a computer vision check that flags bad print runs over Slack, replacing manual inspection across 200+ prints",
+      "Rebuilt 5 pages of the printer's touchscreen UI in React and TypeScript",
+      "Drove the product launch: a new website (20K+ visitors), a Kickstarter ($100K on day one), and $10K from Google × Kickstarter",
     ],
     tags: ["Computer Vision", "Rust", "Python", "JavaScript", "Hardware"],
     photoFocus: "center 30%",
+    caseStudy: "/work/studio-3e8",
     logo: "/images/logos/studio3e8.png",
     imagePaths: ["/images/studio3e8_team.jpg", "/images/studio3e8_icecream.jpg"],
   },

@@ -1,13 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EMAIL, GITHUB, LINKEDIN, sendMessage } from "@/lib/sendMessage";
 
 const field =
   "w-full rounded-xl border border-[#5a4d72] bg-[#3a2f4f] px-4 py-3 text-[#f7eedf] placeholder:text-[#b3a8c6] focus:border-[#f7eedf] focus:outline-none";
 
+/**
+ * The contact form at the bottom of the home page. A link to /?about=<topic>#hi (the case study pages
+ * use one) fills in the subject as "About <topic>", so I know which page someone wrote from.
+ */
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const subject = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const about = new URLSearchParams(window.location.search).get("about")?.trim().slice(0, 80);
+    if (about && subject.current && !subject.current.value) subject.current.value = `About ${about}`;
+  }, []);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -38,7 +48,7 @@ export default function ContactForm() {
         </label>
         <label className="flex flex-col gap-1.5 text-sm">
           Subject
-          <input type="text" name="subject" placeholder="Hello!" className={field} />
+          <input ref={subject} type="text" name="subject" placeholder="Hello!" className={field} />
         </label>
         <label className="flex flex-col gap-1.5 text-sm sm:col-span-2">
           Message
