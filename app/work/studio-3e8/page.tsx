@@ -20,7 +20,7 @@ const JOB = {
     { label: "When", value: "Fall 2026, August to December" },
     { label: "Where", value: "Somerville, MA" },
   ],
-  tools: ["Python", "OpenCV", "Rust", "React", "TypeScript", "Stripe", "Vercel", "Mailchimp"],
+  tools: ["Python", "OpenCV", "Rust", "React", "TypeScript", "three.js", "Cloudflare Workers", "Vercel", "Mailchimp"],
 };
 
 /** Touchscreen before/after pairs (screenshots with internal names, addresses and serials covered). */
@@ -112,13 +112,13 @@ export default function Studio3e8() {
           }
         >
           <p>
-            Failed metal prints were caught by someone checking each run by hand, often too late to save it. My idea was to print two small
+            Failed metal prints were caught by someone checking each run by hand, often too late to save it. My idea was to print 2 small
             test squares beside every part and swap their materials each layer, so the camera has something to compare against.
           </p>
           <p>
             Lighting varies too much across the bed to compare the squares with each other, so the check compares each square with its own
             previous layer. Shadows cancel out, and the gap between materials doubles. The pass threshold is learned from each print&apos;s
-            first six layers. A second test catches metal in the wrong square from a single photo, by measuring the largest connected patch.
+            first 6 layers. A second test catches metal in the wrong square from a single photo, by measuring the largest connected patch.
             When a material stops arriving, the printer stops itself and posts the photo to the team chat.
           </p>
         </Story>
@@ -126,10 +126,13 @@ export default function Studio3e8() {
         <Story id="touchscreen" title="From debug screen to product" stat="5 pages rebuilt" media={<ScreenDeck pairs={SCREENS} />}>
           <p>
             The printer&apos;s touchscreen started life as a debug screen: status tables, a progress ring and a wall of colored buttons. I
-            rebuilt five of its pages, moving them from Rust to React, with live camera feeds, a stage bar and a map of the machine you can
-            tap.
+            redesigned and rebuilt all 5 of its pages in React and TypeScript, with live camera feeds, a stage bar, a joystick for moving the
+            gantry and a map of the machine you can tap.
           </p>
-          <p>Cancel and delete now need a press and hold, so one stray tap can&apos;t end a print.</p>
+          <p>
+            Cancel and delete now need a press and hold, so one stray tap can&apos;t end a print. I also fixed the printer&apos;s backend so
+            a failed print records the real reason instead of &ldquo;Manually cancelled&rdquo;.
+          </p>
         </Story>
 
         <Story
@@ -188,16 +191,17 @@ export default function Studio3e8() {
             an audience. I worked on three parts of it.
           </p>
           <p>
-            I assisted with the scripts for the teaser and the launch film. I moved the website off Wix and built the
-            reservation page, the FAQ and a &ldquo;what you can make&rdquo; cost estimator. And I designed and hand-coded about 15 emails,
-            from the first reservation note to the final countdown.
+            I rebuilt studio3e8.com from scratch and moved it off Wix to Vercel. It includes a 3D &ldquo;what you can make&rdquo; estimator
+            that prices real parts from slicer data, an FAQ, and a forms backend on Cloudflare. I also designed and hand-coded about 15
+            launch emails, and assisted with the scripts for the teaser and the launch film.
           </p>
         </Story>
 
         <Story id="launch" title="$100K on day one" stat="$265K+ in 13 days" media={<PledgeChart />}>
           <p>
-            I built the Kickstarter campaign: the page, the story graphics and the reward setup. Before it went live I added a refundable
-            $50 reservation with Stripe. 44 people from 11 countries reserved, and about 1 in 4 went on to back the campaign.
+            I built the Kickstarter campaign: the page, the story graphics and the reward setup. Before it went live, I proposed a refundable
+            $50 reservation that locked in the early-bird price, and designed the offer and its page; a teammate wired up the Stripe
+            checkout. 44 people from 11 countries reserved, and about 1 in 4 went on to back the campaign.
           </p>
           <p>
             We raised $100K on the first day. Kickstarter featured the campaign as a Project We Love, and it won $10K from the Google
