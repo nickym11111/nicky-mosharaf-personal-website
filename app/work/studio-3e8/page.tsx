@@ -96,7 +96,7 @@ export default function Studio3e8() {
         <Story
           id="print-check"
           title="A print that checks itself"
-          stat="50+ alerts"
+          stat="Tested on 4 real prints"
           media={
             <figure className="m-0 flex flex-col gap-2">
               <Image
@@ -180,7 +180,7 @@ export default function Studio3e8() {
                       className="object-cover object-top"
                     />
                   </div>
-                  <figcaption className="text-sm text-[#5a4e44]">One of 15 launch emails, 34.7% opened.</figcaption>
+                  <figcaption className="text-sm text-[#5a4e44]">One of 15 launch emails. 5.9% click rate, 1,194 new subscribers in 90 days.</figcaption>
                 </figure>
               </div>
             </div>
@@ -201,7 +201,7 @@ export default function Studio3e8() {
           <p>
             I built the Kickstarter campaign: the page, the story graphics and the reward setup. Before it went live, I proposed a refundable
             $50 reservation that locked in the early-bird price, and designed the offer and its page; a teammate wired up the Stripe
-            checkout. 44 people from 11 countries reserved, and about 1 in 4 went on to back the campaign.
+            checkout. 44 people from 11 countries reserved, and about 1 in 4 went on to back the campaign, bringing in $40K+ in pledges.
           </p>
           <p>
             We raised $100K on the first day. Kickstarter featured the campaign as a Project We Love, and it won $10K from the Google
