@@ -130,8 +130,12 @@ export default function Studio3e8() {
             gantry and a map of the machine you can tap.
           </p>
           <p>
-            Cancel and delete now need a press and hold, so one stray tap can&apos;t end a print. I also fixed the printer&apos;s backend so
-            a failed print records the real reason instead of &ldquo;Manually cancelled&rdquo;.
+            The joystick paces each step on the machine&apos;s real acceleration curve, so the gantry stops close to where you let go. Cancel
+            and delete need a press and hold, so one stray tap can&apos;t end a print.
+          </p>
+          <p>
+            I also fixed the backend so a print can&apos;t start on an unhomed machine, where it used to run to &ldquo;complete&rdquo; without
+            depositing anything, and so failures record the real reason instead of &ldquo;Manually cancelled&rdquo;.
           </p>
         </Story>
 
