@@ -202,25 +202,38 @@ export default function Studio3e8() {
         >
           <p>
             A Kickstarter goes best when people already want the product on day one, so we spent the months before launch building an
-            audience. I built the website and the emails, and assisted with the videos.
+            audience. I made the website, the datasheet and the emails, and assisted with the videos.
           </p>
           <p>
-            I rebuilt studio3e8.com from scratch and moved it off Wix to Vercel. It includes a 3D &ldquo;what you can make&rdquo; estimator
-            that prices real parts from slicer data, an FAQ, and a forms backend on Cloudflare. Moving the old forms over turned up 78
-            subscribers the team didn&apos;t know they had. I also designed and hand-coded 15 launch emails, and assisted with the scripts for the teaser and the
-            launch film.
+            I planned, designed and built the new studio3e8.com section by section, from the early-bird kit and material packs to a 3D
+            &ldquo;what you can make&rdquo; estimator that prices real parts from slicer data, and moved it off Wix to Vercel. Moving the old
+            forms over turned up 78 subscribers the team didn&apos;t know they had. I also made the Mesa 1&apos;s{" "}
+            <a
+              href="https://www.studio3e8.com/mesa1-datasheet.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              2-page technical datasheet ↗
+            </a>{" "}
+            and 15 launch emails, and assisted with the scripts for the teaser and the launch film.
           </p>
         </Story>
 
         <Story id="launch" title="$100K on day one" stat="$265K+ in 13 days" media={<PledgeChart />}>
           <p>
-            I built the Kickstarter campaign: the page, the story graphics and the reward setup. Before it went live, I proposed a refundable
-            $50 reservation that locked in the early-bird price, and designed the offer and its page; a teammate wired up the Stripe
-            checkout. 44 people from 11 countries reserved, and about 1 in 4 went on to back the campaign, bringing in $40K+ in pledges.
+            I built the Kickstarter campaign: the page, the story graphics and the reward setup. I made the story page from the
+            website&apos;s own sections, so specs and prices never disagreed between the two.
           </p>
           <p>
-            We raised $100K on the first day. Kickstarter featured the campaign as a Project We Love, and it won $10K from the Google
-            &times; Kickstarter Next Wave Fund.
+            I helped put together the early-bird kit (the printer, a crucible, a material starter pack and a sieve), then proposed a
+            refundable $50 reservation to lock in its price, and designed the offer and its page; a teammate wired up the Stripe checkout.
+            44 people from 11 countries reserved, and about 1 in 4 went on to back the campaign, bringing in $40K+ in pledges, about 1 in
+            every 6 dollars raised.
+          </p>
+          <p>
+            We raised $100K, a third of our goal, on the first day. Kickstarter featured the campaign as a Project We Love, and my
+            application won $10K from the Google &times; Kickstarter Next Wave Fund.
           </p>
         </Story>
 
