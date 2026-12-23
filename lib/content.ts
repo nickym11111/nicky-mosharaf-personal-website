@@ -109,6 +109,7 @@ export const experiences: Experience[] = [
     logo: "/images/logos/gsk.png",
     logoFit: "contain",
     imagePaths: ["/images/gsk_co_ops.jpg"],
+    caseStudy: "/work/gsk",
   },
   {
     company: "Forge at Northeastern",
