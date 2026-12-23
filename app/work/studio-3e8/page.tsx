@@ -116,10 +116,15 @@ export default function Studio3e8() {
             test squares beside every part and swap their materials each layer, so the camera has something to compare against.
           </p>
           <p>
-            Lighting varies too much across the bed to compare the squares with each other, so the check compares each square with its own
-            previous layer. Shadows cancel out, and the gap between materials doubles. The pass threshold is learned from each print&apos;s
-            first 6 layers. A second test catches metal in the wrong square from a single photo, by measuring the largest connected patch.
-            When a material stops arriving, the printer stops itself and posts the photo to the team chat.
+            The camera reduces each square to a single number on a color axis picked for the material: saturation (chroma) for copper, which is as
+            bright as the scaffold but far more colorful. Steel started on brightness, until a new ring light quietly broke it and I moved it
+            to saturation too. Lighting varies too much across the bed to compare the squares with each other, so the check compares each
+            square with its own previous layer. Shadows cancel out, and the gap between materials doubles.
+          </p>
+          <p>
+            A layer passes if its change reaches 80% of the median from the print&apos;s first 6 layers. A second test catches metal in the
+            wrong square from a single photo, by measuring the largest connected patch. If the scaffold square jumps from under 20% metal to
+            over 70% in a single layer, the printer stops itself and posts the photo to the team chat.
           </p>
         </Story>
 
