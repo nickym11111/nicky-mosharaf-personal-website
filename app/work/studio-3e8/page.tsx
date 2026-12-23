@@ -34,7 +34,7 @@ const SCREENS = [
   {
     name: "Machine controls",
     file: "controls",
-    before: "a wall of colored buttons",
+    before: "a list of test controls",
     after: "a map of the machine you can tap: LED ring, both nozzles, gantry, lid and furnace",
   },
   { name: "Home", file: "home", before: "empty material slots and a status table", after: "material levels and both live camera feeds" },
@@ -127,11 +127,11 @@ export default function Studio3e8() {
           </p>
         </Story>
 
-        <Story id="touchscreen" title="From debug screen to product" stat="5 pages rebuilt" media={<ScreenDeck pairs={SCREENS} />}>
+        <Story id="touchscreen" title="From engineering tool to product" stat="5 pages rebuilt" media={<ScreenDeck pairs={SCREENS} />}>
           <p>
-            The printer&apos;s touchscreen started life as a debug screen: status tables, a progress ring and a wall of colored buttons. I
-            redesigned and rebuilt all 5 of its pages in React and TypeScript, with live camera feeds, a stage bar, a joystick for moving the
-            gantry and a map of the machine you can tap.
+            The printer&apos;s touchscreen began as an engineering tool, built for the team to test the machine. As the Mesa 1 moved toward
+            customers, I redesigned and rebuilt all 5 of its pages in React and TypeScript for the people who&apos;d use it, with live camera
+            feeds, a stage bar, a joystick for moving the gantry and a map of the machine you can tap.
           </p>
           <p>
             The joystick paces each step on the machine&apos;s real acceleration curve, so the gantry stops close to where you let go. Cancel
