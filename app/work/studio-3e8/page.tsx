@@ -222,8 +222,8 @@ export default function Studio3e8() {
 
         <Story id="launch" title="$100K on day one" stat="$265K+ in 13 days" media={<PledgeChart />}>
           <p>
-            I built the Kickstarter campaign: the page, the story graphics and the reward setup. I made the story page from the
-            website&apos;s own sections, so specs and prices never disagreed between the two.
+            Driving the Kickstarter campaign, I worked on the page, the story graphics and the reward setup. I made the story page from the
+            website&apos;s own sections, so specs and prices stayed consistent.
           </p>
           <p>
             I helped put together the early-bird kit (the printer, a crucible, a material starter pack and a sieve), then proposed a
