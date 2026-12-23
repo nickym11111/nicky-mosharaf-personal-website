@@ -15,7 +15,6 @@ const JOB = {
   company: "Studio 3e8",
   intro:
     "Studio 3e8 is a small team building the Mesa 1, a metal 3D printer for your desk. Over a fall co-op I worked on both halves of it: the software that runs the machine, and the launch that brought it to its first backers.",
-  meta: ["Software Engineer Co\u2011op", "Fall 2026", "Somerville, MA"],
   tools: ["Python", "OpenCV", "Rust", "React", "TypeScript", "three.js", "Cloudflare Workers", "Vercel", "Mailchimp"],
 };
 
@@ -64,7 +63,6 @@ export default function Studio3e8() {
           </Link>
           <div className="flex flex-col gap-4">
             <h1 className="font-display text-5xl leading-[1.02] sm:text-[64px]">{JOB.company}</h1>
-            <p className="font-mono text-[12px] font-semibold tracking-[1.5px] text-[#5a4e44]">{JOB.meta.join(" \u00b7 ").toUpperCase()}</p>
             <p className="text-lg leading-relaxed text-[#3a2e26]">{JOB.intro}</p>
           </div>
           <Image
