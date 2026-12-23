@@ -6,15 +6,22 @@ import type { Experience } from "@/lib/content";
  * One job drawn as a paper time card standing in the rack: a "TIME CARD | FALL 2026" strip,
  * the company logo, company and role, the short bullets and tools, and a polaroid pinned to the
  * bottom edge. `tilt` (degrees) gives each card in the rack a slightly different angle.
+ *
+ * A job with its own page is one big link: the card grows a little on hover or keyboard focus,
+ * and a quiet "See what I built →" line says where it goes on touch screens, which have no hover.
  */
 export default function TimeCard({ job, tilt }: { job: Experience; tilt: number }) {
   const photo = job.imagePaths.find((p): p is string => !!p);
   const bullets = job.summary ?? job.highlights ?? [];
 
-  return (
+  const card = (
     <article
-      className="sun-shadow relative rounded-[4px] border border-[#e7dcc6] bg-[#fffdf6]"
-      style={{ transform: `rotate(${tilt}deg)` }}
+      className={`sun-shadow relative rounded-[4px] border border-[#e7dcc6] bg-[#fffdf6] ${
+        job.caseStudy
+          ? "transition-[scale] duration-200 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-[#3e5c76] motion-reduce:transition-none"
+          : ""
+      }`}
+      style={{ rotate: `${tilt}deg` }}
     >
       <div className="flex justify-between border-t-2 border-b border-[#2a2320] px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[2px]">
         <span>TIME CARD</span>
@@ -46,12 +53,12 @@ export default function TimeCard({ job, tilt }: { job: Experience; tilt: number 
         </ul>
         <p className="border-t border-dashed border-[#e7dcc6] pt-2 text-[11px] text-[#5a4e44]">{job.tags.join(" · ")}</p>
         {job.caseStudy && (
-          <Link
-            href={job.caseStudy}
-            className="self-center rounded-full bg-[#2a2320] px-3.5 py-1.5 text-xs font-semibold text-[#fffdf6] hover:bg-[#3e5c76]"
-          >
-            See the case study →<span className="sr-only">: {job.company}</span>
-          </Link>
+          <span className="self-center text-[12.5px] font-semibold text-[#3e5c76] underline underline-offset-4 group-hover:decoration-2">
+            See what I built{" "}
+            <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none">
+              →
+            </span>
+          </span>
         )}
       </div>
 
@@ -77,5 +84,15 @@ export default function TimeCard({ job, tilt }: { job: Experience; tilt: number 
         </div>
       )}
     </article>
+  );
+
+  if (!job.caseStudy) return card;
+  return (
+    <Link
+      href={job.caseStudy}
+      className="group relative block rounded-[4px] hover:z-20 focus-visible:z-20 focus-visible:outline-none"
+    >
+      {card}
+    </Link>
   );
 }

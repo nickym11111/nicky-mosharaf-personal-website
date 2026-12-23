@@ -185,12 +185,7 @@ export default function Home() {
 
         {/* 1:15 PM: work */}
         <Hour id="work" sky="#f6deb6" time="1:15 PM">
-          <div className="flex flex-col gap-1">
-            <Heading>Clocked in</Heading>
-            <p className="text-sm text-[#4a4038]">
-              Newest to oldest<span className="hidden lg:inline">, left to right</span>
-            </p>
-          </div>
+          <Heading>Clocked in</Heading>
 
           {/* the time clock rack: a wooden board the cards stand in, with a rail along the bottom */}
           <div className="relative rounded-[10px] bg-[#c99d6e] px-4 pb-40 pt-8 shadow-[inset_0_0_0_6px_#b48658] sm:px-6">
