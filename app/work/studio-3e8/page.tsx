@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const JOB = {
   company: "Studio 3e8",
   intro:
-    "Studio 3e8 is a small team building the Mesa 1, a metal 3D printer for your desk. Over a fall co-op I worked on both halves of it: the software that runs the machine, and the launch that brought it to its first backers.",
+    "I spent the fall on the Mesa 1, a metal 3D printer for your desk, and worked on both halves of it: the software that runs the machine, and the launch that brought in its first backers.",
   tools: ["Python", "OpenCV", "Rust", "React", "TypeScript", "three.js", "Cloudflare Workers", "Vercel", "Mailchimp"],
 };
 
@@ -225,18 +225,14 @@ export default function Studio3e8() {
           </p>
         </Story>
 
-        <p className="text-[15px] text-[#3a2e26]">
-          <span className="font-mono text-[11px] font-semibold tracking-[2px] text-[#5a4e44]">BUILT WITH</span>
-          <br />
-          {JOB.tools.join(", ")}
-        </p>
-
-        <footer className="flex flex-wrap items-center gap-3 border-t border-[#d9c7a6] pt-8 text-[14px] font-semibold">
-          <Link href="/#work" className="rounded-full bg-[#2a2320] px-5 py-2.5 text-[#fff8ec] hover:bg-black">
-            ← Back to the day
-          </Link>
-          <Link href="/#hi" className="px-2 py-2 underline underline-offset-4">
-            Say hi
+        <footer className="flex flex-col gap-8 border-t border-[#d9c7a6] pt-8">
+          <p className="text-[15px] text-[#3a2e26]">
+            <span className="font-mono text-[11px] font-semibold tracking-[2px] text-[#5a4e44]">BUILT WITH</span>
+            <br />
+            {JOB.tools.join(", ")}
+          </p>
+          <Link href="/#hi" className="self-start rounded-full bg-[#2a2320] px-5 py-2.5 text-[14px] font-semibold text-[#fff8ec] hover:bg-black">
+            Say hi →
           </Link>
         </footer>
       </main>
