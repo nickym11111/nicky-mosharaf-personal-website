@@ -96,7 +96,7 @@ export default function Studio3e8() {
         <Story
           id="print-check"
           title="A print that checks itself"
-          stat="Tested on 4 real prints"
+          stat="Tested on 200+ prints"
           media={
             <figure className="m-0 flex flex-col gap-2">
               <Image
