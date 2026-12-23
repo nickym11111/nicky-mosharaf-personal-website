@@ -206,8 +206,8 @@ export default function Studio3e8() {
           </p>
           <p>
             I planned, designed and built the new studio3e8.com section by section, from the early-bird kit and material packs to a 3D
-            &ldquo;what you can make&rdquo; estimator that prices real parts from slicer data, and moved it off Wix to Vercel. Moving the old
-            forms over turned up 78 subscribers the team didn&apos;t know they had. I also made the Mesa 1&apos;s{" "}
+            &ldquo;what you can make&rdquo; estimator that prices real parts from slicer data, and moved it off Wix to Vercel.
+            I also made the Mesa 1&apos;s{" "}
             <a
               href="https://www.studio3e8.com/mesa1-datasheet.pdf"
               target="_blank"
@@ -216,7 +216,7 @@ export default function Studio3e8() {
             >
               2-page technical datasheet ↗
             </a>{" "}
-            and 15 launch emails, and assisted with the scripts for the teaser and the launch film.
+            and the launch emails, and assisted with the scripts for the teaser and the launch film.
           </p>
         </Story>
 
