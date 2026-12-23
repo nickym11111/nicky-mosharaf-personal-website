@@ -150,14 +150,21 @@ export default function Studio3e8() {
           media={
             <div className="flex flex-col gap-4">
               <figure className="m-0 flex flex-col gap-2">
-                <Image
-                  src="/images/studio3e8/website-estimator.jpg"
-                  alt="The What you can make cost estimator on studio3e8.com"
-                  width={1360}
-                  height={700}
-                  sizes="(min-width: 768px) 720px, 90vw"
-                  className="h-auto w-full rounded-lg border border-[#e7dcc6] bg-white"
-                />
+                <a
+                  href="https://studio3e8.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block rounded-lg transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3e5c76]"
+                >
+                  <Image
+                    src="/images/studio3e8/website-estimator.jpg"
+                    alt="The What you can make cost estimator on studio3e8.com. Opens studio3e8.com in a new tab."
+                    width={1360}
+                    height={700}
+                    sizes="(min-width: 768px) 720px, 90vw"
+                    className="h-auto w-full rounded-lg border border-[#e7dcc6] bg-white"
+                  />
+                </a>
                 <figcaption className="text-sm text-[#5a4e44]">
                   <a href="https://studio3e8.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                     studio3e8.com ↗
