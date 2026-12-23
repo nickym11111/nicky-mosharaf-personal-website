@@ -194,7 +194,7 @@ export default function Studio3e8() {
                       className="object-cover object-top"
                     />
                   </div>
-                  <figcaption className="text-sm text-[#5a4e44]">One of 15 launch emails. 5.9% click rate, 1,194 new subscribers in 90 days.</figcaption>
+                  <figcaption className="text-sm text-[#5a4e44]">One of 15 launch emails, 5.9% click rate.</figcaption>
                 </figure>
               </div>
             </div>
@@ -206,7 +206,10 @@ export default function Studio3e8() {
           </p>
           <p>
             I planned, designed and built the new studio3e8.com section by section, from the early-bird kit and material packs to a 3D
-            &ldquo;what you can make&rdquo; estimator that prices real parts from slicer data, and moved it off Wix to Vercel.
+            &ldquo;what you can make&rdquo; estimator that prices real parts from slicer data. I moved it off Wix to Vercel and kept old
+            links and search results working. Since it went live in October it has had 20K+ visitors, with Google as the biggest source.
+          </p>
+          <p>
             I also made the Mesa 1&apos;s{" "}
             <a
               href="https://www.studio3e8.com/mesa1-datasheet.pdf"
@@ -216,7 +219,9 @@ export default function Studio3e8() {
             >
               2-page technical datasheet ↗
             </a>{" "}
-            and the launch emails, and drafted and edited the scripts for the teaser and the launch film.
+            and the launch emails, tagging each email&apos;s Kickstarter link so its pledges showed up in Kickstarter&apos;s reports. Over
+            the 90 days around launch, the list grew by 1,194 subscribers. I drafted and edited the scripts for the teaser and the launch
+            film.
           </p>
         </Story>
 
