@@ -65,23 +65,37 @@ type Cloud = {
   /** How far the body's straight edge sits in from each side when it has puffs (0 when it doesn't). */
   inset: number;
 };
-type Puff = { y: number; r: number }; // centre height above the bottom line and radius; x is r from the edge
+/** A side lobe: centre height above the bottom line, radius, how far it sticks out past the card's edge, and which side. */
+type Puff = { y: number; r: number; out: number; side: "left" | "right" };
+/** A lobe's centre x. */
+const puffX = (p: Puff, width: number) => (p.side === "left" ? p.r - p.out : width - p.r + p.out);
 
-// Side bumps are large and shallow: big circles that bulge only a little past the body's edge, so
-// the sides ripple softly instead of looking like a stack of balls.
-const PUFF_SIZE = 1.15; // radius, as a share of the end bump's
-const PUFF_DEPTH = 0.16; // how deep the dips between bumps are, as a share of the radius
+// Side lobes bulge out past the card's edge into the page margin (the SVG draws outside its box), so a
+// tall cloud on a phone gets an uneven outline instead of a box's straight sides. Lobes are staggered
+// between the left and right sides and vary in size and how far they stick out.
+const PUFF_SIZE = 0.85; // radius, as a share of the end bump's
+const PUFF_OUT = 16; // px the biggest lobes reach past the card's edge; page margins on phones are ~23 px
 
-/** The bumps down each side of a body `lift` px tall, between the bottom corners and the crown. */
+/** The lobes down each side of a body `lift` px tall, between the bottom corners and the crown. */
 function sidePuffs(end: number, lift: number): { puffs: Puff[]; inset: number } {
   const r = end * PUFF_SIZE;
-  const inset = r * PUFF_DEPTH;
-  // the gap between centres that leaves a dip exactly `inset` deep
-  const gap = 2 * Math.sqrt(r * r - (r - inset) ** 2);
-  const n = Math.round(lift / gap);
-  if (n < 1) return { puffs: [], inset: 0 };
-  return { puffs: Array.from({ length: n }, (_, i) => ({ y: end + (lift * (i + 0.5)) / n, r })), inset };
+  if (lift < r) return { puffs: [], inset: 0 };
+  const n = Math.max(1, Math.round(lift / (1.5 * r)));
+  const puffs: Puff[] = [];
+  for (let i = 0; i < n; i++) {
+    const big = i % 2 === 0;
+    // left side: lobes centred in each slot; right side: shifted, so the two sides don't mirror
+    puffs.push({ y: end + (lift * (i + 0.5)) / n, r: r * (big ? 1 : 0.8), out: PUFF_OUT * (big ? 1 : 0.55), side: "left" });
+    puffs.push({
+      y: end + (lift * (i + (n === 1 ? 0.35 : 0.8))) / n,
+      r: r * (big ? 0.85 : 1),
+      out: PUFF_OUT * (big ? 0.6 : 1),
+      side: "right",
+    });
+  }
+  return { puffs, inset: 0 };
 }
+
 
 function makeCloud(width: number, k: number, peaks: number[], lift: number): Omit<Cloud, "textW"> | null {
   const radii = peaks.map((p) => p * k);
@@ -109,7 +123,7 @@ function inside(c: Omit<Cloud, "textW">, width: number, x: number, y: number) {
   if (lift === 0) return false;
   // the body: sides between the end bumps (straight, or bumpy when it has puffs), and rounded bottom corners
   if (y >= end && y <= lift + end && x >= inset && x <= width - inset) return true;
-  if (puffs.some((p) => [p.r, width - p.r].some((px) => (x - px) ** 2 + (y - p.y) ** 2 <= p.r ** 2))) return true;
+  if (puffs.some((p) => (x - puffX(p, width)) ** 2 + (y - p.y) ** 2 <= p.r ** 2)) return true;
   if (y >= 0 && y <= end && x >= a && x <= b) return true;
   return [a, b].some((cx) => (x - cx) ** 2 + (y - end) ** 2 <= end ** 2);
 }
@@ -238,9 +252,9 @@ export default function CloudCard({
                     width={width - 2 * cloud.inset}
                     height={cloud.lift}
                   />
-                  {cloud.puffs.flatMap((p) =>
-                    [p.r, width - p.r].map((px) => <circle key={`${px}-${p.y}`} cx={px} cy={cloud.height - p.y} r={p.r} />),
-                  )}
+                  {cloud.puffs.map((p) => {
+                    return <circle key={`${p.side}-${p.y}`} cx={puffX(p, width)} cy={cloud.height - p.y} r={p.r} />;
+                  })}
                   <rect
                     x={cloud.circles[0].x}
                     y={cloud.height - cloud.end}
