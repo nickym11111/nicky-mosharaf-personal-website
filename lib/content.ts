@@ -86,6 +86,7 @@ export const experiences: Experience[] = [
     photoFocus: "center 12%",
     logo: "/images/logos/capitalone.png",
     imagePaths: ["/images/me_at_capital_one.jpg", "/images/CapitalOneTeam.JPEG"],
+    caseStudy: "/work/capital-one",
   },
   {
     role: "Machine Learning Co-op",
