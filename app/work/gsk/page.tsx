@@ -42,27 +42,28 @@ export default function Gsk() {
         </div>
       </header>
 
-      <Story id="3d" title="Seeing molecules in 3D" stat="0.20 in 2D, 0.50 in 3D" media={
+      <Story id="3d" title="Seeing molecules in 3D" stat="Similarity: 0.20 in 2D, 0.50 in 3D" media={
           <div className="flex flex-col gap-4">
             <MoleculeCompare />
             <ModelFlow />
           </div>
         }>
         <p>
-          Chemists often compare molecules by their 2D structure, but how a drug binds depends on its shape in 3D. The two molecules below
-          share little on paper, with a 2D similarity of 0.20, yet line up well in 3D, scoring 0.50. The catch is that the 3D comparison
-          costs far more to compute.
+          Chemists have historically compared molecules by their 2D structure, but in reality molecules interact in 3D. In drug
+          discovery, pairs of molecules with low 2D similarity but high 3D similarity are frequently missed in similarity searches, which
+          makes them valuable and underused. The two molecules below are an example of this distinction. The issue is that the 3D
+          comparison costs far more to compute.
         </p>
         <p>
-          The team was training a model that turns each molecule into a vector, so that the distance between two vectors predicts how
-          alike they are in 3D. Once every molecule has a vector, comparing them is quick. I worked on three parts of making that model
-          useful.
+          Therefore, our team was building a model that predicts 3D similarity accurately, trained on 3D scores we had already
+          calculated, so chemists could get results much faster than by brute-force computation. I worked on three parts of making that
+          model useful: training it reliably, feeding it better batches, and searching with it.
         </p>
       </Story>
 
-      <Story id="training" title="Training that survives a crash" stat="3-day training runs" media={<TrainingBeforeAfter />}>
+      <Story id="training" label="PART 1 OF 3" title="Training that survives a crash" stat="3-day training runs" media={<TrainingBeforeAfter />}>
         <p>
-          I first wrote the training code in plain PyTorch. A run took about three days on an early, unreliable GPU cluster, and when it
+          When I took over the project, the training code was written in plain PyTorch. A run took about three days on an early, unreliable GPU cluster, and when it
           crashed there was no way to resume, so the work was lost. Each run also wrote static plots to its own files, which made runs
           hard to compare.
         </p>
@@ -72,7 +73,7 @@ export default function Gsk() {
         </p>
       </Story>
 
-      <Story id="batches" title="Smarter batches on a graph" stat="3 min 36 s → 0.007 s" media={<BatchFigure />}>
+      <Story id="batches" label="PART 2 OF 3" title="Smarter batches on a graph" stat="3 min 36 s → 0.007 s" media={<BatchFigure />}>
         <p>
           Training batches were picked at random, so the model rarely saw the pairs that matter most: molecules that look different in 2D
           but alike in 3D. I wrote a GraphBatchSampler that starts from one of those pairs and searches depth-first for more molecules
@@ -86,7 +87,7 @@ export default function Gsk() {
         </p>
       </Story>
 
-      <Story id="search" title="Search across a million molecules" stat="1M molecules" media={<SearchSteps />}>
+      <Story id="search" label="PART 3 OF 3" title="Search across a million molecules" stat="1M molecules" media={<SearchSteps />}>
         <p>
           Chemists wanted to take a list of molecules and find the closest matches in 3D across a whole library. I built a BigQuery
           workflow for it: it loads the latest model checkpoint to turn molecules into vectors, uploads them in a table split by library
