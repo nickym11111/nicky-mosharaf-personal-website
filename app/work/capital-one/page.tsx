@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const JOB = {
   company: "Capital One",
   intro:
-    "I spent the summer on Capital One's Miles Transfer team, making it quicker to move rewards miles to airline and hotel loyalty programs.",
+    "I spent the summer on Capital One's Miles Transfer team. My project was autofill for loyalty membership numbers. Once it was done, I pitched two more ideas of my own and saw them through: format hints for the form, and a transfer history you can actually read.",
   tools: ["Go", "Angular", "TypeScript", "PostgreSQL"],
 };
 
@@ -61,9 +61,9 @@ export default function CapitalOne() {
         }
       >
         <p>
-          Moving miles to an airline or hotel meant typing your loyalty membership number every time, for any of 22 partner programs. I
-          built autofill for it in Go and Angular: the number you used last is saved and filled in, with the date you last used it, so a
-          repeat transfer is one tap on Next.
+          This was the project I was given. Moving miles to an airline or hotel meant typing your loyalty membership number every time,
+          for any of 22 partner programs. I built autofill for it in Go and Angular: the number you used last is saved and filled in, with
+          the date you last used it, so a repeat transfer is one tap on Next.
         </p>
         <p>While building the form I also found and fixed 2 bugs that were already in the web app, outside the work I was given.</p>
       </Story>
@@ -90,9 +90,10 @@ export default function CapitalOne() {
         }
       >
         <p>
-          The old form asked for the number twice and only said &ldquo;Please verify your Membership #&rdquo; once it was already wrong.
-          Every partner formats its numbers differently, so I proposed format hints and built them: a pattern for each of the 22 programs
-          that tells you what to enter before you get it wrong, like &ldquo;Membership # should be 9 or 11 digits&rdquo;.
+          Working on autofill, I kept seeing the same problem in the form around it. It asked for the number twice and only said
+          &ldquo;Please verify your Membership #&rdquo; once it was already wrong, even though every partner formats its numbers
+          differently. That wasn&apos;t part of my project, so I pitched a fix to the team and built it: a pattern for each of the 22
+          programs that tells you what to enter before you get it wrong, like &ldquo;Membership # should be 9 or 11 digits&rdquo;.
         </p>
         <p>With the hint doing the checking, the confirm field could go, and the cardholder name became plain text instead of a locked box.</p>
       </Story>
@@ -120,9 +121,9 @@ export default function CapitalOne() {
         }
       >
         <p>
-          After a transfer, the old pending list showed the same labels and a placeholder code for every entry, so you couldn&apos;t tell
-          your transfers apart. The new history puts each one on its own row with the partner, date, amount, confirmation code and a status:
-          processing, completed or failed.
+          My second idea came from the step after a transfer. The pending list showed the same labels and a placeholder code for every
+          entry, so you couldn&apos;t tell your transfers apart. I proposed replacing it with a proper history and built it with a teammate. Each transfer now
+          gets its own row with the partner, date, amount, confirmation code and a status: processing, completed or failed.
         </p>
       </Story>
 
