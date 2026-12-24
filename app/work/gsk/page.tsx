@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { BackLink, CaseStudyPage, Closing, Story } from "@/components/casestudy/CaseStudy";
-import { BatchFigure, MoleculeCompare, SearchSteps, TrainingBeforeAfter } from "@/components/gsk/Figures";
+import { BatchFigure, ModelFlow, MoleculeCompare, SearchSteps, TrainingBeforeAfter } from "@/components/gsk/Figures";
 
 export const metadata: Metadata = {
   title: "GSK",
@@ -42,7 +42,12 @@ export default function Gsk() {
         </div>
       </header>
 
-      <Story id="3d" title="Seeing molecules in 3D" stat="0.20 in 2D, 0.50 in 3D" media={<MoleculeCompare />}>
+      <Story id="3d" title="Seeing molecules in 3D" stat="0.20 in 2D, 0.50 in 3D" media={
+          <div className="flex flex-col gap-4">
+            <MoleculeCompare />
+            <ModelFlow />
+          </div>
+        }>
         <p>
           Chemists often compare molecules by their 2D structure, but how a drug binds depends on its shape in 3D. The two molecules below
           share little on paper, with a 2D similarity of 0.20, yet line up well in 3D, scoring 0.50. The catch is that the 3D comparison
