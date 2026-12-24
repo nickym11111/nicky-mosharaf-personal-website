@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
  * The circles are grown until the centred text block fits inside the cloud: its lower lines in the
  * wide body, its short top lines (label, title) up under the dome. The dome can only grow so tall
  * (MAX_CROWN); past that, as on phones where the text wraps into a tall block, the same crown is
- * lifted onto a straight-sided body with rounded bottom corners, rather than ballooning into a blob. Until it has measured itself, the card shows a plain white
+ * lifted onto a body with rounded bottom corners and small bumps down its sides, rather than ballooning into a blob. Until it has measured itself, the card shows a plain white
  * rounded box. Cards bob gently and stay still for reduced motion (see CloudCardStyles).
  */
 
@@ -53,7 +53,35 @@ type Circle = { x: number; r: number }; // centre x and radius; every circle sit
  * The cloud is the classic shape (a row of circles on a flat strip) lifted by `lift` px, sitting on
  * a straight-sided body with rounded bottom corners. With lift 0 it is just the classic shape.
  */
-type Cloud = { circles: Circle[]; band: number; lift: number; end: number; height: number; textW: number };
+type Cloud = {
+  circles: Circle[];
+  band: number;
+  lift: number;
+  end: number;
+  height: number;
+  textW: number;
+  /** Bumps down both sides of the body, so a tall cloud stays puffy instead of becoming a box. */
+  puffs: Puff[];
+  /** How far the body's straight edge sits in from each side when it has puffs (0 when it doesn't). */
+  inset: number;
+};
+type Puff = { y: number; r: number }; // centre height above the bottom line and radius; x is r from the edge
+
+// Side bumps are large and shallow: big circles that bulge only a little past the body's edge, so
+// the sides ripple softly instead of looking like a stack of balls.
+const PUFF_SIZE = 1.15; // radius, as a share of the end bump's
+const PUFF_DEPTH = 0.16; // how deep the dips between bumps are, as a share of the radius
+
+/** The bumps down each side of a body `lift` px tall, between the bottom corners and the crown. */
+function sidePuffs(end: number, lift: number): { puffs: Puff[]; inset: number } {
+  const r = end * PUFF_SIZE;
+  const inset = r * PUFF_DEPTH;
+  // the gap between centres that leaves a dip exactly `inset` deep
+  const gap = 2 * Math.sqrt(r * r - (r - inset) ** 2);
+  const n = Math.round(lift / gap);
+  if (n < 1) return { puffs: [], inset: 0 };
+  return { puffs: Array.from({ length: n }, (_, i) => ({ y: end + (lift * (i + 0.5)) / n, r })), inset };
+}
 
 function makeCloud(width: number, k: number, peaks: number[], lift: number): Omit<Cloud, "textW"> | null {
   const radii = peaks.map((p) => p * k);
@@ -66,20 +94,22 @@ function makeCloud(width: number, k: number, peaks: number[], lift: number): Omi
   // neighbours must overlap, or the top would have notches between bumps
   if (circles.some((c, i) => i > 0 && c.x - circles[i - 1].x > (c.r + circles[i - 1].r) * 0.8)) return null;
   const band = Math.min(first, last); // height of the flat strip along the crown's bottom
-  return { circles, band, lift, end: first, height: lift + Math.max(...radii.map((r) => 2 * r)) };
+  const { puffs, inset } = lift > 0 ? sidePuffs(first, lift) : { puffs: [], inset: 0 };
+  return { circles, band, lift, end: first, height: lift + Math.max(...radii.map((r) => 2 * r)), puffs, inset };
 }
 
 /** Is the point (x, y) inside the cloud? y is the height above the bottom line. */
 function inside(c: Omit<Cloud, "textW">, width: number, x: number, y: number) {
-  const { circles, band, lift, end } = c;
+  const { circles, band, lift, end, puffs, inset } = c;
   const a = circles[0].x;
   const b = circles[circles.length - 1].x;
   // the crown: the circles and the flat strip under them, lifted
   if (y >= lift && y <= lift + band && x >= a && x <= b) return true;
   if (circles.some((ci) => (x - ci.x) ** 2 + (y - lift - ci.r) ** 2 <= ci.r ** 2)) return true;
   if (lift === 0) return false;
-  // the body: straight sides between the end bumps, and rounded bottom corners
-  if (y >= end && y <= lift + end && x >= 0 && x <= width) return true;
+  // the body: sides between the end bumps (straight, or bumpy when it has puffs), and rounded bottom corners
+  if (y >= end && y <= lift + end && x >= inset && x <= width - inset) return true;
+  if (puffs.some((p) => [p.r, width - p.r].some((px) => (x - px) ** 2 + (y - p.y) ** 2 <= p.r ** 2))) return true;
   if (y >= 0 && y <= end && x >= a && x <= b) return true;
   return [a, b].some((cx) => (x - cx) ** 2 + (y - end) ** 2 <= end ** 2);
 }
@@ -202,7 +232,15 @@ export default function CloudCard({
               {cloud.lift > 0 && (
                 <>
                   {/* the body under the crown: straight sides, rounded bottom corners */}
-                  <rect x={0} y={cloud.height - cloud.lift - cloud.end} width={width} height={cloud.lift} />
+                  <rect
+                    x={cloud.inset}
+                    y={cloud.height - cloud.lift - cloud.end}
+                    width={width - 2 * cloud.inset}
+                    height={cloud.lift}
+                  />
+                  {cloud.puffs.flatMap((p) =>
+                    [p.r, width - p.r].map((px) => <circle key={`${px}-${p.y}`} cx={px} cy={cloud.height - p.y} r={p.r} />),
+                  )}
                   <rect
                     x={cloud.circles[0].x}
                     y={cloud.height - cloud.end}
