@@ -42,7 +42,7 @@ export default function Gsk() {
         </div>
       </header>
 
-      <Story id="3d" title="Seeing molecules in 3D" stat="Similarity: 0.20 in 2D, 0.50 in 3D" media={
+      <Story id="3d" title="Seeing molecules in 3D" stat="2.5x more alike in 3D" media={
           <div className="flex flex-col gap-4">
             <MoleculeCompare />
             <ModelFlow />
@@ -61,41 +61,57 @@ export default function Gsk() {
         </p>
       </Story>
 
-      <Story id="training" label="PART 1 OF 3" title="Training that survives a crash" stat="3-day training runs" media={<TrainingBeforeAfter />}>
+      <Story id="training" label="PART 1 OF 3" title="Making training reliable" stat="3-day training runs" media={<TrainingBeforeAfter />}>
         <p>
-          When I took over the project, the training code was written in plain PyTorch. A run took about three days on an early, unreliable GPU cluster, and when it
-          crashed there was no way to resume, so the work was lost. Each run also wrote static plots to its own files, which made runs
-          hard to compare.
+          When I took over the project, the training code was written in plain PyTorch, with hand-written training loops and
+          checkpointing. A run took about three days on an early, unreliable GPU cluster, and when it crashed there was no way to resume,
+          so the work was lost. Each run also wrote static plots to its own files, which made runs hard to compare.
         </p>
         <p>
-          I rebuilt it with PyTorch Lightning. Training now restarts from the last checkpoint, every run logs to one live TensorBoard
-          dashboard where runs sit side by side, and training across several GPUs works without hand-written setup.
+          I rebuilt it with PyTorch Lightning, which replaced most of that hand-written code. Training now restarts from the last
+          checkpoint, and training across several GPUs works without manual setup. Every run logs to one live TensorBoard dashboard, so
+          we could watch loss and accuracy as a run trained and compare model variations side by side. The best run reached an R² of 0.87
+          on the test set, and it&apos;s the model used for search in part 3.
         </p>
+        <p>Runs still took three days, though, which pointed to the next problem: choosing better data to train on.</p>
       </Story>
 
       <Story id="batches" label="PART 2 OF 3" title="Smarter batches on a graph" stat="3 min 36 s → 0.007 s" media={<BatchFigure />}>
         <p>
-          Training batches were picked at random, so the model rarely saw the pairs that matter most: molecules that look different in 2D
-          but alike in 3D. I wrote a GraphBatchSampler that starts from one of those pairs and searches depth-first for more molecules
-          connected to it, then fills the rest of the batch with other strong pairs. The model learns from groups of related molecules
-          instead of scattered ones.
+          Training batches were picked at random, so the model rarely saw the pairs that matter most. Within a batch, the model compares
+          every molecule with every other one, and in a random batch most of those comparisons score close to zero, which gives it little
+          to learn from.
         </p>
         <p>
-          My first version used brute force and took 3 minutes 36 seconds to build 100 batches from a 3.7 million row dataset. Rebuilding
-          it on a NetworkX graph brought that down to 0.007 seconds. The molecules it targets ended up with 6x more representation in the
-          test set.
+          I wrote a GraphBatchSampler to fill batches with related molecules instead. It starts from a valuable pair, one with a 2D
+          similarity below 0.1 but a 3D similarity above 0.4, and searches depth-first for more molecules linked to it above 0.3 in 3D.
+          Then it fills the rest of the batch with other strong pairs, so most comparisons in a batch say something real about how
+          molecules relate.
+        </p>
+        <p>
+          I started with brute force to get something working and learn the dataset, which showed me the data was already clustered, so
+          the clusters it built often came out one-sided. It was also slow: 3 minutes 36 seconds to build 100 batches from a 3.7 million
+          row dataset. Rebuilding it on a NetworkX graph brought that down to 0.007 seconds, and in a scaling test on graphs from 2,000 to
+          3 million rows, total build time fell from 3 minutes 7 seconds to 25 seconds. The molecules it targets ended up with 6x more
+          representation in the test set.
         </p>
       </Story>
 
       <Story id="search" label="PART 3 OF 3" title="Search across a million molecules" stat="1M molecules" media={<SearchSteps />}>
         <p>
-          Chemists wanted to take a list of molecules and find the closest matches in 3D across a whole library. I built a BigQuery
-          workflow for it: it loads the latest model checkpoint to turn molecules into vectors, uploads them in a table split by library
-          with a vector index, and runs the search.
+          Chemists wanted to take a list of molecules and find the closest matches in 3D across a whole DNA-encoded library (DEL). I
+          built a BigQuery workflow for it: it loads the latest model checkpoint to turn molecules into vectors, uploads them in a table
+          split by library with a vector index, and runs the search. Chemists can ask for the top K closest matches or for every molecule
+          within a set distance, and filter either one to a single library.
         </p>
         <p>
-          The index uses approximate nearest neighbour search, which skips most of the comparisons for a small loss in accuracy, so a
-          search over 1 million molecules stays fast and cheap. Searching within one library cuts the cost further.
+          The index uses approximate nearest neighbour search, which skips most of the comparisons but keeps 95–99% of the accuracy of
+          checking every vector, so a search over 1 million molecules stays fast and cheap. Searching within one library cuts the cost
+          further.
+        </p>
+        <p>
+          To make sure the shortcut wasn&apos;t missing matches, I also built a benchmark that works out how many top matches a search
+          needs to return to catch every molecule within a given distance.
         </p>
       </Story>
 
