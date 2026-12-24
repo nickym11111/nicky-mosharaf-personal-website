@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const JOB = {
   company: "Capital One",
   intro:
-    "I spent the summer on Capital One's Miles Transfer team. My project was autofill for loyalty membership numbers. Once it was done, I pitched two more ideas of my own and saw them through: format hints for the form, and a transfer history you can actually read.",
+    "I spent the summer on Capital One's Miles Transfer team. My project was autofill for loyalty membership numbers. Beyond that, I proposed UI changes of my own, worked them out with Capital One's design team, and built them.",
   tools: ["Go", "Angular", "TypeScript", "PostgreSQL"],
 };
 
@@ -61,8 +61,8 @@ export default function CapitalOne() {
         }
       >
         <p>
-          This was the project I was given. Moving miles to an airline or hotel meant typing your loyalty membership number every time,
-          for any of 22 partner programs. I built autofill for it in Go and Angular: the number you used last is saved and filled in, with
+          Previously, moving miles to an airline or hotel meant typing your loyalty membership number every time,
+          for any of 22 partner programs. My team and I built autofill for it in Go and Angular: the number you used last is saved and filled in, with
           the date you last used it, so a repeat transfer is one tap on Next.
         </p>
         <p>While building the form I also found and fixed 2 bugs that were already in the web app, outside the work I was given.</p>
@@ -90,12 +90,22 @@ export default function CapitalOne() {
         }
       >
         <p>
-          Working on autofill, I kept seeing the same problem in the form around it. It asked for the number twice and only said
-          &ldquo;Please verify your Membership #&rdquo; once it was already wrong, even though every partner formats its numbers
-          differently. That wasn&apos;t part of my project, so I pitched a fix to the team and built it: a pattern for each of the 22
-          programs that tells you what to enter before you get it wrong, like &ldquo;Membership # should be 9 or 11 digits&rdquo;.
+          Working on autofill, I kept running into problems in the form around it, which sat outside my engineering team&apos;s work. I
+          took two proposals to the design team, refined them together, and then built them.
         </p>
-        <p>With the hint doing the checking, the confirm field could go, and the cardholder name became plain text instead of a locked box.</p>
+        <p>
+          The first was partner-specific format hints. The form only said &ldquo;Please verify your Membership #&rdquo; once the number
+          was already wrong, even though every partner formats its numbers differently. I wrote a pattern for each of the 22 programs that
+          tells you what to enter before you get it wrong, like &ldquo;Membership # should be 9 or 11 digits&rdquo;.
+        </p>
+        <p>
+          The second was a cleanup of the form itself. With the hints doing the checking, the Confirm Membership # box could go, and the
+          cardholder name, which you can&apos;t edit anyway, lost its grey text box and lock icon and became plain text.
+        </p>
+        <p>
+          On a screen that thousands of real customers use to move their miles, even a small change has to win approval from several teams. Getting my changes into production took persistence: I kept refining the design
+          with each round of feedback until it was approved by engineering, design, and legal and compliance.
+        </p>
       </Story>
 
       <Story
@@ -122,7 +132,7 @@ export default function CapitalOne() {
       >
         <p>
           My second idea came from the step after a transfer. The pending list showed the same labels and a placeholder code for every
-          entry, so you couldn&apos;t tell your transfers apart. I proposed replacing it with a proper history and built it with a teammate. Each transfer now
+          entry, so you couldn&apos;t tell your transfers apart. I proposed a proper history to the design team, worked out the layout with them, and built it with a teammate. Each transfer now
           gets its own row with the partner, date, amount, confirmation code and a status: processing, completed or failed.
         </p>
       </Story>
