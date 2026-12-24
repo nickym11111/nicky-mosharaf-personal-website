@@ -24,15 +24,17 @@ export function BackLink() {
   );
 }
 
-/** One story: a heading with its number, a short paragraph or two, then one picture. */
+/** One story: an optional small label (like "PART 1 OF 3"), a heading with its number, a short paragraph or two, then one picture. */
 export function Story({
   id,
+  label,
   title,
   stat,
   children,
   media,
 }: {
   id: string;
+  label?: string;
   title: string;
   stat: string;
   children: React.ReactNode;
@@ -40,9 +42,12 @@ export function Story({
 }) {
   return (
     <section id={id} className="flex scroll-mt-16 flex-col gap-5">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-        <h2 className="font-display text-[32px] leading-tight sm:text-[36px]">{title}</h2>
-        <p className="shrink-0 font-display text-xl text-[#8a4f22]">{stat}</p>
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <div className="flex flex-col gap-1">
+          {label && <span className="font-mono text-[11px] font-semibold tracking-[2px] text-[#5a4e44]">{label}</span>}
+          <h2 className="font-display text-[32px] leading-tight sm:text-[36px]">{title}</h2>
+        </div>
+        <p className="shrink-0 font-display text-xl text-[#8a4f22] sm:pb-1.5">{stat}</p>
       </div>
       <div className="flex flex-col gap-4 text-[17px] leading-[1.7] text-[#3a2e26]">{children}</div>
       <div className="mt-2">{media}</div>
